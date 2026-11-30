@@ -11,7 +11,7 @@
   <link rel="icon"
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23151515'/%3E%3Cpath fill='white' d='M8 8h4v6h8V8h4v16h-4v-6h-8v6H8z'/%3E%3C/svg%3E">
   <link rel="preload" href="./assets/SUIT-Variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./style.css?v=6">
+  <link rel="stylesheet" href="./style.css?v=7">
   <!-- HTML 파일을 직접 열어도 스크롤과 배경 전환을 실행합니다. -->
   <script defer src="./main.js?v=3"></script>
 </head>
@@ -658,79 +658,95 @@
             </div>
           </dl>
         </div>
-        <figure class="ai-figure">
-          <div class="ai-dial-viewport" role="img"
-            aria-label="설계·컨텍스트에서 시작해 Orca 기반 병렬 Worktree 실행, MCP·Skill·Hook 검증과 자동화, Obsidian 컨텍스트 축적으로 이어지고 다시 다음 작업 맥락으로 순환하는 4단계 AI 개발 루프 다이얼">
-            <svg class="ai-dial" viewBox="0 0 560 420" aria-hidden="true">
+        <div class="ai-figure" aria-hidden="true">
+          <div class="ai-dial-viewport">
+            <svg class="ai-dial" viewBox="0 0 640 540">
               <defs>
-                <pattern id="ai-dial-dots" width="24" height="24" patternUnits="userSpaceOnUse">
-                  <circle cx="2" cy="2" r="0.75" fill="#e5e8ef" />
-                </pattern>
+                <linearGradient id="ai-axis-h" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#d8dee9" stop-opacity="0" />
+                  <stop offset="16%" stop-color="#d8dee9" stop-opacity="1" />
+                  <stop offset="84%" stop-color="#d8dee9" stop-opacity="1" />
+                  <stop offset="100%" stop-color="#d8dee9" stop-opacity="0" />
+                </linearGradient>
+                <linearGradient id="ai-axis-v" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#d8dee9" stop-opacity="0" />
+                  <stop offset="16%" stop-color="#d8dee9" stop-opacity="1" />
+                  <stop offset="84%" stop-color="#d8dee9" stop-opacity="1" />
+                  <stop offset="100%" stop-color="#d8dee9" stop-opacity="0" />
+                </linearGradient>
               </defs>
-              <rect width="560" height="420" fill="url(#ai-dial-dots)" />
-              <!-- 십자 기준선 -->
-              <line x1="94" y1="210" x2="466" y2="210" stroke="#edf0f5" stroke-width="1" />
-              <line x1="280" y1="48" x2="280" y2="372" stroke="#edf0f5" stroke-width="1" />
-              <!-- 동심원 궤도 -->
-              <circle cx="280" cy="210" r="132" fill="none" stroke="#e4e8f0" stroke-width="1" stroke-dasharray="2 5" />
-              <circle cx="280" cy="210" r="110" fill="none" stroke="#cfd6e2" stroke-width="1.4" />
-              <circle cx="280" cy="210" r="64" fill="none" stroke="#e4e8f0" stroke-width="1" />
-              <!-- 10도 단위 눈금 (정적 벡터 경로로 인쇄·PDF에서도 유지) -->
-              <path class="ai-dial-ticks-minor"
-                d="M383.4 228.2L388.3 229.1 M378.7 245.9L383.4 247.6 M370.9 262.5L375.3 265.0 M360.4 277.5L364.3 280.7 M347.5 290.4L350.7 294.3 M332.5 300.9L335.0 305.3 M315.9 308.7L317.6 313.4 M298.2 313.4L299.1 318.3 M261.8 313.4L260.9 318.3 M244.1 308.7L242.4 313.4 M227.5 300.9L225.0 305.3 M212.5 290.4L209.3 294.3 M199.6 277.5L195.7 280.7 M189.1 262.5L184.7 265.0 M181.3 245.9L176.6 247.6 M176.6 228.2L171.7 229.1 M176.6 191.8L171.7 190.9 M181.3 174.1L176.6 172.4 M189.1 157.5L184.7 155.0 M199.6 142.5L195.7 139.3 M212.5 129.6L209.3 125.7 M227.5 119.1L225.0 114.7 M244.1 111.3L242.4 106.6 M261.8 106.6L260.9 101.7 M298.2 106.6L299.1 101.7 M315.9 111.3L317.6 106.6 M332.5 119.1L335.0 114.7 M347.5 129.6L350.7 125.7 M360.4 142.5L364.3 139.3 M370.9 157.5L375.3 155.0 M378.7 174.1L383.4 172.4 M383.4 191.8L388.3 190.9"
-                fill="none" stroke="#cbd5e1" stroke-width="1" />
-              <path class="ai-dial-ticks-major"
-                d="M380.0 210.0L390.0 210.0 M280.0 310.0L280.0 320.0 M180.0 210.0L170.0 210.0 M280.0 110.0L280.0 100.0"
-                fill="none" stroke="#151515" stroke-width="1.5" />
+              <!-- 가장자리로 자연스럽게 흩어지는 십자 기준선 -->
+              <line x1="16" y1="270" x2="624" y2="270" stroke="url(#ai-axis-h)" stroke-width="1" />
+              <line x1="320" y1="12" x2="320" y2="528" stroke="url(#ai-axis-v)" stroke-width="1" />
+              <!-- 최외곽 대기 궤도 + 미세 컴퍼스 링 (라벨 바깥을 감싸 겹침 방지) -->
+              <circle cx="320" cy="270" r="242" fill="none" stroke="#dfe4ee" stroke-width="1" stroke-dasharray="2 8" />
+              <circle cx="320" cy="270" r="198" fill="none" stroke="#dce2ec" stroke-width="1" />
+              <g class="ai-dial-compass">
+                <path
+                  d="M512.3 286.8L517.2 287.3 M510.1 303.5L515.0 304.4 M506.4 320.0L511.3 321.2 M501.4 336.0L506.1 337.7 M494.9 351.6L499.4 353.7 M478.1 380.7L482.2 383.6 M467.8 394.1L471.7 397.3 M456.5 406.5L460.0 410.0 M444.1 417.8L447.3 421.7 M430.7 428.1L433.6 432.2 M401.6 444.9L403.7 449.4 M386.0 451.4L387.7 456.1 M370.0 456.4L371.2 461.3 M353.5 460.1L354.4 465.0 M336.8 462.3L337.3 467.2 M303.2 462.3L302.7 467.2 M286.5 460.1L285.6 465.0 M270.0 456.4L268.8 461.3 M254.0 451.4L252.3 456.1 M238.4 444.9L236.3 449.4 M209.3 428.1L206.4 432.2 M195.9 417.8L192.7 421.7 M183.5 406.5L180.0 410.0 M172.2 394.1L168.3 397.3 M161.9 380.7L157.8 383.6 M145.1 351.6L140.6 353.7 M138.6 336.0L133.9 337.7 M133.6 320.0L128.7 321.2 M129.9 303.5L125.0 304.4 M127.7 286.8L122.8 287.3 M127.7 253.2L122.8 252.7 M129.9 236.5L125.0 235.6 M133.6 220.0L128.7 218.8 M138.6 204.0L133.9 202.3 M145.1 188.4L140.6 186.3 M161.9 159.3L157.8 156.4 M172.2 145.9L168.3 142.7 M183.5 133.5L180.0 130.0 M195.9 122.2L192.7 118.3 M209.3 111.9L206.4 107.8 M238.4 95.1L236.3 90.6 M254.0 88.6L252.3 83.9 M270.0 83.6L268.8 78.7 M286.5 79.9L285.6 75.0 M303.2 77.7L302.7 72.8 M336.8 77.7L337.3 72.8 M353.5 79.9L354.4 75.0 M370.0 83.6L371.2 78.7 M386.0 88.6L387.7 83.9 M401.6 95.1L403.7 90.6 M430.7 111.9L433.6 107.8 M444.1 122.2L447.3 118.3 M456.5 133.5L460.0 130.0 M467.8 145.9L471.7 142.7 M478.1 159.3L482.2 156.4 M494.9 188.4L499.4 186.3 M501.4 204.0L506.1 202.3 M506.4 220.0L511.3 218.8 M510.1 236.5L515.0 235.6 M512.3 253.2L517.2 252.7"
+                  fill="none" stroke="#d5dce7" stroke-width="1" />
+                <path
+                  d="M507.0 270.0L518.0 270.0 M481.9 363.5L491.5 369.0 M413.5 431.9L419.0 441.5 M320.0 457.0L320.0 468.0 M226.5 431.9L221.0 441.5 M158.1 363.5L148.5 369.0 M133.0 270.0L122.0 270.0 M158.1 176.5L148.5 171.0 M226.5 108.1L221.0 98.5 M320.0 83.0L320.0 72.0 M413.5 108.1L419.0 98.5 M481.9 176.5L491.5 171.0"
+                  fill="none" stroke="#aeb8ca" stroke-width="1.25" />
+              </g>
+              <!-- 메인 순환 궤도 & 눈금 -->
+              <circle cx="320" cy="270" r="126" fill="none" stroke="#c3ccdb" stroke-width="1.5" />
+              <circle cx="320" cy="270" r="72" fill="none" stroke="#dfe4ee" stroke-width="1" />
+              <path
+                d="M439.2 291.0L444.1 291.9 M433.7 311.4L438.4 313.1 M424.8 330.5L429.1 333.0 M412.7 347.8L416.5 351.0 M397.8 362.7L401.0 366.5 M380.5 374.8L383.0 379.1 M361.4 383.7L363.1 388.4 M341.0 389.2L341.9 394.1 M299.0 389.2L298.1 394.1 M278.6 383.7L276.9 388.4 M259.5 374.8L257.0 379.1 M242.2 362.7L239.0 366.5 M227.3 347.8L223.5 351.0 M215.2 330.5L210.9 333.0 M206.3 311.4L201.6 313.1 M200.8 291.0L195.9 291.9 M200.8 249.0L195.9 248.1 M206.3 228.6L201.6 226.9 M215.2 209.5L210.9 207.0 M227.3 192.2L223.5 189.0 M242.2 177.3L239.0 173.5 M259.5 165.2L257.0 160.9 M278.6 156.3L276.9 151.6 M299.0 150.8L298.1 145.9 M341.0 150.8L341.9 145.9 M361.4 156.3L363.1 151.6 M380.5 165.2L383.0 160.9 M397.8 177.3L401.0 173.5 M412.7 192.2L416.5 189.0 M424.8 209.5L429.1 207.0 M433.7 228.6L438.4 226.9 M439.2 249.0L444.1 248.1"
+                fill="none" stroke="#c3ccdb" stroke-width="1" />
+              <path
+                d="M436.0 270.0L446.0 270.0 M320.0 386.0L320.0 396.0 M204.0 270.0L194.0 270.0 M320.0 154.0L320.0 144.0"
+                fill="none" stroke="#151515" stroke-width="1.6" />
               <!-- 중앙 루프 코어 -->
-              <circle cx="280" cy="210" r="32" fill="#151515" />
-              <circle cx="280" cy="204" r="4.2" fill="#2450db" />
-              <text class="ai-dial-core" x="280" y="224" text-anchor="middle">LOOP</text>
+              <circle cx="320" cy="270" r="40" fill="none" stroke="#d0d7e4" stroke-width="1" />
+              <circle cx="320" cy="270" r="32" fill="#151515" />
+              <circle cx="320" cy="263" r="4.2" fill="#2450db" />
+              <text class="ai-dial-core" x="320" y="284" text-anchor="middle">LOOP</text>
               <!-- 외곽 회전 스윕 아크 -->
               <g class="ai-dial-sweep">
-                <path d="M 280 100 A 110 110 0 0 1 390 210" fill="none" stroke="#151515" stroke-width="2.2"
+                <path d="M 320 144 A 126 126 0 0 1 446 270" fill="none" stroke="#151515" stroke-width="2.2"
                   stroke-linecap="round" />
-                <circle cx="390" cy="210" r="8.5" fill="#2450db" fill-opacity="0.14" />
-                <circle cx="390" cy="210" r="4.2" fill="#2450db" />
+                <circle cx="446" cy="270" r="9.5" fill="#2450db" fill-opacity="0.14" />
+                <circle cx="446" cy="270" r="4.5" fill="#2450db" />
               </g>
               <!-- 내부 병렬 에이전트 궤도점 3개 -->
               <g class="ai-dial-orbit">
-                <circle cx="280" cy="146" r="3.4" fill="#151515" />
-                <circle cx="335.4" cy="242" r="3.4" fill="#525866" />
-                <circle cx="224.6" cy="242" r="3.4" fill="#94a3b8" />
+                <circle cx="320" cy="198" r="3.6" fill="#151515" />
+                <circle cx="382.4" cy="306" r="3.6" fill="#525866" />
+                <circle cx="257.6" cy="306" r="3.6" fill="#94a3b8" />
               </g>
-              <!-- 4단계 기준 노드 -->
-              <g transform="translate(280, 100)">
-                <circle r="7.5" fill="#ffffff" stroke="#151515" stroke-width="1.8" />
-                <circle r="2.6" fill="#2450db" />
+              <!-- 4단계 기준 노드 (SUIT 폰트 통일) -->
+              <g transform="translate(320, 144)">
+                <circle r="7.8" fill="#ffffff" stroke="#151515" stroke-width="1.8" />
+                <circle r="2.8" fill="#2450db" />
               </g>
-              <text class="ai-dial-title" x="280" y="64" text-anchor="middle">01 설계 · 컨텍스트</text>
-              <text class="ai-dial-sub" x="280" y="80" text-anchor="middle">기준 · 작업 맥락</text>
+              <text class="ai-dial-title" x="320" y="110" text-anchor="middle">01 설계 · 컨텍스트</text>
+              <text class="ai-dial-sub" x="320" y="126" text-anchor="middle">기준 · 작업 맥락</text>
 
-              <g transform="translate(390, 210)">
-                <circle r="7.5" fill="#ffffff" stroke="#151515" stroke-width="1.8" />
-                <circle r="2.6" fill="#151515" />
+              <g transform="translate(446, 270)">
+                <circle r="7.8" fill="#ffffff" stroke="#151515" stroke-width="1.8" />
+                <circle r="2.8" fill="#151515" />
               </g>
-              <text class="ai-dial-title" x="408" y="205">02 병렬 실행</text>
-              <text class="ai-dial-sub" x="408" y="221">Orca · Worktree</text>
+              <text class="ai-dial-title" x="464" y="265">02 병렬 실행</text>
+              <text class="ai-dial-sub" x="464" y="281">Orca · Worktree</text>
 
-              <g transform="translate(280, 320)">
-                <circle r="7.5" fill="#ffffff" stroke="#151515" stroke-width="1.8" />
-                <circle r="2.6" fill="#151515" />
+              <g transform="translate(320, 396)">
+                <circle r="7.8" fill="#ffffff" stroke="#151515" stroke-width="1.8" />
+                <circle r="2.8" fill="#151515" />
               </g>
-              <text class="ai-dial-title" x="280" y="352" text-anchor="middle">03 검증 · 자동화</text>
-              <text class="ai-dial-sub" x="280" y="368" text-anchor="middle">MCP · Skill · Hook</text>
+              <text class="ai-dial-title" x="320" y="426" text-anchor="middle">03 검증 · 자동화</text>
+              <text class="ai-dial-sub" x="320" y="442" text-anchor="middle">MCP · Skill · Hook</text>
 
-              <g transform="translate(170, 210)">
-                <circle r="7.5" fill="#151515" />
-                <circle r="2.6" fill="#ffffff" />
+              <g transform="translate(194, 270)">
+                <circle r="7.8" fill="#151515" />
+                <circle r="2.8" fill="#ffffff" />
               </g>
-              <text class="ai-dial-title" x="152" y="205" text-anchor="end">04 컨텍스트 축적</text>
-              <text class="ai-dial-sub" x="152" y="221" text-anchor="end">Obsidian Vault</text>
+              <text class="ai-dial-title" x="176" y="265" text-anchor="end">04 컨텍스트 축적</text>
+              <text class="ai-dial-sub" x="176" y="281" text-anchor="end">Obsidian Vault</text>
             </svg>
           </div>
-          <figcaption>설계·컨텍스트 → 병렬 Worktree → MCP·Skill·Hook → Obsidian 컨텍스트 축적 순환</figcaption>
-        </figure>
+        </div>
       </div>
 
       <div class="ai-cases">
