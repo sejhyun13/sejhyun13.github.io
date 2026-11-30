@@ -304,5 +304,4 @@ if (stackDetail) {
     chip.addEventListener('click', () => showTip(chip));
   });
   document.querySelector('.profile-stack')?.addEventListener('mouseleave', () => showTip(null));
-  stackDetail.closest('#stack').dataset.stackReady = '';
 }

@@ -11,9 +11,9 @@
   <link rel="icon"
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23151515'/%3E%3Cpath fill='white' d='M8 8h4v6h8V8h4v16h-4v-6h-8v6H8z'/%3E%3C/svg%3E">
   <link rel="preload" href="./assets/SUIT-Variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./style.css?v=4">
+  <link rel="stylesheet" href="./style.css?v=5">
   <!-- HTML 파일을 직접 열어도 스크롤과 배경 전환을 실행합니다. -->
-  <script defer src="./main.js?v=2"></script>
+  <script defer src="./main.js?v=3"></script>
 </head>
 
 <body>
@@ -112,6 +112,13 @@
       <circle cx="18" cy="6.5" r="2.4" fill="#DDD6FE" stroke="#6D28D9" stroke-width="1.6" />
       <circle cx="18" cy="17.5" r="2.4" fill="#DDD6FE" stroke="#6D28D9" stroke-width="1.6" />
       <path d="M8.4 10.9 15.8 7.5M8.4 13.1l7.4 3.4" stroke="#6D28D9" stroke-width="1.6" />
+    </symbol>
+    <symbol id="tech-langgraph" viewBox="0 0 24 24">
+      <path d="M8.2 8.2 15.8 8.2M7.2 9.4 10.8 15.4M16.8 9.4 13.2 15.4" fill="none" stroke="#6D28D9" stroke-width="1.6"
+        stroke-linecap="round" />
+      <circle cx="6.2" cy="8.2" r="2.5" fill="#DDD6FE" stroke="#6D28D9" stroke-width="1.6" />
+      <circle cx="17.8" cy="8.2" r="2.5" fill="#DDD6FE" stroke="#6D28D9" stroke-width="1.6" />
+      <circle cx="12" cy="17.2" r="2.5" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.6" />
     </symbol>
     <symbol id="tech-tune" viewBox="0 0 24 24">
       <path d="M4 7h16M4 12h16M4 17h16" stroke="#9333EA" stroke-width="1.7" stroke-linecap="round" />
@@ -406,12 +413,12 @@
               </svg></span>Languages</dt>
           <dd>
             <ul class="stack-items" role="list">
-              <li tabindex="0" aria-description="Python · AI 코어, 비동기 서버, 데이터·GPU 파이프라인 단독 주도"><svg class="tech-icon" width="18"
+              <li tabindex="0" aria-description="Python · AI 코어, 비동기 서버, 주소 복원·GPU 서빙 파이프라인 주도"><svg class="tech-icon" width="18"
                   height="18" aria-hidden="true">
                   <use href="#tech-python" />
                 </svg><span>Python</span><span class="skill-dots" role="img" data-level="3"
                   aria-label="숙련도 3단계: 주도 설계·최적화"><i></i><i></i><i></i></span></li>
-              <li tabindex="0" aria-description="SQL · 642만 건물 SQLite 복합 인덱스·FTS5 튜닝 및 PostgreSQL 운영"><svg class="tech-icon"
+              <li tabindex="0" aria-description="SQL · 행안부 642만 주소 SQLite 복합 인덱스·FTS5 튜닝 및 pgvector·운영 SQL 진단"><svg class="tech-icon"
                   width="18" height="18" aria-hidden="true">
                   <use href="#tech-sql" />
                 </svg><span>SQL</span><span class="skill-dots" role="img" data-level="2"
@@ -430,30 +437,35 @@
               </svg></span>AI &amp; Agent</dt>
           <dd>
             <ul class="stack-items" role="list">
-              <li tabindex="0" aria-description="Tool Calling · Live-1·Backend LLM 위임과 Two-Key 이중 확인 게이트 설계"><svg
+              <li tabindex="0" aria-description="Tool Calling · Live-1·Backend LLM 위임, 멱등 도구 실행기 및 서버 확인 관문(G1~G5) 설계"><svg
                   class="tech-icon" width="18" height="18" aria-hidden="true">
                   <use href="#tech-tool" />
                 </svg><span>Tool Calling</span><span class="skill-dots" role="img" data-level="3"
                   aria-label="숙련도 3단계: 주도 설계·최적화"><i></i><i></i><i></i></span></li>
-              <li tabindex="0" aria-description="Structured Outputs · Decision API·Gemini JSON 출력 스키마 설계 및 검증"><svg
+              <li tabindex="0" aria-description="Structured Outputs · Decision API·Responses·Gemini JSON 출력 스키마 설계 및 검증"><svg
                   class="tech-icon" width="18" height="18" aria-hidden="true">
                   <use href="#tech-json" />
                 </svg><span>Structured Outputs</span><span class="skill-dots" role="img" data-level="3"
                   aria-label="숙련도 3단계: 주도 설계·최적화"><i></i><i></i><i></i></span></li>
-              <li tabindex="0" aria-description="OpenAI-compatible API · Realtime/Live·Decision·Responses·GMS REST 프로덕션 통합"><svg
+              <li tabindex="0" aria-description="OpenAI-compatible API · OpenAI Live·Responses·Decision API 및 Google GenAI(Vertex/GMS) 통합"><svg
                   class="tech-icon" width="18" height="18" aria-hidden="true">
                   <use href="#tech-openai" />
                 </svg><span>OpenAI-compatible API</span><span class="skill-dots" role="img" data-level="3"
                   aria-label="숙련도 3단계: 주도 설계·최적화"><i></i><i></i><i></i></span></li>
-              <li tabindex="0" aria-description="MCP · MCP·Skills·Hooks 기반 에이전트 반복 실험 및 검증 하네스 운영"><svg class="tech-icon"
-                  width="18" height="18" aria-hidden="true">
-                  <use href="#tech-mcp" />
-                </svg><span>MCP</span><span class="skill-dots" role="img" data-level="3"
-                  aria-label="숙련도 3단계: 주도 설계·최적화"><i></i><i></i><i></i></span></li>
-              <li tabindex="0" aria-description="Hybrid RAG · OpenSearch Nori BM25 + pgvector RRF 결합 및 유사도 임계값 재보정"><svg
+              <li tabindex="0" aria-description="LangGraph · DVA v1 StateGraph 통화 흐름, 1,800건 동등성 검증 및 Studio 시각화"><svg
+                  class="tech-icon" width="18" height="18" aria-hidden="true">
+                  <use href="#tech-langgraph" />
+                </svg><span>LangGraph</span><span class="skill-dots" role="img" data-level="2"
+                  aria-label="숙련도 2단계: 서비스 구현·연동"><i></i><i></i><i></i></span></li>
+              <li tabindex="0" aria-description="Vector Search &amp; Retrieval · OpenSearch BM25 문장형 질의 복구, 카테고리 Centroid 저장소, pgvector 2,367쌍 재보정"><svg
                   class="tech-icon" width="18" height="18" aria-hidden="true">
                   <use href="#tech-rag" />
-                </svg><span>Hybrid RAG</span><span class="skill-dots" role="img" data-level="2"
+                </svg><span>Vector Search &amp; Retrieval</span><span class="skill-dots" role="img" data-level="2"
+                  aria-label="숙련도 2단계: 서비스 구현·연동"><i></i><i></i><i></i></span></li>
+              <li tabindex="0" aria-description="MCP · MCP·Skills·Hooks 기반 에이전트 도구 연동 및 반복 검증 워크플로우 운영"><svg class="tech-icon"
+                  width="18" height="18" aria-hidden="true">
+                  <use href="#tech-mcp" />
+                </svg><span>MCP</span><span class="skill-dots" role="img" data-level="2"
                   aria-label="숙련도 2단계: 서비스 구현·연동"><i></i><i></i><i></i></span></li>
               <li tabindex="0" aria-description="Fine-Tuning (QLoRA) · 도메인 경량 파인튜닝 실험 및 PoC 검증"><svg class="tech-icon"
                   width="18" height="18" aria-hidden="true">
@@ -469,7 +481,7 @@
               </svg></span>Backend</dt>
           <dd>
             <ul class="stack-items" role="list">
-              <li tabindex="0" aria-description="FastAPI · 비동기 AI 코어 전면 리빌드, Outbox, pytest 936개 자동화 운영"><svg class="tech-icon"
+              <li tabindex="0" aria-description="FastAPI · 비동기 AI 코어 구축·리빌드(MODERA·DVA), Outbox 및 대규모 pytest 회귀 체계 운영"><svg class="tech-icon"
                   width="18" height="18" aria-hidden="true">
                   <use href="#tech-fastapi" />
                 </svg><span>FastAPI</span><span class="skill-dots" role="img" data-level="3"
@@ -479,7 +491,7 @@
                   <use href="#tech-rest" />
                 </svg><span>REST API</span><span class="skill-dots" role="img" data-level="3"
                   aria-label="숙련도 3단계: 주도 설계·최적화"><i></i><i></i><i></i></span></li>
-              <li tabindex="0" aria-description="WebSocket · Full-Duplex 실시간 음성 세션 및 스트리밍 제어 구현"><svg class="tech-icon"
+              <li tabindex="0" aria-description="WebSocket · Full-Duplex 실시간 음성 세션(Sideband) 및 SSE 관제 스트리밍 제어 구현"><svg class="tech-icon"
                   width="18" height="18" aria-hidden="true">
                   <use href="#tech-ws" />
                 </svg><span>WebSocket</span><span class="skill-dots" role="img" data-level="3"
@@ -503,12 +515,12 @@
                   <use href="#tech-sqlite" />
                 </svg><span>SQLite FTS5</span><span class="skill-dots" role="img" data-level="3"
                   aria-label="숙련도 3단계: 주도 설계·최적화"><i></i><i></i><i></i></span></li>
-              <li tabindex="0" aria-description="OpenSearch · Custom Nori Docker 이미지 구축 및 매핑 드리프트 자가 교정"><svg class="tech-icon"
+              <li tabindex="0" aria-description="OpenSearch · 카테고리 Centroid 인덱스·낙관적 락, 매핑 드리프트 자가 교정 및 BM25 질의 복구"><svg class="tech-icon"
                   width="18" height="18" aria-hidden="true">
                   <use href="#tech-opensearch" />
                 </svg><span>OpenSearch</span><span class="skill-dots" role="img" data-level="2"
                   aria-label="숙련도 2단계: 서비스 구현·연동"><i></i><i></i><i></i></span></li>
-              <li tabindex="0" aria-description="PostgreSQL · pgvector(MRL 768d) 스키마 정합화 및 영속 KST 타임존 운영"><svg class="tech-icon"
+              <li tabindex="0" aria-description="PostgreSQL · pgvector 유사도 쿼리·임계값 실측 재보정(2,367쌍), 재임베딩 백필 및 운영 SQL 진단"><svg class="tech-icon"
                   width="18" height="18" aria-hidden="true">
                   <use href="#tech-postgres" />
                 </svg><span>PostgreSQL</span><span class="skill-dots" role="img" data-level="2"
@@ -527,22 +539,17 @@
               </svg></span>Cloud &amp; DevOps</dt>
           <dd>
             <ul class="stack-items" role="list">
-              <li tabindex="0" aria-description="Docker · 111MB 경량 이미지, 읽기전용 DB 볼륨, 9개 컨테이너 KST 통일"><svg class="tech-icon"
+              <li tabindex="0" aria-description="Docker · AI·Qdrant Compose 구성, 읽기전용 주소DB 볼륨·이미지 경량화 및 서버 캐시 빌드"><svg class="tech-icon"
                   width="18" height="18" aria-hidden="true">
                   <use href="#tech-docker" />
                 </svg><span>Docker</span><span class="skill-dots" role="img" data-level="3"
                   aria-label="숙련도 3단계: 주도 설계·최적화"><i></i><i></i><i></i></span></li>
-              <li tabindex="0" aria-description="Nginx · SigV4 프록시 3계층 장애 복구, 웹훅 미러링, SSL 리버스 프록시 운영"><svg class="tech-icon"
-                  width="18" height="18" aria-hidden="true">
-                  <use href="#tech-nginx" />
-                </svg><span>Nginx</span><span class="skill-dots" role="img" data-level="3"
-                  aria-label="숙련도 3단계: 주도 설계·최적화"><i></i><i></i><i></i></span></li>
-              <li tabindex="0" aria-description="Jenkins · flock 배포 잠금, 원자적 .env 교체, 직전 릴리스 자동 롤백 파이프라인"><svg class="tech-icon"
+              <li tabindex="0" aria-description="Jenkins · flock 배포 잠금, Credential 주입, 서버 캐시 빌드 및 직전 릴리스 자동 롤백"><svg class="tech-icon"
                   width="18" height="18" aria-hidden="true">
                   <use href="#tech-jenkins" />
                 </svg><span>Jenkins</span><span class="skill-dots" role="img" data-level="2"
                   aria-label="숙련도 2단계: 서비스 구현·연동"><i></i><i></i><i></i></span></li>
-              <li tabindex="0" aria-description="GCP · Cloud Run Job 온디맨드 GPU 서빙 연동 및 가중치 순차 로딩 최적화"><svg class="tech-icon"
+              <li tabindex="0" aria-description="GCP · Cloud Run Job 온디맨드 GPU 서빙·가중치 순차 로딩 및 Vertex AI(Agent Platform) 연동"><svg class="tech-icon"
                   width="18" height="18" aria-hidden="true">
                   <use href="#tech-gcp" />
                 </svg><span>GCP</span><span class="skill-dots" role="img" data-level="2"
@@ -552,7 +559,12 @@
                   <use href="#tech-aws" />
                 </svg><span>AWS</span><span class="skill-dots" role="img" data-level="2"
                   aria-label="숙련도 2단계: 서비스 구현·연동"><i></i><i></i><i></i></span></li>
-              <li tabindex="0" aria-description="Linux · 운영 서버 프로파일링, 타임존 정합화 및 무중단 배포 스크립트 운영"><svg class="tech-icon"
+              <li tabindex="0" aria-description="Nginx · SigV4 /s3/ 업로드 프록시 복구, 웹훅 미러링 및 /monitor SSE 리버스 프록시 연동"><svg class="tech-icon"
+                  width="18" height="18" aria-hidden="true">
+                  <use href="#tech-nginx" />
+                </svg><span>Nginx</span><span class="skill-dots" role="img" data-level="2"
+                  aria-label="숙련도 2단계: 서비스 구현·연동"><i></i><i></i><i></i></span></li>
+              <li tabindex="0" aria-description="Linux · 운영 서버 로그·DB 진단, SSH·Bash 배포/롤백 스크립트 및 컨테이너 환경 운영"><svg class="tech-icon"
                   width="18" height="18" aria-hidden="true">
                   <use href="#tech-linux" />
                 </svg><span>Linux</span><span class="skill-dots" role="img" data-level="2"
@@ -581,16 +593,16 @@
                   <use href="#tech-github" />
                 </svg><span>GitHub</span><span class="skill-dots" role="img" data-level="3"
                   aria-label="숙련도 3단계: 주도 설계·최적화"><i></i><i></i><i></i></span></li>
+              <li tabindex="0" aria-description="GitLab · 두 메인 프로젝트 MR 리뷰, Jenkins 웹훅 자동 배포 연동 및 협업 관리"><svg class="tech-icon"
+                  width="18" height="18" aria-hidden="true">
+                  <use href="#tech-gitlab" />
+                </svg><span>GitLab</span><span class="skill-dots" role="img" data-level="3"
+                  aria-label="숙련도 3단계: 주도 설계·최적화"><i></i><i></i><i></i></span></li>
               <li tabindex="0" aria-description="Orca · git worktree 기반 다중 브랜치·병렬 에이전트 세션 운영"><svg class="tech-icon"
                   width="18" height="18" aria-hidden="true">
                   <use href="#tech-orca" />
                 </svg><span>Orca</span><span class="skill-dots" role="img" data-level="3"
                   aria-label="숙련도 3단계: 주도 설계·최적화"><i></i><i></i><i></i></span></li>
-              <li tabindex="0" aria-description="GitLab · MR 코드 리뷰, Jenkins 웹훅 자동 배포 연동 및 협업 관리"><svg class="tech-icon"
-                  width="18" height="18" aria-hidden="true">
-                  <use href="#tech-gitlab" />
-                </svg><span>GitLab</span><span class="skill-dots" role="img" data-level="2"
-                  aria-label="숙련도 2단계: 서비스 구현·연동"><i></i><i></i><i></i></span></li>
               <li tabindex="0" aria-description="SourceTree · 브랜치 그래프 시각화, 충돌 병합 및 커밋 히스토리 관리"><svg class="tech-icon"
                   width="18" height="18" aria-hidden="true">
                   <use href="#tech-sourcetree" />
@@ -745,7 +757,7 @@
         <header class="case-header">
           <h3>전화 상담을 검증 가능한 주문으로</h3>
           <p class="case-meta">2026.10–11 · 디버(Dver) 기업 연계 · SSAFY 15기 자율 프로젝트</p>
-          <p>AI 코어 아키텍처와 음성 서버·배포 인프라를 단독 주도했습니다. 고객이 접수 순서를 바꾸거나 중간에 질문해도 통화를 자연스럽게 이어가면서, 실제 주문 접수·취소는 서버 이중 확인을 거쳐
+          <p>AI 코어 아키텍처와 음성 상담 제어·주소 복원·배포 인프라를 주도했습니다. 고객이 접수 순서를 바꾸거나 중간에 질문해도 통화를 자연스럽게 이어가면서, 실제 주문 접수·취소는 서버 확인 관문과 백엔드 응답 검증을 거쳐
             실행하도록 설계했습니다.</p>
         </header>
         <dl class="case-metrics" aria-label="DVA 핵심 성과 요약">
@@ -769,7 +781,7 @@
             </figcaption>
             <div class="case-diagram-scroll" role="region" aria-label="DVA 구조도 · 가로 스크롤 가능" tabindex="0">
               <svg class="case-diagram" viewBox="0 0 540 282" role="img"
-                aria-label="고객 전화가 gpt-live-1로 연결되고, 본인이 설계한 FastAPI AI 코어 서버가 Decision API 의도 판별, gpt-6-luna 및 행안부 642만 주소 복원기(카카오 병렬 검증), SQLite Outbox 및 SSE 관제를 병렬 제어한 뒤 5초 이중 확인 게이트를 거쳐 디버 Spring 서버로 주문을 전달하는 구조도">
+                aria-label="고객 전화가 gpt-live-1로 연결되고, 본인이 설계한 FastAPI AI 코어 서버가 Decision API 의도 판별, gpt-6-luna 및 행안부 642만 주소 복원기(카카오 병렬 검증), SQLite Outbox 및 SSE 관제를 병렬 제어한 뒤 서버 확인 관문(G1~G5)을 거쳐 디버 Spring 서버로 주문을 전달하는 구조도">
                 <defs>
                   <marker id="dva-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6"
                     orient="auto-start-reverse">
@@ -808,7 +820,7 @@
                 <rect class="diag-node diag-own" x="22" y="196" width="148" height="62" rx="8" />
                 <text class="diag-title" x="96" y="216" text-anchor="middle">Decision API</text>
                 <text class="diag-sub" x="96" y="232" text-anchor="middle">독립 의도 판별</text>
-                <text class="diag-sub" x="96" y="247" text-anchor="middle">P50 250ms · 5초 합의</text>
+                <text class="diag-sub" x="96" y="247" text-anchor="middle">P50 250ms · 확인 관문</text>
 
                 <rect class="diag-node diag-own" x="184" y="196" width="166" height="62" rx="8" />
                 <text class="diag-title" x="267" y="216" text-anchor="middle">gpt-6-luna · 주소 복원</text>
@@ -821,10 +833,10 @@
                 <text class="diag-sub" x="441" y="247" text-anchor="middle">14구간 SSE /monitor</text>
 
                 <path class="diag-edge" d="M 400 139 H 457 V 64" marker-end="url(#dva-arrow)" />
-                <text class="diag-edge-label" x="451" y="75" text-anchor="end">Two-Key 이중 확인</text>
+                <text class="diag-edge-label" x="451" y="75" text-anchor="end">확인 관문 (G1~G5)</text>
               </svg>
             </div>
-            <p class="case-caption">통화 흐름은 음성 모델이 맡고, 상태 검증과 주문 실행은 서버의 이중 확인(Two-Key) 게이트가 통제합니다.</p>
+            <p class="case-caption">통화 흐름은 음성 모델이 맡고, 상태 검증과 주문 실행은 서버의 확인 관문(G1~G5)과 백엔드 응답 검증이 통제합니다.</p>
           </figure>
           <figure class="case-figure">
             <figcaption>
@@ -866,15 +878,14 @@
         </div>
         <div class="notes-copy">
           <div>
-            <h4>고정 질문 흐름에서 발화별 이중 확인으로</h4>
+            <h4>고정 질문 흐름에서 서버 확인 관문으로</h4>
             <dl class="case-prs">
               <dt>문제</dt>
               <dd>42노드 LangGraph 고정 흐름은 고객이 순서를 바꾸거나 중간에 요금을 물으면 대화가 막혔고, 음성 모델에 전권을 주면 미기록 주문을 완료했다고 답할 위험이 있었습니다.</dd>
               <dt>해결</dt>
-              <dd>통화 진행은 <code>gpt-live-1</code>에 맡기고, 발화 종료 시 서버가 독립 Decision API로 의도를 판별하도록 역할을 반전했습니다. 주문 접수·취소는 음성
-                모델과 판단 API의 이중 확인(Two-Key)이 5초 안에 일치해야 실행됩니다.</dd>
+              <dd>통화 진행은 <code>gpt-live-1</code>에 맡기고, 발화 종료(0.8s) 시 서버가 독립 Decision API로 의도를 판별하도록 리빌드했습니다. v1의 Two-Key 이중 확인을 거쳐 v2에서는 단일 정책 파일(<code>workflow.toml</code>) 기반의 서버 확인 관문(G1~G5)과 확정 지연으로 접수·취소를 통제했습니다.</dd>
               <dt>결과</dt>
-              <dd>백엔드 위임 생성 <strong>~9초 → 0.5~0.9초</strong>, 불필요한 상태 조회 <strong>4/10 → 0/10</strong> 감소.</dd>
+              <dd>백엔드 위임 생성 <strong>~9초 → 0.5~0.9초</strong>(<code>priority</code> 티어), 불필요한 상태 조회 <strong>4/10 → 0/10</strong> 감소.</dd>
             </dl>
           </div>
           <div>
@@ -901,7 +912,7 @@
                 기다리는 동기화 게이트(<code>Runtime.deciding</code>)를 도입했습니다. 정규식 검사를 폐기하고 백엔드 <code>READY</code> 응답으로 완료를
                 확정했습니다.</dd>
               <dt>결과</dt>
-              <dd>32초 침묵·인사 잘림 및 정규식 오탐 <strong>0건 재발</strong>, 자동화 테스트 <strong>75개 → 936개</strong> 구축.</dd>
+              <dd>32초 침묵·인사 잘림 및 정규식 오탐 <strong>0건 재발</strong>, 초기 75개에서 AI 파트 전체 <strong>936개</strong> 규모의 자동화 회귀 체계 정착.</dd>
             </dl>
           </div>
           <div>
@@ -1185,9 +1196,9 @@
           <p class="project-role"><strong>담당</strong> 팀장 · AI 분석 서버와 검색·스토리지·배포 인프라</p>
           <ul class="stack" aria-label="본인 담당 주요 기술">
             <li>FastAPI</li>
-            <li>Gemini 2.5 Flash Lite</li>
+            <li>Gemini 2.5 / 3.5 Flash</li>
             <li>pgvector</li>
-            <li>OpenSearch Nori</li>
+            <li>OpenSearch</li>
             <li>MinIO</li>
             <li>Jenkins</li>
           </ul>
@@ -1198,21 +1209,20 @@
         <header class="case-header">
           <h3>스크린샷을 검색 가능한 기록으로</h3>
           <p class="case-meta">2026.07–08 · SSAFY 15기 공통 프로젝트 최우수상 · 팀장 · AI·인프라 리드</p>
-          <p>갤러리에 묻힌 쿠폰·일정·오류 화면을 자연어로 다시 찾고 Markdown으로 정리하는 앱입니다. 팀장으로 기획·발표를 총괄하고, 멀티모달 AI 분석 파이프라인과 검색·스토리지·배포 인프라를
-            개발했습니다. 안드로이드 UI와 백엔드 비즈니스 로직은 팀원 담당 영역으로 제외했습니다.</p>
+          <p>갤러리에 묻힌 쿠폰·일정·오류 화면을 자연어로 다시 찾고 Markdown으로 정리하는 앱입니다. 팀장으로 기획·발표를 총괄하고, AI 분석 서버 골격·카테고리 벡터/아이콘·복수 이미지 문서화·LLM 비용 최적화·검색 및 연관 추천 품질 개선과 스토리지·배포 인프라를 맡았습니다. 안드로이드 UI·백엔드 비즈니스 로직·팀원이 맡은 분석 융합과 기본 하이브리드 검색 구현은 제외했습니다.</p>
         </header>
         <dl class="case-metrics" aria-label="MODERA 핵심 성과 요약">
           <div>
-            <dt>카테고리 분류 정확도</dt>
-            <dd><strong>35% → 93.6%</strong><span>111장 4인 다수결 Gold Set</span></dd>
+            <dt>대량 분석 출력 단가</dt>
+            <dd><strong>$9.00 → $2.50</strong><span>단가표 기준 −72% · thinking 0 실측</span></dd>
           </div>
           <div>
             <dt>연관 이미지 무관 혼입</dt>
-            <dd><strong>~13% → 3~4%</strong><span>운영 데이터 2,367쌍 재보정</span></dd>
+            <dd><strong>~13% → 3~4%</strong><span>2,367쌍 재보정 · 유효 연관 +31%</span></dd>
           </div>
           <div>
-            <dt>AI 토큰 · 임베딩 절감</dt>
-            <dd><strong>토큰 최대 50%↓</strong><span>카테고리 임베딩 19회 → 2회</span></dd>
+            <dt>OCR 중복 원인 규명</dt>
+            <dd><strong>41건 중 30건</strong><span>운영 DB·OpenSearch 대조 확정</span></dd>
           </div>
         </dl>
         <div class="case-visuals">
@@ -1222,7 +1232,7 @@
             </figcaption>
             <div class="case-diagram-scroll" role="region" aria-label="MODERA 구조도 · 가로 스크롤 가능" tabindex="0">
               <svg class="case-diagram" viewBox="0 0 540 282" role="img"
-                aria-label="안드로이드 앱이 메타데이터를 Nginx 경유로 FastAPI AI 서버에 등록하고 이미지는 서명 URL로 MinIO에 직접 전송하면, 본인이 개발한 AI 서버가 파일 존재 확인 후 Gemini 2.5 Flash Lite 4단계 분석을 거쳐 OpenSearch Nori와 pgvector에 병렬 색인하는 구조도">
+                aria-label="안드로이드 앱이 메타데이터를 Nginx 경유로 FastAPI AI 서버에 등록하고 이미지는 서명 URL로 MinIO에 직접 전송하면, 본인이 개발·최적화한 AI 서버가 파일 존재 확인 후 역할 분리된 Gemini 2.5 및 3.5 Flash로 분석·문서화를 수행하고 OpenSearch 카테고리 Centroid 저장소 및 pgvector 재임베딩과 연동하는 구조도">
                 <defs>
                   <marker id="modera-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6"
                     orient="auto-start-reverse">
@@ -1235,7 +1245,7 @@
                 <text class="diag-sub" x="62" y="155" text-anchor="middle">(클라이언트 팀)</text>
 
                 <rect class="diag-scope" x="178" y="12" width="354" height="258" rx="12" />
-                <text class="diag-scope-label" x="192" y="32">본인 설계 · 구현 범위 (AI 파이프라인 · 스토리지 · 검색 인프라)</text>
+                <text class="diag-scope-label" x="192" y="32">본인 설계 · 구현 범위 (AI 서버 · 벡터/문서화 · 스토리지)</text>
 
                 <path class="diag-edge" d="M 116 118 H 146 V 73 H 188" marker-end="url(#modera-arrow)" />
                 <text class="diag-edge-label" x="146" y="64" text-anchor="middle">① 메타 등록</text>
@@ -1249,7 +1259,7 @@
 
                 <rect class="diag-node diag-own" x="192" y="196" width="150" height="54" rx="8" />
                 <text class="diag-title" x="267" y="218" text-anchor="middle">MinIO Storage</text>
-                <text class="diag-sub" x="267" y="234" text-anchor="middle">Presigned PUT 저장</text>
+                <text class="diag-sub" x="267" y="234" text-anchor="middle">Presigned PUT · 아이콘</text>
 
                 <line class="diag-edge" x1="267" y1="196" x2="267" y2="104" marker-end="url(#modera-arrow)" />
                 <text class="diag-edge-label" x="275" y="154">③ 파일 존재 확인</text>
@@ -1257,52 +1267,57 @@
                 <line class="diag-edge" x1="342" y1="73" x2="370" y2="73" marker-end="url(#modera-arrow)" />
 
                 <rect class="diag-node diag-own" x="374" y="46" width="144" height="54" rx="8" />
-                <text class="diag-title" x="446" y="68" text-anchor="middle">Gemini 2.5 Flash</text>
-                <text class="diag-sub" x="446" y="84" text-anchor="middle">선별 → 분석 → 정리</text>
+                <text class="diag-title" x="446" y="68" text-anchor="middle">Gemini 2.5 · 3.5</text>
+                <text class="diag-sub" x="446" y="84" text-anchor="middle">역할 분리 · thinking=0</text>
 
                 <path class="diag-edge" d="M 446 100 V 134" marker-end="url(#modera-arrow)" />
 
                 <rect class="diag-node diag-own" x="374" y="138" width="144" height="50" rx="8" />
-                <text class="diag-title" x="446" y="159" text-anchor="middle">OpenSearch Nori</text>
-                <text class="diag-sub" x="446" y="175" text-anchor="middle">한국어 형태소 · BM25</text>
+                <text class="diag-title" x="446" y="159" text-anchor="middle">OpenSearch</text>
+                <text class="diag-sub" x="446" y="175" text-anchor="middle">Centroid · BM25 복구</text>
 
                 <path class="diag-edge" d="M 446 188 V 204" marker-end="url(#modera-arrow)" />
 
                 <rect class="diag-node diag-own" x="374" y="208" width="144" height="50" rx="8" />
                 <text class="diag-title" x="446" y="229" text-anchor="middle">pgvector (768d)</text>
-                <text class="diag-sub" x="446" y="245" text-anchor="middle">MRL 벡터 · RRF 결합</text>
+                <text class="diag-sub" x="446" y="245" text-anchor="middle">합성 재임베딩 · 임계값</text>
               </svg>
             </div>
-            <p class="case-caption">이미지 바이너리가 AI 서버 메모리를 거치지 않도록 서명 URL로 MinIO에 직송하고, 파일 존재를 확인한 뒤 분석과 색인을 시작합니다.</p>
+            <p class="case-caption">이미지 바이너리가 AI 서버 메모리를 거치지 않도록 서명 URL로 MinIO에 직송하고, 파일 존재를 확인한 뒤 분석·문서화와 벡터 색인을 수행합니다.</p>
           </figure>
           <figure class="case-figure">
             <figcaption>
-              <h4>카테고리 분류 정확도 개선</h4>
+              <h4>연관 이미지 품질과 LLM 단가 개선</h4>
             </figcaption>
-            <ul class="case-chart" role="list">
-              <li>
-                <span>초기 · 요약 텍스트 입력</span><strong>35%</strong>
-                <div class="case-bar" aria-hidden="true"><span class="case-bar-fill" style="width: 35%"></span></div>
-              </li>
-              <li>
-                <span>원본 이미지 직접 입력</span><strong>70%</strong>
-                <div class="case-bar" aria-hidden="true"><span class="case-bar-fill" style="width: 70%"></span></div>
-              </li>
-              <li class="case-chart-divider" aria-label="채점 기준 변경: 초기 1인 정답지에서 4인 다수결 정답지 111장으로 전환">
-                <span>채점 기준 전환 · 1인 정답지 → 4인 다수결 Gold Set(111장)</span>
-              </li>
-              <li>
-                <span>동일 모델 · 다수결 정답지 재채점</span><strong>91%</strong>
-                <div class="case-bar" aria-hidden="true"><span class="case-bar-fill" style="width: 91%"></span></div>
-              </li>
-              <li>
-                <span>최종 모델 · 추론 OFF · 3규칙</span><strong>93.6%</strong>
-                <div class="case-bar" aria-hidden="true"><span class="case-bar-fill" style="width: 93.6%"></span></div>
-              </li>
-            </ul>
-            <div class="case-chart-scale" aria-hidden="true"><span>0%</span><span>100%</span></div>
-            <p class="case-caption">개발자 1인 정답지의 편향을 발견하고 팀원 4명이 111장을 독립 분류(일치율 59%)해 다수결 정답지를 만들었습니다. 70% → 91% 구간에는 채점
-              기준 변경이 포함됩니다.</p>
+            <div class="case-chart-group">
+              <p class="case-chart-heading">연관 이미지 무관 혼입률 (운영 pgvector 실측)</p>
+              <ul class="case-chart" role="list">
+                <li>
+                  <span>기존 · 요약 단독 임베딩 (하한 0.68)</span><strong>~13%</strong>
+                  <div class="case-bar" aria-hidden="true"><span class="case-bar-fill" style="width: 65%"></span></div>
+                </li>
+                <li>
+                  <span>개선 · 제목+태그+요약 합성 (하한 0.72)</span><strong>3~4%</strong>
+                  <div class="case-bar" aria-hidden="true"><span class="case-bar-fill" style="width: 18%"></span></div>
+                </li>
+              </ul>
+              <div class="case-chart-scale" aria-hidden="true"><span>0%</span><span>20%</span></div>
+            </div>
+            <div class="case-chart-group">
+              <p class="case-chart-heading">대량 분석(AGENT) 출력 단가 (1M 토큰, 단가표 기준)</p>
+              <ul class="case-chart" role="list">
+                <li>
+                  <span>기존 · gemini-3.5-flash (thinking 기본 ON)</span><strong>$9.00</strong>
+                  <div class="case-bar" aria-hidden="true"><span class="case-bar-fill" style="width: 90%"></span></div>
+                </li>
+                <li>
+                  <span>개선 · gemini-2.5-flash (budget=0)</span><strong>$2.50</strong>
+                  <div class="case-bar" aria-hidden="true"><span class="case-bar-fill" style="width: 25%"></span></div>
+                </li>
+              </ul>
+              <div class="case-chart-scale" aria-hidden="true"><span>$0</span><span>$10</span></div>
+            </div>
+            <p class="case-caption">운영 pgvector 2,367쌍 재보정으로 유효 연관 결과도 131 → 172쌍(+31%)으로 늘었고, google-genai SDK 이전 후 실호출 로그에서 thinking 토큰 0(thoughts=None)을 검증했습니다.</p>
           </figure>
         </div>
         <div class="notes-copy">
@@ -1313,63 +1328,55 @@
               <dd>등록 API는 200 OK를 반환했지만 MinIO 버킷에는 파일이 저장되지 않았고, 안드로이드 PUT 요청에서 403(<code>SignatureDoesNotMatch</code>)과
                 재시도 불가 오류가 연쇄 발생했습니다.</dd>
               <dt>해결</dt>
-              <dd>Nginx 경로 재작성으로 깨지던 SigV4(AWS v4 서명) 경로를 <code>/pictures/</code> 직접 노출로 정정하고 AI 컨테이너의 MinIO 네트워크를
-                연결했습니다. 코드에서는 <code>s3v4</code> 서명 명시, 파일 존재 검증(<code>object_exists</code>) 후 분석 시작, 전건 실패 시 400/502 반환을
+              <dd>Nginx에 <code>/s3/ → minio:9000</code>과 <code>/api/v1/</code> 라우팅을 복구하고 AI 컨테이너를 MinIO 네트워크(<code>infra_default</code>)에
+                연결했습니다. 코드에서는 <code>s3v4</code> 서명 명시, <code>uploaded_at</code> 기반 중복 판정 교정, 미업로드·스토리지 장애 분리, 전건 실패 시 실패 응답을
                 적용했습니다.</dd>
               <dt>결과</dt>
-              <dd>서명 URL 발급 → PUT → 완료 검증 → 썸네일 생성 <strong>전 구간 E2E 복구</strong> 및 단위 회귀 테스트 구축.</dd>
+              <dd>서명 URL 발급 → PUT → 완료 검증 → 썸네일 생성 <strong>전 구간 E2E 복구</strong> 및 MinIO 비의존 단위 회귀 테스트 구축.</dd>
             </dl>
           </div>
           <div>
-            <h4>한국어 검색과 연관 이미지 품질 개선</h4>
+            <h4>문장형 검색 복구와 연관 이미지 실측 재보정</h4>
             <dl class="case-prs">
               <dt>문제</dt>
-              <dd>기본 OpenSearch는 한국어 형태소 검색이 불가능했고, 연관 이미지 추천에서는 무관한 화면이 약 13% 혼입되었습니다.</dd>
+              <dd>문장형 자연어 질의(<code>"싸피와 관련된 사진"</code>)가 BM25 <code>minimum_should_match</code>(75%)에 걸려 0건이 됐고, OpenSearch 매핑 드리프트(400)와 연관 추천 무관 혼입(약 13%)이 발생했습니다.</dd>
               <dt>해결</dt>
-              <dd>Nori 형태소 분석기를 포함한 Docker 이미지와 기동 시 인덱스 매핑 자가 교정 로직을 구축했습니다. Nori BM25 검색 결과가 부족할 때 벡터 검색을 RRF(순위 결합)로
-                합쳤고, 재임베딩 후 운영 데이터 2,367쌍의 유사도 분포로 기준을 재조정했습니다.</dd>
+              <dd>OpenSearch 동명 index template·기동 시 매핑 자가 교정과 BM25 불용어 스트립·후보풀 완화·승격 단조성 가드를 구현했습니다. 연관 추천은 Spring <code>pgvector</code> 다중 컷을 기준별 최대 유사도로 분리하고 <code>documentVector</code>를 제목+태그+요약 합성으로 재임베딩한 뒤 운영 2,367쌍으로 임계값을 재조정했습니다.</dd>
               <dt>결과</dt>
-              <dd>운영 표본(2,367쌍) 무관 이미지 혼입률 <strong>약 13% → 3~4%</strong> 감소, 재배포 시 매핑 드리프트 자가 복구.</dd>
+              <dd>문장형 질의 e2e 5/5 복구, 연관 이미지 무관 혼입 <strong>약 13% → 3~4%</strong> 감소 및 유효 연관 <strong>131 → 172쌍(+31%)</strong>.</dd>
             </dl>
           </div>
           <div>
-            <h4>토큰·임베딩 최적화 및 OCR 중복 규명</h4>
+            <h4>LLM 비용 구조 재설계, Centroid 영속화 및 OCR 중복 규명</h4>
             <dl class="case-prs">
               <dt>문제</dt>
-              <dd>3,072차원 임베딩이 <code>pgvector</code> 인덱스 상한(2,000차원)을 초과했고, 반복 규칙 프롬프트가 토큰 비용의 57%를 차지했습니다. 장문 OCR 텍스트
-                중복 문제도 확인되었습니다.</dd>
+              <dd>대량 분석이 고단가 <code>gemini-3.5-flash</code>($9/1M)와 기본 활성화된 thinking 토큰을 소비했고, 메모리 기반 카테고리 벡터가 재기동마다 휘발됐으며, 장문 OCR 중복이 프롬프트 절단 시 정상 한글을 밀어냈습니다.</dd>
               <dt>해결</dt>
-              <dd>MRL(앞쪽 차원 의미 압축)로 벡터를 768차원으로 축소하고 기존 카테고리 벡터를 캐싱했습니다. 추론 토큰 차단·Diff 교정·프롬프트 캐싱을 적용했으며, 80자 이상 OCR 41건
-                중 30건이 안드로이드 전송 단계에서 이미 중복됨을 규명해 클라이언트 팀에 원인을 전달했습니다.</dd>
+              <dd><code>google-genai</code> SDK 이전과 기능별 모델 역할 분리로 <code>GEMINI_THINKING_BUDGET=0</code>·토큰 계측을 적용하고 생성 경로를 Vertex AI(Agent Platform)로 분리했습니다. 카테고리 centroid를 OpenSearch에 영속화·배치 임베딩하고, 운영 OpenSearch·PostgreSQL 41건을 SQL 대조해 30건의 OCR 중복이 안드로이드 전송 단계에서 발생함을 확정했습니다.</dd>
               <dt>결과</dt>
-              <dd>이미지당 AI 토큰 비용 <strong>최대 50% 절감</strong>, 카테고리 임베딩 호출 <strong>최대 19회 → 2회</strong>(89.5%↓).</dd>
+              <dd>대량 분석 출력 단가 <strong>−72%</strong>(단가표 기준)·thinking <strong>0</strong> 실측, 시드 임베딩 <strong>17 RTT → 1 RTT</strong>, OCR 상류 계약 위반 확정.</dd>
             </dl>
           </div>
           <div>
-            <h4>문서화 경로 분리와 운영·배포 정합성</h4>
+            <h4>문서화·아이콘 레이스 해소 및 다중 사용자 리팩토링</h4>
             <dl class="case-prs">
               <dt>문제</dt>
-              <dd>문서화 기능이 검색 인덱스에 의존하면 OpenSearch 장애 시 함께 중단되었고, 전 컨테이너가 UTC로 동작하거나 Jenkins 배포 시 <code>.env</code> 권한
-                오류로 설정이 어긋났습니다.</dd>
+              <dd>신규 카테고리 생성 시 백그라운드 아이콘 생성(~20초)보다 콜백이 먼저 나가 앱에서 404(이틀간 37건)가 반복됐고, 단건 경로 7곳의 소유자 대조 누락과 재기동 시 <code>PROCESSING</code> 문서 고립 위험이 있었습니다.</dd>
               <dt>해결</dt>
-              <dd>분석이 끝난 이미지 데이터를 요청 본문으로 받아 Markdown을 생성하도록 분리했습니다. <code>Jenkinsfile</code>에 임시파일+<code>mv</code> 원자적
-                <code>.env</code> 교체와 전 컨테이너·PostgreSQL 영속 KST 타임존 통일을 적용했습니다.
-              </dd>
+              <dd>복수 이미지 문서화 API를 검색 인덱스 비의존 경로로 구축하고, 신규 아이콘 완성까지 콜백을 대기(<code>wait_pending</code>, 최대 30초)하도록 보완했습니다. 단건 7경로에 <code>_owned_image</code> 소유자 대조와 재기동 재큐잉을 추가하고, <code>main.py</code>를 1,321줄→258줄로 무동작변경 분리했습니다.</dd>
               <dt>결과</dt>
-              <dd>OpenSearch 장애와 무관한 문서화 독립 동작 및 <strong>9개 컨테이너·DB 전 계층 KST 일치</strong>.</dd>
+              <dd>신규 카테고리 빈 아이콘 404 레이스 해소, OpenAPI 24경로(4,660줄) <strong>바이트 동일성</strong> 유지, 다중 사용자 격리·복원력 확보.</dd>
             </dl>
           </div>
         </div>
         <div class="case-footer-grid">
           <div>
             <h4>핵심 기술 선택</h4>
-            <p>수백 장 동시 업로드 시 AI 서버 OOM을 막기 위해 MinIO Presigned PUT 직송을 채택했습니다. <code>pgvector</code> 2,000차원 상한 대응에는
-              양자화(<code>HalfVector</code>) 대신 의미 보존에 유리한 MRL 768차원 축소를 선택했습니다.</p>
+            <p>수백 장 동시 업로드 시 AI 서버 OOM을 막기 위해 MinIO Presigned PUT 직송을 채택했습니다. 생성 호출은 Vertex AI(Agent Platform)로 옮기되 임베딩은 GMS 768차원 경로로 유지해 기존 적재 벡터 공간과의 충돌을 피했고, 카테고리 아이콘은 <code>{CRC32}.png</code> 공유 키로 매핑 테이블 없이 전 사용자 1장을 재사용했습니다.</p>
           </div>
           <div>
             <h4>한계와 개선 방향</h4>
-            <p>Nori 분석기가 <code>'5만원'</code>을 <code>['5', '만', '원']</code>으로 분리해 가격 검색 노이즈가 생기고, 인메모리 작업
-              저장소(<code>JobStore</code>)는 재시작 시 이력이 유실됩니다. 향후 가격 복합 토큰 정규화와 Redis/DB 영속화·SSE 전환이 필요합니다.</p>
+            <p>인메모리 작업 저장소(<code>JobStore</code>)와 기동 시 끊긴 분석 재큐잉(<code>requeue_interrupted</code>)은 단일 프로세스 전제라 다중 워커 확장 시 중복 실행 위험이 있으며, 아이콘 대기가 분석 세마포어 슬롯(4개)을 점유합니다. 향후 Redis 상태 이전과 아이콘 대기 경로의 세마포어 분리가 필요합니다.</p>
           </div>
         </div>
       </div>

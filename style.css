@@ -163,16 +163,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
 .stack-items li > span:not(.skill-dots) { min-width: 0; overflow-wrap: anywhere; }
 .stack-items li:hover, .stack-items li:focus-visible { border-color: var(--stack-accent); transform: translateY(-1px); outline: none; }
 .stack-items li:focus-visible { box-shadow: 0 0 0 2px color-mix(in srgb, var(--stack-accent) 30%, transparent); }
-@media screen {
-  #stack:not([data-stack-ready]) .stack-detail { display: none; }
-  /* 설명 패널 스크립트가 없을 때는 선택한 기술 바로 아래에 근거를 표시합니다. */
-  #stack:not([data-stack-ready]) li[aria-description]:is(:hover, :focus) { flex-wrap: wrap; }
-  #stack:not([data-stack-ready]) li[aria-description]:is(:hover, :focus)::after {
-    content: attr(aria-description);
-    flex: 0 0 100%;
-    font-weight: 550;
-  }
-}
 .tech-icon { width: 18px; height: 18px; flex: none; display: block; }
 /* 숙련도 3단계 점: border 기반으로 그려 인쇄 시 배경 그래픽이 꺼져 있어도 유지됩니다. */
 .skill-dots { display: inline-flex; align-items: center; gap: 3px; margin-left: 3px; flex: none; }
