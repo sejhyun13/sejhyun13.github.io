@@ -3,20 +3,12 @@
   src: url('./assets/SUIT-Variable.woff2') format('woff2');
   font-weight: 100 900;
   font-display: swap;
-  unicode-range: U+0000-218F, U+2200-FFFF, U+10000-10FFFF;
 }
-/* SUIT의 화살표(→) 글리프가 부등호(>)처럼 보이는 문제를 막기 위해 화살표 대역만 D2Coding을 사용합니다. */
+/* SUIT 본문은 그대로 유지하고 화살표(→) 대역만 별도 패밀리로 분리합니다. */
 @font-face {
-  font-family: SUIT;
-  src: url('./assets/D2Coding.woff2') format('woff2');
-  font-weight: 100 599;
-  font-display: swap;
-  unicode-range: U+2190-21FF;
-}
-@font-face {
-  font-family: SUIT;
+  font-family: SUIT-Arrow;
   src: url('./assets/D2CodingBold.woff2') format('woff2');
-  font-weight: 600 900;
+  font-weight: 100 900;
   font-display: swap;
   unicode-range: U+2190-21FF;
 }
@@ -55,7 +47,7 @@
 :root[data-scene] { --ink: #000; --muted: var(--ink); --line: color-mix(in srgb, var(--ink) 22%, transparent); }
 :root[data-scene="light-ink"] { --ink: #fff; --paper: #151515; }
 /* 실제 문서 배경과 글자 대비가 접근성 검사에서도 함께 읽히도록 같은 색을 사용합니다. */
-body { margin: 0; color: var(--ink); background: var(--scene-color); font-family: SUIT, "Apple SD Gothic Neo", sans-serif; line-height: 1.55; word-break: keep-all; }
+body { margin: 0; color: var(--ink); background: var(--scene-color); font-family: SUIT-Arrow, SUIT, "Apple SD Gothic Neo", sans-serif; line-height: 1.55; word-break: keep-all; }
 code, pre, kbd, samp { font-family: D2Coding, monospace; }
 :where(h1, h2, h3, h4, p, figure, dl, dd, ol, ul) { margin: 0; }
 a { color: inherit; text-decoration: none; }
