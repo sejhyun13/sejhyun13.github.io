@@ -319,6 +319,7 @@ const backgroundLandmarks = [
 let detailReturnScroll = 0;
 let detailReturnTrigger = null;
 let detailActiveId = null;
+let detailSwitchAnim = null;
 
 function setHistoryUrl(projectId, mode = 'push') {
   if (location.protocol === 'file:') return;
@@ -334,30 +335,73 @@ function setHistoryUrl(projectId, mode = 'push') {
   }
 }
 
+function getProjectIndex(projectId) {
+  const list = window.PORTFOLIO_CONTENT?.projects ?? [];
+  return list.findIndex((item) => item.id === projectId);
+}
+
+function animateDetailSwitch(direction) {
+  const bodyEl = detailEl?.querySelector('.detail-body');
+  if (!bodyEl || typeof bodyEl.animate !== 'function') return;
+  detailSwitchAnim?.cancel();
+  if (reducedMotion.matches) {
+    detailSwitchAnim = bodyEl.animate(
+      [{ opacity: 0 }, { opacity: 1 }],
+      { duration: 160, easing: 'ease-out' }
+    );
+    return;
+  }
+  const offset = direction * 28;
+  detailSwitchAnim = bodyEl.animate(
+    [
+      { opacity: 0, transform: `translate3d(${offset}px, 0, 0)` },
+      { opacity: 1, transform: 'translate3d(0, 0, 0)' },
+    ],
+    { duration: 240, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' }
+  );
+}
+
 function openProjectDetail(projectId, { trigger = null, historyMode = 'push' } = {}) {
   if (!detailEl || typeof window.renderProjectDetail !== 'function') return;
   const wasOpen = Boolean(detailActiveId);
+  if (wasOpen && detailActiveId === projectId) return;
+
+  const prevIdx = wasOpen ? getProjectIndex(detailActiveId) : -1;
+  const nextIdx = getProjectIndex(projectId);
+  const direction = prevIdx >= 0 && nextIdx >= 0 && nextIdx < prevIdx ? -1 : 1;
+
   if (!wasOpen) {
     detailReturnScroll = window.scrollY;
     detailReturnTrigger = trigger ?? document.activeElement;
   }
-  if (!window.renderProjectDetail(projectId)) return;
+  if (!window.renderProjectDetail(projectId, { preserveTopbar: wasOpen })) return;
 
   detailActiveId = projectId;
   detailEl.hidden = false;
   detailEl.scrollTop = 0;
   root.setAttribute('data-detail-open', '');
   backgroundLandmarks.forEach((el) => { el.inert = true; });
-  requestAnimationFrame(() => detailEl.classList.add('is-open'));
+
+  if (wasOpen) {
+    detailEl.classList.add('is-open');
+    animateDetailSwitch(direction);
+  } else {
+    void detailEl.offsetWidth;
+    detailEl.classList.add('is-open');
+  }
 
   if (historyMode) {
     setHistoryUrl(projectId, wasOpen ? 'replace' : historyMode);
   }
-  detailEl.querySelector('.detail-back')?.focus({ preventScroll: true });
+  if (!wasOpen || !trigger?.closest?.('.detail-topbar')) {
+    detailEl.querySelector('.detail-back')?.focus({ preventScroll: true });
+  }
 }
 
 function closeProjectDetail({ updateHistory = true } = {}) {
   if (!detailEl || !detailActiveId) return;
+  detailSwitchAnim?.cancel();
+  detailSwitchAnim = null;
   detailActiveId = null;
   detailEl.classList.remove('is-open');
   detailEl.hidden = true;
@@ -460,7 +504,7 @@ document.addEventListener('click', (event) => {
   const switchBtn = event.target.closest('[data-switch-project]');
   if (switchBtn) {
     event.preventDefault();
-    openProjectDetail(switchBtn.dataset.switchProject, { historyMode: 'replace' });
+    openProjectDetail(switchBtn.dataset.switchProject, { trigger: switchBtn, historyMode: 'replace' });
     return;
   }
   if (event.target.closest('[data-close-detail]')) {

@@ -278,7 +278,7 @@
       </section>`;
   };
 
-  // 7. 메인 화면 프로젝트 섹션 (히어로 + 핵심 CTA + 핵심 성과 3지표 + 실제 서비스 화면 + 하단 CTA)
+  // 7. 메인 화면 프로젝트 섹션 (히어로 + 핵심 CTA + 핵심 성과 3지표 + 실제 서비스 화면)
   const renderProjectSummary = (p, nextProject) => {
     const ps = data.projectsSection;
     const gal = p.gallery;
@@ -344,12 +344,6 @@
           </dl>
         </div>
         ${galleryHtml}
-        <div class="wrap project-bottom-cta">
-          <button type="button" class="project-detail-bar" data-open-project="${esc(p.id)}">
-            <span class="project-detail-bar-label"><strong>${esc(p.title)}</strong><span>${esc(ps.detailCta)}</span></span>
-            ${icon('icon-arrow')}
-          </button>
-        </div>
 
         ${
           nextProject
@@ -362,7 +356,7 @@
   };
 
   // 8. 프로젝트 상세 전체 화면 뷰 (구현 내역 + 트러블슈팅 + 개별 도식)
-  const renderProjectDetail = (projectId) => {
+  const renderProjectDetail = (projectId, { preserveTopbar = false } = {}) => {
     const container = document.getElementById('project-detail');
     const idx = data.projects.findIndex((item) => item.id === projectId);
     if (!container || idx < 0) return false;
@@ -376,34 +370,7 @@
     const prs = ui.prsLabels;
     const renderSvg = window.renderSchematicSvg;
 
-    container.className = `project-detail theme-${p.id}`;
-    container.dataset.projectId = p.id;
-    container.innerHTML = `
-      <header class="detail-topbar">
-        <div class="wrap detail-topbar-inner">
-          <button type="button" class="detail-back" data-close-detail>
-            ${icon('icon-arrow', 'icon arrow-left')}
-            <span>${esc(ui.backLabel)}</span>
-          </button>
-          <nav class="detail-jump-nav" aria-label="${esc(p.title)} 상세 목차">
-            <a href="#detail-overview" data-detail-jump>${esc(ui.nav.overview)}</a>
-            <a href="#detail-impl" data-detail-jump>${esc(ui.nav.impl)}</a>
-            <a href="#detail-trouble" data-detail-jump>${esc(ui.nav.trouble)}</a>
-            <a href="#detail-retro" data-detail-jump>${esc(ui.nav.retro)}</a>
-          </nav>
-          <div class="detail-switcher">
-            ${data.projects
-              .map(
-                (other) =>
-                  `<button type="button" class="detail-pill" data-switch-project="${esc(other.id)}"${other.id === p.id ? ' aria-current="page"' : ''}>${esc(other.title)}</button>`
-              )
-              .join('')}
-            <button type="button" class="detail-close-icon" data-close-detail aria-label="${esc(ui.closeLabel)}">${icon('icon-close')}</button>
-          </div>
-        </div>
-      </header>
-
-      <div class="wrap detail-body">
+    const bodyInnerHtml = `
         <section id="detail-overview" class="detail-section detail-hero" aria-labelledby="detail-title">
           <div class="detail-identity">
             <img class="detail-icon" src="${esc(p.heroIcon.src)}" alt="" width="${p.heroIcon.width}" height="${p.heroIcon.height}">
@@ -585,8 +552,54 @@
                   </button>`
             }
           </div>
-        </nav>
-      </div>`;
+        </nav>`;
+
+    const existingTopbar = preserveTopbar ? container.querySelector('.detail-topbar') : null;
+    const existingBody = preserveTopbar ? container.querySelector('.detail-body') : null;
+
+    if (existingTopbar && existingBody) {
+      const wasOpenClass = container.classList.contains('is-open');
+      container.className = `project-detail${wasOpenClass ? ' is-open' : ''} theme-${p.id}`;
+      container.dataset.projectId = p.id;
+      const jumpNav = existingTopbar.querySelector('.detail-jump-nav');
+      if (jumpNav) jumpNav.setAttribute('aria-label', `${p.title} 상세 목차`);
+      existingTopbar.querySelectorAll('.detail-pill').forEach((pill) => {
+        if (pill.dataset.switchProject === p.id) pill.setAttribute('aria-current', 'page');
+        else pill.removeAttribute('aria-current');
+      });
+      existingBody.innerHTML = bodyInnerHtml;
+      mountOverviewDiagram(existingBody, p);
+      return true;
+    }
+
+    container.className = `project-detail theme-${p.id}`;
+    container.dataset.projectId = p.id;
+    container.innerHTML = `
+      <header class="detail-topbar">
+        <div class="wrap detail-topbar-inner">
+          <button type="button" class="detail-back" data-close-detail>
+            ${icon('icon-arrow', 'icon arrow-left')}
+            <span>${esc(ui.backLabel)}</span>
+          </button>
+          <nav class="detail-jump-nav" aria-label="${esc(p.title)} 상세 목차">
+            <a href="#detail-overview" data-detail-jump>${esc(ui.nav.overview)}</a>
+            <a href="#detail-impl" data-detail-jump>${esc(ui.nav.impl)}</a>
+            <a href="#detail-trouble" data-detail-jump>${esc(ui.nav.trouble)}</a>
+            <a href="#detail-retro" data-detail-jump>${esc(ui.nav.retro)}</a>
+          </nav>
+          <div class="detail-switcher">
+            ${data.projects
+              .map(
+                (other) =>
+                  `<button type="button" class="detail-pill" data-switch-project="${esc(other.id)}"${other.id === p.id ? ' aria-current="page"' : ''}>${esc(other.title)}</button>`
+              )
+              .join('')}
+            <button type="button" class="detail-close-icon" data-close-detail aria-label="${esc(ui.closeLabel)}">${icon('icon-close')}</button>
+          </div>
+        </div>
+      </header>
+
+      <div class="wrap detail-body">${bodyInnerHtml}</div>`;
 
     mountOverviewDiagram(container, p);
     return true;
