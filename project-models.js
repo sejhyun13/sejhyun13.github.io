@@ -134,12 +134,6 @@ function screenMaterial(url, planeWidth, planeHeight, {
   return mat;
 }
 
-function orbit(group, radius, color, tilt, rotY = -0.22) {
-  const ring = mesh(group, new THREE.TorusGeometry(radius, 0.014, 10, 112), matte(color, 0.94));
-  ring.rotation.set(tilt, rotY, 0);
-  return ring;
-}
-
 /**
  * Samsung Galaxy S Ultra 스타일 매트 3D 스마트폰 빌더
  * - 각진 직사각 모서리(작은 곡률), 플랫 측면 티타늄 레일
@@ -235,9 +229,11 @@ function wave(group, viewport, ctx) {
   const chassis = matte(0x182342, 0.93);
   const chassisRim = matte(0x3a5eb8, 0.90);
   const standMat = matte(0x283866, 0.92);
-  const white = matte(0xf5f8ff, 0.90);
-  const sky = matte(0x88beff, 0.90);
   const mint = matte(0x4be3a0, 0.90);
+  const flatWhite = new THREE.MeshBasicMaterial({ color: 0xf5f8ff, toneMapped: false });
+  const flatSky = new THREE.MeshBasicMaterial({ color: 0x8cc2ff, toneMapped: false });
+  const flatMicBg = new THREE.MeshBasicMaterial({ color: 0x3b66f2, toneMapped: false });
+  const flatMint = new THREE.MeshBasicMaterial({ color: 0x4be3a0, toneMapped: false });
 
   function addMonitor(parent, {
     width, height, depth, radius, url, x, y, z, rotY = 0, withStand = false, statusDot = false,
@@ -302,7 +298,7 @@ function wave(group, viewport, ctx) {
     x: 0.86, y: -0.94, z: 0.56, rotY: -0.10,
   });
 
-  // 좌측 하단: 구체화된 매트 음성 AI 프로세서 독 (9밴드 파형 + 마이크/상태 인디케이터)
+  // 좌측 하단: 매트 음성 AI 프로세서 독 (고정 플랫 9밴드 파형 + 마이크/상태 인디케이터)
   const waveDock = new THREE.Group();
   waveDock.position.set(-1.18, -0.94, 0.80);
   waveDock.rotation.set(-0.05, 0.16, -0.04);
@@ -311,34 +307,26 @@ function wave(group, viewport, ctx) {
   // 2단 매트 하우징 + 리세스드 어쿠스틱 베이
   mesh(waveDock, roundedSlab(2.04, 0.94, 0.14, 0.18, 0.024), matte(0x2144ba, 0.92));
   mesh(waveDock, roundedSlab(1.90, 0.78, 0.05, 0.13, 0.012), matte(0x162f85, 0.95), 0, 0, 0.065);
-  // 좌측 마이크 캡슐 아이콘 배지
-  const micDisc = new THREE.CylinderGeometry(0.16, 0.16, 0.04, 28);
-  micDisc.rotateX(Math.PI / 2);
-  mesh(waveDock, micDisc, matte(0x3b66f2, 0.90), -0.68, 0, 0.105);
-  mesh(waveDock, new THREE.CapsuleGeometry(0.042, 0.08, 8, 16), white, -0.68, 0.02, 0.135);
-  mesh(waveDock, roundedSlab(0.024, 0.06, 0.016, 0.008, 0.002), white, -0.68, -0.065, 0.135);
+  // 좌측 플랫 마이크 아이콘 배지
+  mesh(waveDock, roundedPlane(0.32, 0.32, 0.09), flatMicBg, -0.68, 0, 0.110);
+  mesh(waveDock, roundedPlane(0.076, 0.145, 0.036), flatWhite, -0.68, 0.022, 0.116);
+  mesh(waveDock, roundedPlane(0.024, 0.055, 0.008), flatWhite, -0.68, -0.075, 0.116);
   // 우상단 라이브 상태 LED 바
-  mesh(waveDock, roundedSlab(0.16, 0.032, 0.014, 0.014, 0.003), mint, 0.72, 0.28, 0.105);
+  mesh(waveDock, roundedPlane(0.16, 0.032, 0.012), flatMint, 0.72, 0.28, 0.112);
 
-  // 9개 매트 3D 음성 파형 바 + 하단 베이스 틱
+  // 9개 고정 플랫 음성 파형 바 (원형·원통형 질감 및 애니메이션 제거)
   const heights = [0.16, 0.30, 0.48, 0.62, 0.72, 0.56, 0.42, 0.28, 0.16];
-  const bars = heights.map((h, i) => {
+  heights.forEach((h, i) => {
     const bx = -0.34 + i * 0.145;
-    return mesh(
+    mesh(
       waveDock,
-      new THREE.CapsuleGeometry(0.044, Math.max(0.03, h - 0.088), 8, 16),
-      i % 2 ? white : sky,
+      roundedPlane(0.072, h, 0.018),
+      i % 2 ? flatWhite : flatSky,
       bx,
       0,
-      0.125
+      0.114
     );
   });
-
-  // 매트 궤도 링 + 궤도 위 이동 신호 노드
-  const ring = orbit(group, 2.38, 0x99b9ff, 1.08, -0.24);
-  const signalDot = mesh(ring, new THREE.SphereGeometry(0.065, 18, 12), mint, 2.38, 0, 0);
-  const orb = mesh(group, new THREE.SphereGeometry(0.095, 22, 14), white, 2.06, 1.24, 0.42);
-  const crystal = mesh(group, new THREE.OctahedronGeometry(0.155), sky, -2.12, 0.88, -0.20);
 
   const pointer = attachPointerTilt(viewport, 0.10, 0.15);
 
@@ -354,16 +342,6 @@ function wave(group, viewport, ctx) {
     statsPanel.position.y = 0.98 + Math.sin(t * 1.05 + 0.8) * 0.04;
     ordersPanel.position.y = -0.94 + Math.sin(t * 1.0 + 2.2) * 0.04;
     waveDock.position.y = -0.94 + Math.sin(t * 1.2) * 0.035;
-
-    bars.forEach((bar, i) => {
-      const amp = 0.75 + 0.45 * Math.sin(t * 3.4 - i * 0.72);
-      bar.scale.y = Math.max(0.32, amp);
-    });
-
-    ring.rotation.z = t * 0.14;
-    signalDot.position.set(Math.cos(t * 0.85) * 2.38, Math.sin(t * 0.85) * 2.38, 0);
-    orb.position.y = 1.24 + Math.sin(t * 1.25) * 0.07;
-    crystal.rotation.set(t * 0.4, t * 0.55, 0);
   }
 
   update.continuous = true;
@@ -443,12 +421,6 @@ function layers(group, viewport, ctx) {
     }
   }
 
-  // 매트 핫핑크 궤도 링 + 매트 구체 (상단 안내 문구를 가리지 않도록 하단부로 궤도 배치)
-  const ring = orbit(group, 2.48, 0xf2649f, 1.24, -0.14);
-  ring.position.set(0, -0.38, -0.22);
-  const orb1 = mesh(group, new THREE.SphereGeometry(0.085, 22, 14), blushMat, 2.18, 1.38, 0.44);
-  const orb2 = mesh(group, new THREE.SphereGeometry(0.070, 20, 12), pinkMat, -2.16, -1.24, -0.26);
-
   const pointer = attachPointerTilt(viewport, 0.11, 0.17);
 
   function update(progress, elapsedMs = 0) {
@@ -477,10 +449,6 @@ function layers(group, viewport, ctx) {
     rig.rotation.x = 0.06 + Math.sin(t * 0.55) * 0.02 + pointer.x;
     rig.rotation.y = -0.06 + Math.sin(t * 0.42) * 0.045 + pointer.y;
     rig.position.y = Math.sin(t * 0.85) * 0.04;
-
-    ring.rotation.z = -t * 0.12;
-    orb1.position.y = 1.38 + Math.sin(t * 1.35) * 0.08;
-    orb2.position.y = -1.24 + Math.cos(t * 1.15) * 0.07;
   }
 
   update.continuous = true;
@@ -569,9 +537,7 @@ function phone(group, viewport, ctx) {
   mesh(magnifier, new THREE.TorusGeometry(0.18, 0.036, 12, 36), amberMat);
   mesh(magnifier, new THREE.CapsuleGeometry(0.032, 0.18, 8, 12), matte(0x3a342c, 0.92), 0, -0.28, 0);
 
-  // 매트 골드 궤도 링 + 4각 매트 AI 스파클 별 클러스터
-  const ring = orbit(group, 2.24, 0xd88b00, 1.24, -0.22);
-  ring.position.set(0, -0.22, -0.08);
+  // 4각 매트 AI 스파클 별 클러스터
   const spark = new THREE.Group();
   spark.position.set(1.36, 1.24, 0.68);
   spark.rotation.z = 0.22;
@@ -611,9 +577,6 @@ function phone(group, viewport, ctx) {
     stars.forEach((star, i) => {
       star.rotation.y = Math.sin(t * (0.9 + i * 0.3)) * 0.45;
     });
-
-    ring.rotation.x = 1.24 - 0.07 * Math.sin(t * 0.78);
-    ring.rotation.z = t * 0.09;
   }
 
   update.continuous = true;

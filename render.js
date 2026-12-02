@@ -278,7 +278,7 @@
       </section>`;
   };
 
-  // 7. 메인 화면 프로젝트 섹션 (히어로 + 실제 서비스 화면 + 핵심 성과 3지표 + 자세히 보기 CTA)
+  // 7. 메인 화면 프로젝트 섹션 (히어로 + 핵심 CTA + 핵심 성과 3지표 + 실제 서비스 화면 + 하단 CTA)
   const renderProjectSummary = (p, nextProject) => {
     const ps = data.projectsSection;
     const gal = p.gallery;
@@ -322,9 +322,14 @@
               ${p.stack.map((tech) => `<li>${esc(tech)}</li>`).join('')}
             </ul>
             ${p.award ? `<p class="project-award"><strong>${esc(ps.awardLabel)}</strong> ${esc(p.award)}</p>` : ''}
+            <div class="project-hero-actions">
+              <button type="button" class="project-detail-btn" data-open-project="${esc(p.id)}">
+                <span>${esc(ps.detailCta)}</span>
+                ${icon('icon-arrow')}
+              </button>
+            </div>
           </div>
         </div>
-        ${galleryHtml}
         <div class="wrap project-brief">
           <dl class="case-metrics" aria-label="${esc(p.metricsLabel)}">
             ${p.metrics
@@ -337,12 +342,13 @@
               )
               .join('')}
           </dl>
-          <div class="project-brief-actions">
-            <button type="button" class="project-detail-btn" data-open-project="${esc(p.id)}">
-              <span>${esc(ps.detailCta)}</span>
-              ${icon('icon-arrow')}
-            </button>
-          </div>
+        </div>
+        ${galleryHtml}
+        <div class="wrap project-bottom-cta">
+          <button type="button" class="project-detail-bar" data-open-project="${esc(p.id)}">
+            <span class="project-detail-bar-label"><strong>${esc(p.title)}</strong><span>${esc(ps.detailCta)}</span></span>
+            ${icon('icon-arrow')}
+          </button>
         </div>
 
         ${

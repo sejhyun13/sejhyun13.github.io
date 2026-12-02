@@ -99,9 +99,9 @@ window.PORTFOLIO_CONTENT = {
     awards: {
       tab: '수상 내역',
       items: [
-        { title: '삼성 청년 SW·AI 아카데미 15기\n관통 프로젝트', badge: '최우수' },
-        { title: '삼성 청년 SW·AI 아카데미 15기\n공통 프로젝트', badge: '최우수' },
-        { title: '삼성 청년 SW·AI 아카데미 15기\n특화 프로젝트', badge: '최우수' },
+        { title: '삼성 청년 SW·AI 아카데미 15기\n관통 프로젝트', badge: '1등' },
+        { title: '삼성 청년 SW·AI 아카데미 15기\n공통 프로젝트', badge: '1등' },
+        { title: '삼성 청년 SW·AI 아카데미 15기\n특화 프로젝트', badge: '1등' },
       ],
     },
   },
@@ -218,7 +218,7 @@ window.PORTFOLIO_CONTENT = {
             name: 'Django',
             icon: 'tech-django',
             level: 2,
-            description: 'SSAFY 15기 관통 프로젝트(최우수상) 백엔드 REST API 구현',
+            description: 'SSAFY 15기 관통 프로젝트(1등) 백엔드 REST API 구현',
           },
         ],
       },
@@ -863,7 +863,7 @@ window.PORTFOLIO_CONTENT = {
     {
       id: 'motif',
       title: 'MOTIF',
-      period: '2026.08~09 · SSAFY 15기 특화 프로젝트 최우수상',
+      period: '2026.08~09 · SSAFY 15기 특화 프로젝트 1등',
       indexSummary: '영상 AI 분할 · GPU 추론 최적화',
       indexIcon: {
         className: 'index-icon-motif',
@@ -889,7 +889,7 @@ window.PORTFOLIO_CONTENT = {
         '서로 다른 공간에서 촬영한 아티스트와 팬의 영상을 자연스럽게 합성하는 서비스입니다. SAM 2.1·MatAnyone 영상 인물 분할 PoC부터 여러 영상 AI 모델의 Cloud Run GPU 서비스화, 가중치 로딩·CPU 프레임 보정 속도 최적화까지 맡았습니다.',
       role: '영상 객체 분할 PoC · 멀티 모델 GPU 파이프라인 서비스화 · 추론/보정 최적화',
       stack: ['SAM 2.1', 'MatAnyone', 'SVOR', 'RelightVid', 'GVHMR', 'Cloud Run GPU'],
-      award: 'SSAFY 15기 특화 프로젝트 최우수상',
+      award: 'SSAFY 15기 특화 프로젝트 1등',
       gallery: {
         layout: 'mobile',
         ariaLabel: 'MOTIF 실제 서비스 화면',
@@ -938,7 +938,7 @@ window.PORTFOLIO_CONTENT = {
       ],
       caseStudy: {
         title: '연구용 멀티 모델 영상 AI를 요청형 GPU 서비스로',
-        meta: '2026.08~09 · SSAFY 15기 특화 프로젝트 최우수상',
+        meta: '2026.08~09 · SSAFY 15기 특화 프로젝트 1등',
         summary:
           '서로 다른 공간에서 촬영한 아티스트와 팬의 영상을 자연스럽게 합성하는 영상 AI 서비스입니다. 프로젝트 초기에 클릭 기반 영상 인물 분리·제거 PoC를 검증했고, 여러 영상 AI 모델(SVOR·GVHMR·RelightVid)을 Cloud Run 요청형 GPU Job으로 서비스화하면서 가중치 로딩 병목과 CPU 프레임 보정 병목을 직접 계측해 해결했습니다.',
         diagram: {
@@ -1268,7 +1268,7 @@ window.PORTFOLIO_CONTENT = {
     {
       id: 'modera',
       title: 'MODERA',
-      period: '2026.07~08 · SSAFY 15기 공통 프로젝트 최우수상 · 팀장',
+      period: '2026.07~08 · SSAFY 15기 공통 프로젝트 1등 · 팀장',
       indexSummary: '멀티모달 LLM · 벡터 검색 보정',
       indexIcon: {
         className: 'index-icon-modera',
@@ -1294,7 +1294,7 @@ window.PORTFOLIO_CONTENT = {
         '캡처한 스크린샷을 멀티모달 LLM으로 분석·종합 문서화하고 자연어로 다시 찾는 서비스입니다. OpenSearch 문장형 검색 개선, pgvector 연관 추천 보정, 768차원 카테고리 대표 벡터 저장소, 역할별 멀티 모델 LLM 구조를 주도했습니다.',
       role: '팀장 · 멀티모달 AI 서버 코어 · 카테고리 벡터 저장소 · 검색/연관 보정',
       stack: ['Gemini 2.5 / 3.5 Flash', 'Vertex AI', 'pgvector', 'OpenSearch', 'FastAPI', 'google-genai'],
-      award: 'SSAFY 15기 공통 프로젝트 최우수상',
+      award: 'SSAFY 15기 공통 프로젝트 1등',
       gallery: {
         layout: 'mobile',
         ariaLabel: 'MODERA 실제 서비스 화면',
@@ -1343,7 +1343,7 @@ window.PORTFOLIO_CONTENT = {
       ],
       caseStudy: {
         title: '스크린샷을 검색·문서화 가능한 지식 벡터로',
-        meta: '2026.07~08 · SSAFY 15기 공통 프로젝트 최우수상 · 팀장 · AI 리드',
+        meta: '2026.07~08 · SSAFY 15기 공통 프로젝트 1등 · 팀장 · AI 리드',
         summary:
           '갤러리에 쌓인 쿠폰·일정·오류 화면을 멀티모달 LLM으로 분석해 자연어로 다시 찾고 Markdown 문서로 묶어 주는 서비스입니다. 팀장으로 기획·발표를 이끌며 AI 서버 초기 골격, 768차원 카테고리 대표 벡터 저장소와 공유 아이콘, 복수 이미지 종합 문서화, 역할별 멀티 모델 LLM(Vertex AI/GMS), 문장형 검색 복구와 pgvector 연관 추천 보정을 구현했습니다.',
         diagram: {

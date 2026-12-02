@@ -239,6 +239,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
   }
   :root:not([data-scene]) :is(.dva, .motif) {
     --ink: #fff;
+    --paper: #151515;
     --muted: #fff;
     --line: #ffffff38;
     color: var(--ink);
@@ -265,7 +266,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
 .stack { display: flex; flex-wrap: wrap; gap: 7px; list-style: none; padding: 0; margin-top: 21px; }
 .stack li { padding: 3.5px 8.5px; border: 1px solid color-mix(in srgb, var(--ink) 58%, transparent); border-radius: 4px; font-size: 13px; font-weight: 690; }
 
-.project-art { grid-area: art; min-width: 0; align-self: start; }
+.project-art { grid-area: art; min-width: 0; align-self: center; }
 .art-viewport { position: relative; display: grid; place-items: center; aspect-ratio: 1.08; }
 .art-fallback { width: 42%; height: auto; stroke-width: 1.25; }
 .art-fallback-img { position: absolute; max-width: 72%; max-height: 72%; width: auto; height: auto; border-radius: 16px; box-shadow: 0 18px 36px #10101844; }
@@ -358,29 +359,105 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
   text-align: center;
 }
 
-.project-brief { width: min(100%, var(--wrap)); margin-top: clamp(28px, 3.8vw, 44px); }
-.project-brief .case-metrics { margin-top: 0; }
-.project-brief-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 20px; }
+.project-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  margin-top: clamp(22px, 2.6vw, 28px);
+}
 .project-detail-btn {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  min-height: 46px;
-  padding: 0 18px 0 22px;
-  border: 1px solid var(--ink);
-  border-radius: 24px;
+  justify-content: center;
+  gap: 12px;
+  min-height: 54px;
+  padding: 0 22px 0 26px;
+  border: 0;
+  border-radius: 999px;
   background: var(--ink);
   color: var(--paper);
   font: inherit;
-  font-size: .95rem;
-  font-weight: 780;
+  font-size: 1.02rem;
+  font-weight: 820;
+  letter-spacing: -.015em;
   cursor: pointer;
-  transition: background-color 160ms, color 160ms, transform 160ms;
+  box-shadow: 0 12px 28px rgba(6, 8, 18, .28);
+  transition: background-color 180ms cubic-bezier(.22, 1, .36, 1), transform 180ms cubic-bezier(.22, 1, .36, 1), box-shadow 180ms cubic-bezier(.22, 1, .36, 1);
 }
-.project-detail-btn:hover { background: transparent; color: var(--ink); }
-.project-detail-btn:active { transform: translateY(1px); }
-.project-detail-btn .icon { width: 18px; height: 18px; transition: transform 160ms; }
-.project-detail-btn:hover .icon { transform: translateX(3px); }
+.modera .project-detail-btn {
+  box-shadow: 0 10px 24px rgba(68, 42, 8, .22);
+}
+.project-detail-btn:hover {
+  background: var(--case-mark);
+  transform: translateY(-2px);
+  box-shadow: 0 16px 34px rgba(6, 8, 18, .34);
+}
+.modera .project-detail-btn:hover {
+  box-shadow: 0 14px 30px rgba(68, 42, 8, .28);
+}
+.project-detail-btn:active { transform: translateY(0); }
+.project-detail-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+.project-detail-btn .icon { width: 20px; height: 20px; stroke-width: 2.1; transition: transform 180ms cubic-bezier(.22, 1, .36, 1); }
+.project-detail-btn:hover .icon { transform: translateX(4px); }
+
+.project-brief { width: min(100%, var(--wrap)); margin-top: clamp(26px, 3.2vw, 38px); }
+.project-brief .case-metrics { margin-top: 0; }
+
+.project-bottom-cta {
+  width: min(100%, var(--wrap));
+  margin-top: clamp(26px, 3.4vw, 38px);
+}
+.project-detail-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  min-height: 60px;
+  padding: 15px 22px;
+  border: 1px solid color-mix(in srgb, var(--ink) 32%, transparent);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--ink) 9%, transparent);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 180ms cubic-bezier(.22, 1, .36, 1), color 180ms cubic-bezier(.22, 1, .36, 1), border-color 180ms cubic-bezier(.22, 1, .36, 1), transform 180ms cubic-bezier(.22, 1, .36, 1);
+}
+.modera .project-detail-bar {
+  background: #fffdf6;
+  border-color: color-mix(in srgb, #9e5100 34%, transparent);
+}
+.project-detail-bar:hover {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+  transform: translateY(-1px);
+}
+.project-detail-bar:active { transform: translateY(0); }
+.project-detail-bar:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+.project-detail-bar-label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  font-size: 1rem;
+  font-weight: 760;
+  line-height: 1.35;
+}
+.project-detail-bar-label strong {
+  font-weight: 860;
+  letter-spacing: -.015em;
+}
+.project-detail-bar .icon {
+  width: 21px;
+  height: 21px;
+  stroke-width: 2;
+  flex: none;
+  transition: transform 180ms cubic-bezier(.22, 1, .36, 1);
+}
+.project-detail-bar:hover .icon { transform: translateX(4px); }
 
 .project-notes { width: min(100%, var(--wrap)); margin-top: clamp(57px, 8vw, 115px); }
 .case-header { max-width: 68ch; }
@@ -977,6 +1054,8 @@ html[data-detail-open], html[data-detail-open] body { overflow: hidden; }
   .index-arrow { display: block; }
   .project { padding-top: 28px; }
   .project-layout { grid-template: "heading" "art" "copy" / minmax(0, 1fr); gap: 22px; }
+  .project-detail-btn { width: 100%; justify-content: space-between; }
+  .project-detail-bar { padding: 14px 18px; }
   .project-gallery-desktop { grid-template-columns: minmax(0, 1fr); }
   .project-gallery-desktop .project-shot.is-featured { grid-row: auto; }
   .project-gallery-mobile {
@@ -1036,7 +1115,7 @@ html[data-detail-open], html[data-detail-open] body { overflow: hidden; }
 }
 @media (prefers-reduced-motion: reduce) {
   :root { scroll-behavior: auto; }
-  .intro-link, .project-detail, .image-lightbox, .lightbox-img, .project-shot-btn, .project-shot-frame img { transition: none; }
+  .intro-link, .project-detail, .project-detail-btn, .project-detail-bar, .image-lightbox, .lightbox-img, .project-shot-btn, .project-shot-frame img { transition: none; }
 }
 
 /* PDF 저장 및 인쇄용 문서 레이아웃: 모든 프로필 탭을 펼치고 고대비·페이지 분할을 정리합니다. */
@@ -1072,7 +1151,8 @@ html[data-detail-open], html[data-detail-open] body { overflow: hidden; }
   .profile-controls,
   .project-index,
   .project-art,
-  .project-brief-actions,
+  .project-hero-actions,
+  .project-bottom-cta,
   .project-next,
   .project-detail,
   .image-lightbox,

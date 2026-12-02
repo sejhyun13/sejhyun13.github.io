@@ -270,7 +270,7 @@ const observer = new IntersectionObserver((entries) => {
       continue;
     }
 
-    modelModule ??= import('./project-models.js');
+    modelModule ??= import('./project-models.js?v=2');
     modelModule.then(({ createProjectModel }) => {
       if (!viewport.classList.contains('is-visible')) return;
       if (!models.has(viewport)) {
