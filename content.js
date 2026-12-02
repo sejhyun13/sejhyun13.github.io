@@ -1494,7 +1494,7 @@ window.PORTFOLIO_CONTENT = {
             points: [
               '**작업별 모델 분리와 `google-genai` 이전**: 대량 분석(`gemini-2.5-flash`), 종합 문서화(`gemini-3.5-flash`), 검색어 파싱(`gemini-2.5-flash-lite`)으로 모델을 나누고 `google-genai` SDK로 옮기며 호출별 토큰 사용량 로그를 붙였습니다.',
               '**세대별 thinking 제어(`budget=0` 확인)**: `2.5` 계열은 `thinking_budget=0`, `3.x` 계열은 `thinking_level`로 분기하고, 실제 호출 로그에서 추론 토큰이 0(`thoughts=None`)임을 확인했습니다.',
-              '**Vertex AI 생성과 GMS 768차원 임베딩 분리**: 텍스트 생성은 Vertex AI(`enterprise=True`, `global`)로 옮기되, 기존 DB에 쌓인 벡터와 호환되도록 임베딩은 GMS 768차원 경로로 유지했습니다.',
+              '**Vertex AI 생성과 MRL 768차원 임베딩 분리**: Gemini 임베딩(기본 3072차원)은 `pgvector` 인덱스 차원 제약(최대 2,000차원)과 저장·검색 효율을 고려해 마트료시카 표현 학습(MRL) 기반 `768차원` 출력으로 축소해 적재했습니다. 텍스트 생성을 Vertex AI(`enterprise=True`, `global`)로 옮길 때도 기존 벡터와 호환되도록 임베딩은 GMS 768차원 경로로 유지했습니다.',
             ],
             outcome: '대량 분석 모델 출력 단가 **$9.00 → $2.50/1M**(−72%, 단가표 기준), 실호출 **thinking 0** 확인',
             diagram: {
@@ -1524,7 +1524,7 @@ window.PORTFOLIO_CONTENT = {
                 {
                   step: '04. EMBED',
                   title: 'GMS 768d',
-                  sub: ['기존 벡터공간 보존', '불일치 단건 폴백'],
+                  sub: ['MRL 3072→768 축소', '벡터 호환·단건 폴백'],
                   tone: 'own',
                   db: true,
                 },
@@ -1645,7 +1645,7 @@ window.PORTFOLIO_CONTENT = {
         footer: [
           {
             title: '핵심 기술 선택',
-            body: '모든 요청을 비싼 단일 모델로 처리하지 않고 대량 분석(`2.5-flash`, `thinking=0`)과 종합 문서화(`3.5-flash`)로 모델을 나눠 비용과 품질의 균형을 맞췄습니다. 생성 경로를 Vertex AI로 옮길 때도 기존 벡터 호환을 지키려 임베딩은 GMS 768차원 경로로 유지했고, 자연어 검색(OpenSearch)·연관 추천(pgvector)·카테고리 대표 벡터(전용 768d 인덱스)의 저장소를 목적에 맞게 분리했습니다.',
+            body: '모든 요청을 비싼 단일 모델로 처리하지 않고 대량 분석(`2.5-flash`, `thinking=0`)과 종합 문서화(`3.5-flash`)로 모델을 나눠 비용과 품질의 균형을 맞췄습니다. Gemini 임베딩(기본 3072차원)은 `pgvector` 벡터 인덱스 제약(2,000차원)과 저장·검색 효율을 고려해 마트료시카 표현 학습(MRL) 기반 `768차원`으로 축소 적재했고, 자연어 검색(OpenSearch)·연관 추천(pgvector)·카테고리 대표 벡터(전용 768d 인덱스)의 저장소를 목적에 맞게 분리했습니다.',
           },
           {
             title: '회고와 개선 방향',
