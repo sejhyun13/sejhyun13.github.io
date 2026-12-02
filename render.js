@@ -10,7 +10,7 @@
       .replaceAll('"', '&quot;')
       .replaceAll("'", '&#39;');
 
-  // content.js에서 작성한 **강조**, `코드`, 줄바꿈(\n)을 안전하게 HTML로 변환합니다.
+  // content.js의 **강조**, `코드`, 줄바꿈(\n)을 안전하게 HTML로 변환합니다.
   const fmt = (str) => {
     const tokens = [];
     const safe = esc(str).replace(/`([^`]+)`/g, (_, code) => {
@@ -29,6 +29,24 @@
   const skillDots = (level, label) => {
     const a11y = label ? ` role="img" aria-label="${esc(label)}"` : ' aria-hidden="true"';
     return `<span class="skill-dots" data-level="${esc(level)}"${a11y}><i></i><i></i><i></i></span>`;
+  };
+
+  const mountOverviewDiagram = (rootEl, project) => {
+    const diag = project.caseStudy?.diagram;
+    if (!diag?.templateId) return;
+    const host = rootEl.querySelector(`[data-diagram-host="${project.id}"]`);
+    const tpl = document.getElementById(diag.templateId);
+    if (!host || !tpl) return;
+    const frag = tpl.content.cloneNode(true);
+    const svg = frag.querySelector('svg');
+    if (svg && diag.ariaLabel) svg.setAttribute('aria-label', diag.ariaLabel);
+    if (diag.labels) {
+      for (const [slot, text] of Object.entries(diag.labels)) {
+        const el = frag.querySelector(`[data-slot="${slot}"]`);
+        if (el) el.textContent = text;
+      }
+    }
+    host.appendChild(frag);
   };
 
   // 메타 정보 동기화
@@ -58,15 +76,12 @@
       </div>`;
   };
 
-  // 2. 우측 섹션 인덱스
+  // 2. 우측 섹션 인덱스 (메인 간략화에 맞춰 프로젝트 루트 항목만 표시)
   const renderSectionIndex = () => {
     const si = data.sectionIndex;
     const items = [
       ...si.staticItems,
-      ...data.projects.flatMap((p) => [
-        { href: `#${p.id}`, label: p.title },
-        { href: `#${p.id}-notes`, label: `${p.title} ${si.projectNotesSuffix}`, sub: true },
-      ]),
+      ...data.projects.map((p) => ({ href: `#${p.id}`, label: p.title, sub: true })),
     ];
     return items
       .map(
@@ -263,11 +278,26 @@
       </section>`;
   };
 
-  // 7. 개별 프로젝트 섹션
-  const renderProject = (p, nextProject) => {
+  // 7. 메인 화면 프로젝트 섹션 (히어로 + 실제 서비스 화면 + 핵심 성과 3지표 + 자세히 보기 CTA)
+  const renderProjectSummary = (p, nextProject) => {
     const ps = data.projectsSection;
-    const cs = p.caseStudy;
-    const prs = ps.prsLabels;
+    const gal = p.gallery;
+    const galleryHtml = gal?.items?.length
+      ? `
+        <div class="wrap project-gallery project-gallery-${esc(gal.layout ?? 'desktop')}" role="region" aria-label="${esc(gal.ariaLabel ?? `${p.title} 실제 서비스 화면`)}" tabindex="0">
+          ${gal.items
+            .map(
+              (item) => `
+            <figure class="project-shot${item.featured ? ' is-featured' : ''}">
+              <div class="project-shot-frame">
+                <img src="${esc(item.src)}" alt="${esc(item.alt)}" width="${item.width}" height="${item.height}" decoding="async">
+              </div>
+              <figcaption>${esc(item.caption)}</figcaption>
+            </figure>`
+            )
+            .join('')}
+        </div>`
+      : '';
     return `
       <section id="${esc(p.id)}" class="project ${esc(p.id)}" aria-labelledby="${esc(p.id)}-title">
         <div class="wrap project-layout">
@@ -275,6 +305,7 @@
             <img class="project-icon" src="${esc(p.heroIcon.src)}" alt="" width="${p.heroIcon.width}" height="${p.heroIcon.height}">
             <h2 id="${esc(p.id)}-title">${esc(p.title)}</h2>
             <p class="project-subtitle">${fmt(p.subtitle)}</p>
+            <p class="project-period">${esc(p.period)}</p>
           </div>
           <figure class="project-art">
             <div class="art-viewport" data-model="${esc(p.art.model)}" role="img" aria-label="${esc(p.art.ariaLabel)}">
@@ -291,14 +322,10 @@
             ${p.award ? `<p class="project-award"><strong>${esc(ps.awardLabel)}</strong> ${esc(p.award)}</p>` : ''}
           </div>
         </div>
-        <div id="${esc(p.id)}-notes" class="wrap project-notes">
-          <header class="case-header">
-            <h3>${esc(cs.title)}</h3>
-            <p class="case-meta">${esc(cs.meta)}</p>
-            <p>${fmt(cs.summary)}</p>
-          </header>
-          <dl class="case-metrics" aria-label="${esc(cs.metricsLabel)}">
-            ${cs.metrics
+        ${galleryHtml}
+        <div class="wrap project-brief">
+          <dl class="case-metrics" aria-label="${esc(p.metricsLabel)}">
+            ${p.metrics
               .map(
                 (m) => `
               <div>
@@ -308,17 +335,107 @@
               )
               .join('')}
           </dl>
+          <div class="project-brief-actions">
+            <button type="button" class="project-detail-btn" data-open-project="${esc(p.id)}">
+              <span>${esc(ps.detailCta)}</span>
+              ${icon('icon-arrow')}
+            </button>
+          </div>
+        </div>
+
+        ${
+          nextProject
+            ? `<div class="wrap project-next">
+                <a href="#${esc(nextProject.id)}"><span>${esc(ps.nextLabel)}</span><strong>${esc(nextProject.title)}</strong>${icon('icon-arrow')}</a>
+              </div>`
+            : ''
+        }
+      </section>`;
+  };
+
+  // 8. 프로젝트 상세 전체 화면 뷰 (구현 내역 + 트러블슈팅 + 개별 도식)
+  const renderProjectDetail = (projectId) => {
+    const container = document.getElementById('project-detail');
+    const idx = data.projects.findIndex((item) => item.id === projectId);
+    if (!container || idx < 0) return false;
+
+    const p = data.projects[idx];
+    const prevProject = data.projects[idx - 1] ?? null;
+    const nextProject = data.projects[idx + 1] ?? null;
+    const ps = data.projectsSection;
+    const ui = ps.detailUi;
+    const cs = p.caseStudy;
+    const prs = ui.prsLabels;
+    const renderSvg = window.renderSchematicSvg;
+
+    container.className = `project-detail theme-${p.id}`;
+    container.dataset.projectId = p.id;
+    container.innerHTML = `
+      <header class="detail-topbar">
+        <div class="wrap detail-topbar-inner">
+          <button type="button" class="detail-back" data-close-detail>
+            ${icon('icon-arrow', 'icon arrow-left')}
+            <span>${esc(ui.backLabel)}</span>
+          </button>
+          <nav class="detail-jump-nav" aria-label="${esc(p.title)} 상세 목차">
+            <a href="#detail-overview" data-detail-jump>${esc(ui.nav.overview)}</a>
+            <a href="#detail-impl" data-detail-jump>${esc(ui.nav.impl)}</a>
+            <a href="#detail-trouble" data-detail-jump>${esc(ui.nav.trouble)}</a>
+            <a href="#detail-retro" data-detail-jump>${esc(ui.nav.retro)}</a>
+          </nav>
+          <div class="detail-switcher">
+            ${data.projects
+              .map(
+                (other) =>
+                  `<button type="button" class="detail-pill" data-switch-project="${esc(other.id)}"${other.id === p.id ? ' aria-current="page"' : ''}>${esc(other.title)}</button>`
+              )
+              .join('')}
+            <button type="button" class="detail-close-icon" data-close-detail aria-label="${esc(ui.closeLabel)}">${icon('icon-close')}</button>
+          </div>
+        </div>
+      </header>
+
+      <div class="wrap detail-body">
+        <section id="detail-overview" class="detail-section detail-hero" aria-labelledby="detail-title">
+          <div class="detail-identity">
+            <img class="detail-icon" src="${esc(p.heroIcon.src)}" alt="" width="${p.heroIcon.width}" height="${p.heroIcon.height}">
+            <div>
+              <h2 id="detail-title">${esc(p.title)} · ${esc(cs.title)}</h2>
+              <p class="case-meta">${esc(cs.meta)}</p>
+            </div>
+          </div>
+          <p class="detail-summary">${fmt(cs.summary)}</p>
+          <div class="detail-meta-strip">
+            <p class="project-role"><strong>${esc(ps.roleLabel)}</strong> ${esc(p.role)}</p>
+            ${p.award ? `<p class="project-award"><strong>${esc(ps.awardLabel)}</strong> ${esc(p.award)}</p>` : ''}
+            <ul class="stack" aria-label="${esc(ps.stackLabel)}">
+              ${p.stack.map((tech) => `<li>${esc(tech)}</li>`).join('')}
+            </ul>
+          </div>
+
+          <dl class="case-metrics" aria-label="${esc(p.metricsLabel)}">
+            ${p.metrics
+              .map(
+                (m) => `
+              <div>
+                <dt>${esc(m.label)}</dt>
+                <dd><strong>${esc(m.value)}</strong><span>${esc(m.detail)}</span></dd>
+              </div>`
+              )
+              .join('')}
+          </dl>
+
           <div class="case-visuals">
             <figure class="case-figure">
               <figcaption>
-                <h4>${esc(cs.diagram.title)}</h4>
+                <h3>${esc(cs.diagram.title)}</h3>
               </figcaption>
               <div class="case-diagram-scroll" role="region" aria-label="${esc(cs.diagram.scrollLabel)}" tabindex="0" data-diagram-host="${esc(p.id)}"></div>
               <p class="case-caption">${fmt(cs.diagram.caption)}</p>
             </figure>
             <figure class="case-figure">
               <figcaption>
-                <h4>${esc(cs.charts.title)}</h4>
+                <h3>${esc(cs.charts.title)}</h3>
               </figcaption>
               ${cs.charts.groups
                 .map(
@@ -343,25 +460,76 @@
               <p class="case-caption">${fmt(cs.charts.caption)}</p>
             </figure>
           </div>
-          <div class="notes-copy">
-            ${cs.stories
+        </section>
+
+        <section id="detail-impl" class="detail-section" aria-labelledby="detail-impl-heading">
+          <div class="detail-section-head">
+            <h3 id="detail-impl-heading">${esc(ui.implTitle)}</h3>
+            <p>${esc(ui.implLead)}</p>
+          </div>
+          <div class="detail-items">
+            ${cs.implementations
               .map(
-                (st) => `
-              <div>
-                <h4>${esc(st.title)}</h4>
-                <dl class="case-prs">
-                  <dt>${esc(prs.problem)}</dt>
-                  <dd>${fmt(st.problem)}</dd>
-                  <dt>${esc(prs.solution)}</dt>
-                  <dd>${fmt(st.solution)}</dd>
-                  <dt>${esc(prs.result)}</dt>
-                  <dd>${fmt(st.result)}</dd>
-                </dl>
-              </div>`
+                (item, i) => `
+              <article class="detail-item">
+                <figure class="detail-schematic">
+                  <div class="detail-schematic-scroll" role="region" aria-label="${esc(item.title)} 구조 도식" tabindex="0">
+                    ${renderSvg ? renderSvg(item.diagram, `${p.id}-impl-${i + 1}`) : ''}
+                  </div>
+                </figure>
+                <div class="detail-item-copy">
+                  <h4>${esc(item.title)}</h4>
+                  <p class="detail-item-summary">${fmt(item.summary)}</p>
+                  <ul class="detail-points">
+                    ${item.points.map((pt) => `<li>${fmt(pt)}</li>`).join('')}
+                  </ul>
+                  <p class="detail-outcome"><strong>${esc(ui.outcomeLabel)}</strong><span>${fmt(item.outcome)}</span></p>
+                </div>
+              </article>`
               )
               .join('')}
           </div>
-          <div class="case-footer-grid">
+        </section>
+
+        <section id="detail-trouble" class="detail-section" aria-labelledby="detail-trouble-heading">
+          <div class="detail-section-head">
+            <h3 id="detail-trouble-heading">${esc(ui.troubleTitle)}</h3>
+            <p>${esc(ui.troubleLead)}</p>
+          </div>
+          <div class="detail-items">
+            ${cs.troubleshooting
+              .map(
+                (item, i) => `
+              <article class="detail-item">
+                <figure class="detail-schematic">
+                  <div class="detail-schematic-scroll" role="region" aria-label="${esc(item.title)} 해결 도식" tabindex="0">
+                    ${renderSvg ? renderSvg(item.diagram, `${p.id}-trouble-${i + 1}`) : ''}
+                  </div>
+                </figure>
+                <div class="detail-item-copy">
+                  <h4>${esc(item.title)}</h4>
+                  <dl class="case-prs detail-prs">
+                    <dt>${esc(prs.problem)}</dt>
+                    <dd>${fmt(item.problem)}</dd>
+                    <dt>${esc(prs.cause)}</dt>
+                    <dd>${fmt(item.cause)}</dd>
+                    <dt>${esc(prs.solution)}</dt>
+                    <dd>${fmt(item.solution)}</dd>
+                    <dt>${esc(prs.result)}</dt>
+                    <dd>${fmt(item.result)}</dd>
+                  </dl>
+                </div>
+              </article>`
+              )
+              .join('')}
+          </div>
+        </section>
+
+        <section id="detail-retro" class="detail-section" aria-labelledby="detail-retro-heading">
+          <div class="detail-section-head">
+            <h3 id="detail-retro-heading">${esc(ui.nav.retro)}</h3>
+          </div>
+          <div class="case-footer-grid detail-footer-grid">
             ${cs.footer
               .map(
                 (f) => `
@@ -372,18 +540,45 @@
               )
               .join('')}
           </div>
-        </div>
-        ${
-          nextProject
-            ? `<div class="wrap project-next">
-                <a href="#${esc(nextProject.id)}"><span>${esc(ps.nextLabel)}</span><strong>${esc(nextProject.title)}</strong>${icon('icon-arrow')}</a>
-              </div>`
-            : ''
-        }
-      </section>`;
+        </section>
+
+        <nav class="detail-bottom-nav" aria-label="다른 프로젝트 이동">
+          <div class="detail-bottom-slot">
+            ${
+              prevProject
+                ? `<button type="button" class="detail-nav-btn" data-switch-project="${esc(prevProject.id)}">
+                    ${icon('icon-arrow', 'icon arrow-left')}
+                    <span><small>${esc(ui.prevProject)}</small><strong>${esc(prevProject.title)}</strong></span>
+                  </button>`
+                : `<button type="button" class="detail-nav-btn" data-close-detail>
+                    ${icon('icon-arrow', 'icon arrow-left')}
+                    <span><small>메인으로</small><strong>${esc(ui.backLabel)}</strong></span>
+                  </button>`
+            }
+          </div>
+          <div class="detail-bottom-slot detail-bottom-right">
+            ${
+              nextProject
+                ? `<button type="button" class="detail-nav-btn" data-switch-project="${esc(nextProject.id)}">
+                    <span><small>${esc(ui.nextProject)}</small><strong>${esc(nextProject.title)}</strong></span>
+                    ${icon('icon-arrow')}
+                  </button>`
+                : `<button type="button" class="detail-nav-btn" data-close-detail>
+                    <span><small>메인으로</small><strong>${esc(ui.backLabel)}</strong></span>
+                    ${icon('icon-arrow')}
+                  </button>`
+            }
+          </div>
+        </nav>
+      </div>`;
+
+    mountOverviewDiagram(container, p);
+    return true;
   };
 
-  // 8. 푸터
+  window.renderProjectDetail = renderProjectDetail;
+
+  // 9. 푸터
   const renderFooter = () => {
     const f = data.footer;
     return `
@@ -407,27 +602,8 @@
       renderStack(),
       renderAiWorkflow(),
       renderProjectIndex(),
-      ...data.projects.map((p, idx) => renderProject(p, data.projects[idx + 1] ?? null)),
+      ...data.projects.map((p, idx) => renderProjectSummary(p, data.projects[idx + 1] ?? null)),
     ].join('');
-
-    // 구조도 SVG 템플릿을 복제하고 content.js의 텍스트 슬롯을 주입합니다.
-    for (const p of data.projects) {
-      const diag = p.caseStudy?.diagram;
-      if (!diag?.templateId) continue;
-      const host = mainEl.querySelector(`[data-diagram-host="${p.id}"]`);
-      const tpl = document.getElementById(diag.templateId);
-      if (!host || !tpl) continue;
-      const frag = tpl.content.cloneNode(true);
-      const svg = frag.querySelector('svg');
-      if (svg && diag.ariaLabel) svg.setAttribute('aria-label', diag.ariaLabel);
-      if (diag.labels) {
-        for (const [slot, text] of Object.entries(diag.labels)) {
-          const el = frag.querySelector(`[data-slot="${slot}"]`);
-          if (el) el.textContent = text;
-        }
-      }
-      host.appendChild(frag);
-    }
   }
 
   const footerEl = document.querySelector('.site-footer');

@@ -225,7 +225,7 @@ sectionIndex.addEventListener('click', (event) => {
 document.addEventListener('click', (event) => {
   if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
   const link = event.target.closest('a[href^="#"]');
-  if (!link) return;
+  if (!link || link.hasAttribute('data-detail-jump')) return;
   const id = link.getAttribute('href').slice(1);
   if (!id) return;
   const target = document.getElementById(id);
@@ -304,4 +304,118 @@ if (stackDetail) {
     chip.addEventListener('click', () => showTip(chip));
   });
   document.querySelector('.profile-stack')?.addEventListener('mouseleave', () => showTip(null));
+}
+
+// 프로젝트 상세 전체 화면 뷰: 페이지 이동 없이 열고 닫을 때 원래 스크롤·포커스를 복원합니다.
+const detailEl = document.getElementById('project-detail');
+const backgroundLandmarks = [
+  document.querySelector('.skip-link'),
+  document.querySelector('.site-header'),
+  document.querySelector('.section-index'),
+  document.querySelector('main'),
+  document.querySelector('.site-footer'),
+].filter(Boolean);
+
+let detailReturnScroll = 0;
+let detailReturnTrigger = null;
+let detailActiveId = null;
+
+function setHistoryUrl(projectId, mode = 'push') {
+  if (location.protocol === 'file:') return;
+  try {
+    const url = new URL(location.href);
+    if (projectId) url.searchParams.set('project', projectId);
+    else url.searchParams.delete('project');
+    url.hash = '';
+    const fn = mode === 'replace' ? 'replaceState' : 'pushState';
+    history[fn]({ projectDetail: projectId ?? null }, '', `${url.pathname}${url.search}`);
+  } catch {
+    // 로컬 파일이나 제한된 히스토리 환경에서는 URL 갱신을 생략합니다.
+  }
+}
+
+function openProjectDetail(projectId, { trigger = null, historyMode = 'push' } = {}) {
+  if (!detailEl || typeof window.renderProjectDetail !== 'function') return;
+  const wasOpen = Boolean(detailActiveId);
+  if (!wasOpen) {
+    detailReturnScroll = window.scrollY;
+    detailReturnTrigger = trigger ?? document.activeElement;
+  }
+  if (!window.renderProjectDetail(projectId)) return;
+
+  detailActiveId = projectId;
+  detailEl.hidden = false;
+  detailEl.scrollTop = 0;
+  root.setAttribute('data-detail-open', '');
+  backgroundLandmarks.forEach((el) => { el.inert = true; });
+  requestAnimationFrame(() => detailEl.classList.add('is-open'));
+
+  if (historyMode) {
+    setHistoryUrl(projectId, wasOpen ? 'replace' : historyMode);
+  }
+  detailEl.querySelector('.detail-back')?.focus({ preventScroll: true });
+}
+
+function closeProjectDetail({ updateHistory = true } = {}) {
+  if (!detailEl || !detailActiveId) return;
+  detailActiveId = null;
+  detailEl.classList.remove('is-open');
+  detailEl.hidden = true;
+  root.removeAttribute('data-detail-open');
+  backgroundLandmarks.forEach((el) => { el.inert = false; });
+
+  if (updateHistory) setHistoryUrl(null, 'replace');
+  window.scrollTo({ top: detailReturnScroll, behavior: 'instant' });
+  syncTheme();
+  if (detailReturnTrigger && typeof detailReturnTrigger.focus === 'function' && document.contains(detailReturnTrigger)) {
+    detailReturnTrigger.focus({ preventScroll: true });
+  }
+  detailReturnTrigger = null;
+}
+
+document.addEventListener('click', (event) => {
+  const openBtn = event.target.closest('[data-open-project]');
+  if (openBtn) {
+    event.preventDefault();
+    openProjectDetail(openBtn.dataset.openProject, { trigger: openBtn, historyMode: 'push' });
+    return;
+  }
+  const switchBtn = event.target.closest('[data-switch-project]');
+  if (switchBtn) {
+    event.preventDefault();
+    openProjectDetail(switchBtn.dataset.switchProject, { historyMode: 'replace' });
+    return;
+  }
+  if (event.target.closest('[data-close-detail]')) {
+    event.preventDefault();
+    closeProjectDetail({ updateHistory: true });
+    return;
+  }
+  const jumpLink = event.target.closest('[data-detail-jump]');
+  if (jumpLink && detailEl && !detailEl.hidden) {
+    event.preventDefault();
+    const targetId = jumpLink.getAttribute('href')?.slice(1);
+    const target = targetId ? detailEl.querySelector(`#${targetId}`) : null;
+    if (target) {
+      target.scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth', block: 'start' });
+    }
+  }
+});
+
+window.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && detailActiveId) {
+    event.preventDefault();
+    closeProjectDetail({ updateHistory: true });
+  }
+});
+
+window.addEventListener('popstate', () => {
+  const id = new URLSearchParams(location.search).get('project');
+  if (id) openProjectDetail(id, { historyMode: null });
+  else if (detailActiveId) closeProjectDetail({ updateHistory: false });
+});
+
+const initialProject = new URLSearchParams(location.search).get('project');
+if (initialProject) {
+  openProjectDetail(initialProject, { historyMode: null });
 }

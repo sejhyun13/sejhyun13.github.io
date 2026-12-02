@@ -5,17 +5,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description"
-    content="현승준의 개발 포트폴리오. 실시간 음성 AI 에이전트(DVA), 영상 합성 GPU 인프라(MOTIF), 멀티모달 스크린샷 검색(MODERA) 프로젝트를 소개합니다.">
+    content="현승준의 AI 개발 포트폴리오. 실시간 음성 AI 에이전트(DVA), 영상 AI 파이프라인·GPU 추론 최적화(MOTIF), 멀티모달 LLM·벡터 검색(MODERA) 프로젝트를 소개합니다.">
   <meta name="theme-color" content="#ffffff">
-  <title>현승준 | 개발 포트폴리오</title>
+  <title>현승준 | AI 개발 포트폴리오</title>
   <link rel="icon"
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23151515'/%3E%3Cpath fill='white' d='M8 8h4v6h8V8h4v16h-4v-6h-8v6H8z'/%3E%3C/svg%3E">
   <link rel="preload" href="./assets/SUIT-Variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./style.css?v=10">
-  <!-- 콘텐츠 데이터(content.js)를 불러와 화면을 구성한 뒤 인터랙션(main.js)을 연결합니다. -->
-  <script defer src="./content.js?v=1"></script>
-  <script defer src="./render.js?v=1"></script>
-  <script defer src="./main.js?v=3"></script>
+  <link rel="stylesheet" href="./style.css?v=14">
+  <!-- 콘텐츠 데이터(content.js)와 도식 엔진(diagrams.js)을 불러와 화면을 구성한 뒤 인터랙션(main.js)을 연결합니다. -->
+  <script defer src="./diagrams.js?v=2"></script>
+  <script defer src="./content.js?v=5"></script>
+  <script defer src="./render.js?v=3"></script>
+  <script defer src="./main.js?v=4"></script>
 </head>
 
 <body>
@@ -75,6 +76,9 @@
     <symbol id="icon-print" viewBox="0 0 24 24">
       <path d="M7 9V4h10v5M6 17H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2" />
       <rect x="7" y="14" width="10" height="7" rx="1" />
+    </symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24">
+      <path d="M6 6 18 18M18 6 6 18" />
     </symbol>
     <!-- 기술 스택 브랜드·도메인 벡터 아이콘 -->
     <symbol id="tech-python" viewBox="0 0 24 24">
@@ -278,38 +282,45 @@
     </noscript>
   </main>
   <footer class="site-footer"></footer>
+  <section id="project-detail" class="project-detail" role="dialog" aria-modal="true" aria-labelledby="detail-title" hidden></section>
 
   <!-- 프로젝트 구조도 SVG 템플릿 (텍스트는 content.js의 diagram.labels에서 주입) -->
   <template id="diagram-dva">
-    <svg class="case-diagram" viewBox="0 0 540 282" role="img">
+    <svg class="case-diagram overview-diagram" viewBox="0 0 540 282" role="img">
       <defs>
-        <marker id="dva-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6"
+        <pattern id="ov-dot-dva" width="14" height="14" patternUnits="userSpaceOnUse">
+          <circle cx="1.5" cy="1.5" r="0.8" fill="var(--sch-grid, var(--line))" />
+        </pattern>
+        <marker id="dva-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5"
           orient="auto-start-reverse">
-          <path d="M 1 1 L 9 5 L 1 9 z" fill="currentColor" />
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="currentColor" />
         </marker>
       </defs>
-      <rect class="diag-node" x="10" y="14" width="136" height="46" rx="8" />
+      <rect class="ov-bg" x="0.5" y="0.5" width="539" height="281" rx="4" />
+      <rect x="1" y="1" width="538" height="280" rx="4" fill="url(#ov-dot-dva)" />
+
+      <rect class="diag-node" x="10" y="14" width="136" height="46" rx="2.5" />
       <text class="diag-title" x="78" y="33" text-anchor="middle" data-slot="n1Title"></text>
       <text class="diag-sub" x="78" y="49" text-anchor="middle" data-slot="n1Sub"></text>
 
       <line class="diag-edge" x1="146" y1="37" x2="174" y2="37" marker-end="url(#dva-arrow)" />
 
-      <rect class="diag-node" x="178" y="14" width="174" height="46" rx="8" />
+      <rect class="diag-node" x="178" y="14" width="174" height="46" rx="2.5" />
       <text class="diag-title" x="265" y="33" text-anchor="middle" data-slot="n2Title"></text>
       <text class="diag-sub" x="265" y="49" text-anchor="middle" data-slot="n2Sub"></text>
 
       <line class="diag-edge" x1="352" y1="37" x2="380" y2="37" marker-end="url(#dva-arrow)" />
 
-      <rect class="diag-node diag-ext" x="384" y="14" width="146" height="46" rx="8" />
+      <rect class="diag-node diag-ext" x="384" y="14" width="146" height="46" rx="2.5" />
       <text class="diag-title" x="457" y="33" text-anchor="middle" data-slot="n3Title"></text>
       <text class="diag-sub" x="457" y="49" text-anchor="middle" data-slot="n3Sub"></text>
 
-      <rect class="diag-scope" x="10" y="82" width="520" height="190" rx="12" />
+      <rect class="diag-scope" x="10" y="82" width="520" height="190" rx="3" />
       <text class="diag-scope-label" x="24" y="102" data-slot="scope"></text>
 
       <line class="diag-edge" x1="265" y1="60" x2="265" y2="114" marker-end="url(#dva-arrow)" />
 
-      <rect class="diag-node diag-own" x="130" y="118" width="270" height="42" rx="8" />
+      <rect class="diag-node diag-own" x="130" y="118" width="270" height="42" rx="2.5" />
       <text class="diag-title" x="265" y="136" text-anchor="middle" data-slot="coreTitle"></text>
       <text class="diag-sub" x="265" y="151" text-anchor="middle" data-slot="coreSub"></text>
 
@@ -317,17 +328,17 @@
       <path class="diag-edge" d="M 265 160 V 192" marker-end="url(#dva-arrow)" />
       <path class="diag-edge" d="M 340 160 V 176 H 442 V 192" marker-end="url(#dva-arrow)" />
 
-      <rect class="diag-node diag-own" x="22" y="196" width="148" height="62" rx="8" />
+      <rect class="diag-node diag-own" x="22" y="196" width="148" height="62" rx="2.5" />
       <text class="diag-title" x="96" y="216" text-anchor="middle" data-slot="b1Title"></text>
       <text class="diag-sub" x="96" y="232" text-anchor="middle" data-slot="b1Sub1"></text>
       <text class="diag-sub" x="96" y="247" text-anchor="middle" data-slot="b1Sub2"></text>
 
-      <rect class="diag-node diag-own" x="184" y="196" width="166" height="62" rx="8" />
+      <rect class="diag-node diag-own" x="184" y="196" width="166" height="62" rx="2.5" />
       <text class="diag-title" x="267" y="216" text-anchor="middle" data-slot="b2Title"></text>
       <text class="diag-sub" x="267" y="232" text-anchor="middle" data-slot="b2Sub1"></text>
       <text class="diag-sub" x="267" y="247" text-anchor="middle" data-slot="b2Sub2"></text>
 
-      <rect class="diag-node diag-own" x="364" y="196" width="154" height="62" rx="8" />
+      <rect class="diag-node diag-own" x="364" y="196" width="154" height="62" rx="2.5" />
       <text class="diag-title" x="441" y="216" text-anchor="middle" data-slot="b3Title"></text>
       <text class="diag-sub" x="441" y="232" text-anchor="middle" data-slot="b3Sub1"></text>
       <text class="diag-sub" x="441" y="247" text-anchor="middle" data-slot="b3Sub2"></text>
@@ -338,45 +349,51 @@
   </template>
 
   <template id="diagram-motif">
-    <svg class="case-diagram" viewBox="0 0 540 282" role="img">
+    <svg class="case-diagram overview-diagram" viewBox="0 0 540 282" role="img">
       <defs>
-        <marker id="motif-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6"
+        <pattern id="ov-dot-motif" width="14" height="14" patternUnits="userSpaceOnUse">
+          <circle cx="1.5" cy="1.5" r="0.8" fill="var(--sch-grid, var(--line))" />
+        </pattern>
+        <marker id="motif-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5"
           orient="auto-start-reverse">
-          <path d="M 1 1 L 9 5 L 1 9 z" fill="currentColor" />
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="currentColor" />
         </marker>
       </defs>
+      <rect class="ov-bg" x="0.5" y="0.5" width="539" height="281" rx="4" />
+      <rect x="1" y="1" width="538" height="280" rx="4" fill="url(#ov-dot-motif)" />
+
       <text class="diag-scope-label" x="14" y="20" data-slot="offlineLabel"></text>
-      <rect class="diag-node" x="10" y="28" width="128" height="48" rx="8" />
+      <rect class="diag-node" x="10" y="28" width="128" height="48" rx="2.5" />
       <text class="diag-title" x="74" y="48" text-anchor="middle" data-slot="n1Title"></text>
       <text class="diag-sub" x="74" y="64" text-anchor="middle" data-slot="n1Sub"></text>
 
       <line class="diag-edge" x1="138" y1="52" x2="164" y2="52" marker-end="url(#motif-arrow)" />
 
-      <rect class="diag-node diag-own" x="168" y="28" width="194" height="48" rx="8" />
+      <rect class="diag-node diag-own" x="168" y="28" width="194" height="48" rx="2.5" />
       <text class="diag-title" x="265" y="48" text-anchor="middle" data-slot="n2Title"></text>
       <text class="diag-sub" x="265" y="64" text-anchor="middle" data-slot="n2Sub"></text>
 
       <line class="diag-edge" x1="362" y1="52" x2="388" y2="52" marker-end="url(#motif-arrow)" />
 
-      <rect class="diag-node diag-own" x="392" y="28" width="138" height="48" rx="8" />
+      <rect class="diag-node diag-own" x="392" y="28" width="138" height="48" rx="2.5" />
       <text class="diag-title" x="461" y="48" text-anchor="middle" data-slot="n3Title"></text>
       <text class="diag-sub" x="461" y="64" text-anchor="middle" data-slot="n3Sub"></text>
 
       <line class="diag-divider" x1="10" y1="96" x2="530" y2="96" />
 
       <text class="diag-scope-label" x="14" y="116" data-slot="onlineLabel"></text>
-      <rect class="diag-node diag-ext" x="10" y="126" width="144" height="54" rx="8" />
+      <rect class="diag-node diag-ext" x="10" y="126" width="144" height="54" rx="2.5" />
       <text class="diag-title" x="82" y="148" text-anchor="middle" data-slot="extTitle"></text>
       <text class="diag-sub" x="82" y="165" text-anchor="middle" data-slot="extSub"></text>
 
-      <rect class="diag-node" x="10" y="198" width="144" height="50" rx="8" />
+      <rect class="diag-node" x="10" y="198" width="144" height="50" rx="2.5" />
       <text class="diag-title" x="82" y="219" text-anchor="middle" data-slot="fanTitle"></text>
       <text class="diag-sub" x="82" y="235" text-anchor="middle" data-slot="fanSub"></text>
 
-      <rect class="diag-scope" x="176" y="122" width="218" height="148" rx="12" />
+      <rect class="diag-scope" x="176" y="122" width="218" height="148" rx="3" />
       <text class="diag-scope-label" x="188" y="140" data-slot="scope"></text>
 
-      <rect class="diag-node diag-own" x="188" y="150" width="194" height="108" rx="8" />
+      <rect class="diag-node diag-own" x="188" y="150" width="194" height="108" rx="2.5" />
       <text class="diag-title" x="285" y="172" text-anchor="middle" data-slot="job2Title"></text>
       <text class="diag-sub" x="285" y="192" text-anchor="middle" data-slot="job2Sub1"></text>
       <text class="diag-sub" x="285" y="209" text-anchor="middle" data-slot="job2Sub2"></text>
@@ -389,26 +406,32 @@
 
       <line class="diag-edge" x1="382" y1="204" x2="412" y2="204" marker-end="url(#motif-arrow)" />
 
-      <rect class="diag-node diag-own" x="416" y="176" width="114" height="56" rx="8" />
+      <rect class="diag-node diag-own" x="416" y="176" width="114" height="56" rx="2.5" />
       <text class="diag-title" x="473" y="199" text-anchor="middle" data-slot="resTitle"></text>
       <text class="diag-sub" x="473" y="216" text-anchor="middle" data-slot="resSub"></text>
     </svg>
   </template>
 
   <template id="diagram-modera">
-    <svg class="case-diagram" viewBox="0 0 540 282" role="img">
+    <svg class="case-diagram overview-diagram" viewBox="0 0 540 282" role="img">
       <defs>
-        <marker id="modera-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6"
+        <pattern id="ov-dot-modera" width="14" height="14" patternUnits="userSpaceOnUse">
+          <circle cx="1.5" cy="1.5" r="0.8" fill="var(--sch-grid, var(--line))" />
+        </pattern>
+        <marker id="modera-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5"
           orient="auto-start-reverse">
-          <path d="M 1 1 L 9 5 L 1 9 z" fill="currentColor" />
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="currentColor" />
         </marker>
       </defs>
-      <rect class="diag-node diag-ext" x="8" y="98" width="108" height="70" rx="8" />
+      <rect class="ov-bg" x="0.5" y="0.5" width="539" height="281" rx="4" />
+      <rect x="1" y="1" width="538" height="280" rx="4" fill="url(#ov-dot-modera)" />
+
+      <rect class="diag-node diag-ext" x="8" y="98" width="108" height="70" rx="2.5" />
       <text class="diag-title" x="62" y="124" text-anchor="middle" data-slot="extTitle"></text>
       <text class="diag-sub" x="62" y="140" text-anchor="middle" data-slot="extSub1"></text>
       <text class="diag-sub" x="62" y="155" text-anchor="middle" data-slot="extSub2"></text>
 
-      <rect class="diag-scope" x="178" y="12" width="354" height="258" rx="12" />
+      <rect class="diag-scope" x="178" y="12" width="354" height="258" rx="3" />
       <text class="diag-scope-label" x="192" y="32" data-slot="scope"></text>
 
       <path class="diag-edge" d="M 116 118 H 146 V 73 H 188" marker-end="url(#modera-arrow)" />
@@ -417,11 +440,11 @@
       <path class="diag-edge" d="M 116 148 H 146 V 223 H 188" marker-end="url(#modera-arrow)" />
       <text class="diag-edge-label" x="146" y="241" text-anchor="middle" data-slot="edge2"></text>
 
-      <rect class="diag-node diag-own" x="192" y="46" width="150" height="54" rx="8" />
+      <rect class="diag-node diag-own" x="192" y="46" width="150" height="54" rx="2.5" />
       <text class="diag-title" x="267" y="68" text-anchor="middle" data-slot="n1Title"></text>
       <text class="diag-sub" x="267" y="84" text-anchor="middle" data-slot="n1Sub"></text>
 
-      <rect class="diag-node diag-own" x="192" y="196" width="150" height="54" rx="8" />
+      <rect class="diag-node diag-own" x="192" y="196" width="150" height="54" rx="2.5" />
       <text class="diag-title" x="267" y="218" text-anchor="middle" data-slot="n2Title"></text>
       <text class="diag-sub" x="267" y="234" text-anchor="middle" data-slot="n2Sub"></text>
 
@@ -430,19 +453,19 @@
 
       <line class="diag-edge" x1="342" y1="73" x2="370" y2="73" marker-end="url(#modera-arrow)" />
 
-      <rect class="diag-node diag-own" x="374" y="46" width="144" height="54" rx="8" />
+      <rect class="diag-node diag-own" x="374" y="46" width="144" height="54" rx="2.5" />
       <text class="diag-title" x="446" y="68" text-anchor="middle" data-slot="n3Title"></text>
       <text class="diag-sub" x="446" y="84" text-anchor="middle" data-slot="n3Sub"></text>
 
       <path class="diag-edge" d="M 446 100 V 134" marker-end="url(#modera-arrow)" />
 
-      <rect class="diag-node diag-own" x="374" y="138" width="144" height="50" rx="8" />
+      <rect class="diag-node diag-own" x="374" y="138" width="144" height="50" rx="2.5" />
       <text class="diag-title" x="446" y="159" text-anchor="middle" data-slot="n4Title"></text>
       <text class="diag-sub" x="446" y="175" text-anchor="middle" data-slot="n4Sub"></text>
 
       <path class="diag-edge" d="M 446 188 V 204" marker-end="url(#modera-arrow)" />
 
-      <rect class="diag-node diag-own" x="374" y="208" width="144" height="50" rx="8" />
+      <rect class="diag-node diag-own" x="374" y="208" width="144" height="50" rx="2.5" />
       <text class="diag-title" x="446" y="229" text-anchor="middle" data-slot="n5Title"></text>
       <text class="diag-sub" x="446" y="245" text-anchor="middle" data-slot="n5Sub"></text>
     </svg>

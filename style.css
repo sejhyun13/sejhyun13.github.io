@@ -48,6 +48,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
 .icon { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
 .arrow-down { transform: rotate(90deg); }
 .arrow-up { transform: rotate(-90deg); }
+.arrow-left { transform: rotate(180deg); }
 .skip-link { position: fixed; z-index: 5; top: 10px; left: 12px; padding: 10px; background: var(--paper); transform: translateY(-150%); }
 .skip-link:focus { transform: none; }
 .wrap { width: min(var(--wrap), calc(100% - var(--gutter) * 2)); margin-inline: auto; }
@@ -256,6 +257,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
 .project h2 { font-size: clamp(48px, 7.7vw, 104px); line-height: .98; font-weight: 900; letter-spacing: -.04em; }
 :root[data-scene-violet] .motif h2 { color: var(--accent); }
 .project-subtitle { margin-top: 16px; font-size: clamp(21px, 2.7vw, 32px); line-height: 1.2; font-weight: 800; letter-spacing: -.035em; }
+.project-period { margin-top: 10px; color: var(--muted); font-size: .875rem; font-weight: 660; }
 .project-description { max-width: 44ch; color: var(--muted); font-size: clamp(15px, 1.32vw, 16.5px); line-height: 1.65; }
 /* 담당과 수상 표기는 같은 간격과 글자 크기를 사용합니다. */
 .project-role, .project-award { margin-top: 13px; color: var(--muted); font-size: 14px; }
@@ -271,6 +273,98 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
 .art-viewport.has-model .art-fallback-img { visibility: hidden; }
 .art-viewport canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; filter: drop-shadow(14px 24px 22px #10101842); }
 .project-art figcaption { margin-top: 9px; color: var(--muted); font-size: 13px; font-weight: 620; text-align: center; }
+
+/* 메인 프로젝트 실제 서비스 화면 갤러리 (화면 비율별 비대칭/트립틱 배치) */
+.project-gallery {
+  width: min(100%, var(--wrap));
+  margin-top: clamp(28px, 3.8vw, 44px);
+  display: grid;
+  gap: clamp(14px, 2vw, 22px);
+}
+.project-gallery:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 6px;
+  border-radius: 10px;
+}
+.project-gallery-desktop {
+  grid-template-columns: minmax(0, 1.95fr) minmax(0, 1fr);
+  align-items: start;
+}
+.project-gallery-desktop .project-shot.is-featured {
+  grid-row: span 2;
+}
+.project-gallery-mobile {
+  grid-template-columns: repeat(3, minmax(0, 260px));
+  justify-content: center;
+  align-items: end;
+  gap: clamp(16px, 2.8vw, 32px);
+  padding-top: 8px;
+}
+.project-gallery-mobile .project-shot.is-featured {
+  transform: translateY(-8px);
+}
+.project-shot {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.project-shot-frame {
+  overflow: hidden;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+  box-shadow: 0 14px 32px rgba(6, 8, 18, .34);
+}
+.modera .project-shot-frame {
+  box-shadow: 0 10px 26px rgba(68, 42, 8, .15);
+}
+.project-shot-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.project-gallery-mobile .project-shot-frame {
+  border-radius: 18px;
+  aspect-ratio: 9 / 17.5;
+}
+.project-gallery-mobile .project-shot-frame img {
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+.project-shot figcaption {
+  font-size: .82rem;
+  font-weight: 640;
+  color: var(--muted);
+  line-height: 1.35;
+}
+.project-gallery-mobile .project-shot figcaption {
+  text-align: center;
+}
+
+.project-brief { width: min(100%, var(--wrap)); margin-top: clamp(28px, 3.8vw, 44px); }
+.project-brief .case-metrics { margin-top: 0; }
+.project-brief-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 20px; }
+.project-detail-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 0 18px 0 22px;
+  border: 1px solid var(--ink);
+  border-radius: 24px;
+  background: var(--ink);
+  color: var(--paper);
+  font: inherit;
+  font-size: .95rem;
+  font-weight: 780;
+  cursor: pointer;
+  transition: background-color 160ms, color 160ms, transform 160ms;
+}
+.project-detail-btn:hover { background: transparent; color: var(--ink); }
+.project-detail-btn:active { transform: translateY(1px); }
+.project-detail-btn .icon { width: 18px; height: 18px; transition: transform 160ms; }
+.project-detail-btn:hover .icon { transform: translateX(3px); }
 
 .project-notes { width: min(100%, var(--wrap)); margin-top: clamp(57px, 8vw, 115px); }
 .case-header { max-width: 68ch; }
@@ -294,16 +388,89 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
 .case-diagram-scroll { margin-top: 14px; overflow-x: auto; }
 .case-diagram-scroll:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 .case-diagram { display: block; width: 100%; min-width: 580px; height: auto; color: var(--ink); }
-.case-diagram .diag-node { fill: color-mix(in srgb, var(--ink) 6%, transparent); stroke: var(--line); stroke-width: 1.35; }
-.case-diagram .diag-own { fill: color-mix(in srgb, var(--case-mark) 16%, transparent); stroke: var(--case-mark); stroke-width: 1.6; }
-.case-diagram .diag-ext { fill: transparent; stroke: var(--line); stroke-width: 1.35; stroke-dasharray: 4 3; }
-.case-diagram .diag-scope { fill: color-mix(in srgb, var(--ink) 3%, transparent); stroke: var(--case-mark); stroke-width: 1.25; stroke-dasharray: 5 4; }
+.case-diagram .ov-bg { fill: var(--sch-canvas, color-mix(in srgb, var(--ink) 4%, transparent)); stroke: var(--line); stroke-width: 1; }
+.case-diagram .diag-node { fill: color-mix(in srgb, var(--ink) 5%, transparent); stroke: var(--line); stroke-width: 1.25; }
+.case-diagram .diag-own { fill: color-mix(in srgb, var(--case-mark) 15%, transparent); stroke: var(--case-mark); stroke-width: 1.45; }
+.case-diagram .diag-ext { fill: transparent; stroke: var(--line); stroke-width: 1.25; stroke-dasharray: 4 3; }
+.case-diagram .diag-warn { fill: var(--warn-fill, color-mix(in srgb, var(--ink) 8%, transparent)); stroke: var(--warn-stroke, var(--line)); stroke-width: 1.4; stroke-dasharray: 4 2.5; }
+.case-diagram .diag-scope { fill: transparent; stroke: var(--case-mark); stroke-width: 1.15; stroke-dasharray: 5 3.5; }
 .case-diagram .diag-divider { stroke: var(--line); stroke-width: 1; stroke-dasharray: 4 4; }
-.case-diagram .diag-edge { fill: none; stroke: currentColor; stroke-width: 1.45; }
-.case-diagram .diag-title { fill: currentColor; font-family: inherit; font-size: 12px; font-weight: 780; }
-.case-diagram .diag-sub { fill: currentColor; font-family: inherit; font-size: 10.2px; font-weight: 540; }
-.case-diagram .diag-scope-label { fill: currentColor; font-family: inherit; font-size: 10.5px; font-weight: 760; }
-.case-diagram .diag-edge-label { fill: currentColor; font-family: inherit; font-size: 9.8px; font-weight: 700; }
+.case-diagram .diag-edge { fill: none; stroke: currentColor; stroke-width: 1.35; }
+.case-diagram .diag-title { fill: currentColor; font-family: inherit; font-size: 11.6px; font-weight: 800; }
+.case-diagram .diag-sub { fill: var(--muted, currentColor); font-family: D2Coding, monospace; font-size: 9.6px; font-weight: 500; }
+.case-diagram .diag-scope-label { fill: var(--case-mark); font-family: D2Coding, monospace; font-size: 9.8px; font-weight: 700; }
+.case-diagram .diag-edge-label { fill: var(--case-mark); font-family: D2Coding, monospace; font-size: 9.2px; font-weight: 700; }
+
+/* 스타일 A: 엔지니어링 도면 + 실제 데이터/트레이스 SVG 클래스 */
+.schematic-diagram { min-width: 480px; }
+.schematic-diagram .sch-bg { fill: var(--sch-canvas, color-mix(in srgb, var(--surface) 86%, #000)); stroke: var(--line); stroke-width: 1; }
+.schematic-diagram .sch-hairline { stroke: var(--line); stroke-width: .9; }
+.schematic-diagram .sch-dash-sep { stroke: var(--line); stroke-width: 1; stroke-dasharray: 4 3; }
+.schematic-diagram .sch-head-l { fill: var(--case-mark); font-family: D2Coding, monospace; font-size: 9px; font-weight: 700; letter-spacing: .01em; }
+.schematic-diagram .sch-head-l.is-warn { fill: var(--warn-stroke); }
+.schematic-diagram .sch-head-l.is-ok { fill: var(--ok-stroke); }
+.schematic-diagram .sch-head-r { fill: var(--muted); font-family: D2Coding, monospace; font-size: 8.8px; font-weight: 600; }
+.schematic-diagram .sch-step-idx { fill: var(--case-mark); font-family: D2Coding, monospace; font-size: 8.4px; font-weight: 700; }
+.schematic-diagram .sch-step-idx.is-warn { fill: var(--warn-stroke); }
+.schematic-diagram .sch-step-idx.is-ok { fill: var(--ok-stroke); }
+
+.schematic-diagram .sch-box { fill: color-mix(in srgb, var(--ink) 5%, transparent); stroke: var(--line); stroke-width: 1.2; }
+.schematic-diagram .sch-own { fill: color-mix(in srgb, var(--case-mark) 14%, transparent); stroke: var(--case-mark); stroke-width: 1.35; }
+.schematic-diagram .sch-ok { fill: var(--ok-fill); stroke: var(--ok-stroke); stroke-width: 1.35; }
+.schematic-diagram .sch-warn { fill: var(--warn-fill); stroke: var(--warn-stroke); stroke-width: 1.3; stroke-dasharray: 4 2.5; }
+.schematic-diagram .sch-ext { fill: transparent; stroke: var(--line); stroke-width: 1.2; stroke-dasharray: 4 3; }
+.schematic-diagram .sch-cap { fill: color-mix(in srgb, var(--ink) 12%, transparent); }
+.schematic-diagram .sch-cap-own { fill: color-mix(in srgb, var(--case-mark) 24%, transparent); }
+.schematic-diagram .sch-cap-ok { fill: color-mix(in srgb, var(--ok-stroke) 24%, transparent); }
+.schematic-diagram .sch-cap-warn { fill: color-mix(in srgb, var(--warn-stroke) 24%, transparent); }
+.schematic-diagram .sch-cap-txt { fill: currentColor; font-family: D2Coding, monospace; font-size: 7.8px; font-weight: 700; }
+
+.schematic-diagram .sch-t { fill: currentColor; font-family: inherit; font-size: 10.2px; font-weight: 800; }
+.schematic-diagram .sch-t.is-ok { fill: var(--ok-stroke); }
+.schematic-diagram .sch-t.is-warn { fill: var(--warn-stroke); }
+.schematic-diagram .sch-s { fill: var(--muted); font-family: D2Coding, monospace; font-size: 8.3px; font-weight: 500; }
+.schematic-diagram .sch-wire { fill: none; stroke: currentColor; stroke-width: 1.25; }
+.schematic-diagram .sch-wire.is-own { stroke: var(--case-mark); }
+.schematic-diagram .sch-wire.is-ok { stroke: var(--ok-stroke); stroke-width: 1.35; }
+.schematic-diagram .sch-wire.is-warn { stroke: var(--warn-stroke); }
+.schematic-diagram .sch-edge-bg { fill: var(--sch-canvas, var(--surface)); }
+.schematic-diagram .sch-edge-lbl { fill: var(--case-mark); font-family: D2Coding, monospace; font-size: 7.6px; font-weight: 700; }
+.schematic-diagram .sch-fault-x { fill: var(--warn-stroke); font-family: inherit; font-size: 10.5px; font-weight: 900; }
+
+.schematic-diagram .sch-panel { fill: color-mix(in srgb, var(--ink) 4.5%, transparent); stroke: var(--line); stroke-width: 1; }
+.schematic-diagram .sch-panel-dash { stroke-dasharray: 4 2.5; }
+.schematic-diagram .sch-panel-k { fill: var(--case-mark); font-family: D2Coding, monospace; font-size: 8.5px; font-weight: 700; }
+.schematic-diagram .sch-panel-k.is-ok { fill: var(--ok-stroke); }
+.schematic-diagram .sch-formula { fill: currentColor; font-family: D2Coding, monospace; font-size: 9.1px; font-weight: 700; }
+.schematic-diagram .sch-panel-s { fill: var(--muted); font-family: D2Coding, monospace; font-size: 7.9px; }
+.schematic-diagram .sch-panel-s.is-ok-txt { fill: var(--ok-stroke); font-weight: 700; }
+
+.schematic-diagram .sch-actor { fill: currentColor; font-family: D2Coding, monospace; font-size: 8.8px; font-weight: 700; }
+.schematic-diagram .sch-lifeline { stroke: var(--line); stroke-width: 1; stroke-dasharray: 3 3; }
+.schematic-diagram .sch-msg { fill: var(--muted); font-family: D2Coding, monospace; font-size: 8px; font-weight: 600; }
+.schematic-diagram .sch-msg.is-warn { fill: var(--warn-stroke); }
+.schematic-diagram .sch-msg.is-ok { fill: var(--ok-stroke); font-weight: 700; }
+.schematic-diagram .sch-msg.is-own { fill: var(--case-mark); }
+
+.schematic-diagram .sch-row-k { fill: var(--muted); font-family: D2Coding, monospace; font-size: 8.8px; font-weight: 700; }
+.schematic-diagram .sch-row-k.is-warn { fill: var(--warn-stroke); }
+.schematic-diagram .sch-row-k.is-ok { fill: var(--ok-stroke); }
+.schematic-diagram .sch-row-v { fill: currentColor; font-family: D2Coding, monospace; font-size: 9.2px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.schematic-diagram .sch-row-v.is-warn { fill: var(--warn-stroke); }
+.schematic-diagram .sch-row-v.is-ok { fill: var(--ok-stroke); }
+.schematic-diagram .sch-bar-txt { fill: currentColor; font-family: D2Coding, monospace; font-size: 8.4px; font-weight: 700; }
+.schematic-diagram .sch-callout { fill: var(--muted); font-family: D2Coding, monospace; font-size: 8.6px; font-weight: 700; }
+.schematic-diagram .sch-callout.is-ok { fill: var(--ok-stroke); }
+.schematic-diagram .sch-limit { stroke: var(--warn-stroke); stroke-width: 1.2; stroke-dasharray: 3 2; }
+.schematic-diagram .sch-limit-txt { fill: var(--warn-stroke); font-family: D2Coding, monospace; font-size: 8px; font-weight: 700; }
+.schematic-diagram .sch-cut-ok { stroke: var(--ok-stroke); stroke-width: 1.5; }
+.schematic-diagram .sch-cut-ok-txt { fill: var(--ok-stroke); font-family: D2Coding, monospace; font-size: 8.2px; font-weight: 800; }
+.schematic-diagram .sch-axis-txt { fill: var(--muted); font-family: D2Coding, monospace; font-size: 7.9px; }
+.schematic-diagram .sch-curve-warn { fill: var(--warn-fill); stroke: var(--warn-stroke); stroke-width: 1.3; }
+.schematic-diagram .sch-curve-ok { fill: var(--ok-fill); stroke: var(--ok-stroke); stroke-width: 1.35; }
+.schematic-diagram .sch-curve-lbl { font-family: D2Coding, monospace; font-size: 8px; font-weight: 700; }
+.schematic-diagram .sch-curve-lbl.is-warn { fill: var(--warn-stroke); }
+.schematic-diagram .sch-curve-lbl.is-ok { fill: var(--ok-stroke); }
 
 .case-chart-group { margin-top: 16px; }
 .case-chart-group + .case-chart-group { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
@@ -339,6 +506,270 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
 .footer-inner a { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; font-size: 14px; }
 .footer-inner a:hover { text-decoration: underline; text-underline-offset: 4px; }
 
+/* 프로젝트 상세 전체 화면 전환 뷰 */
+html[data-detail-open], html[data-detail-open] body { overflow: hidden; }
+.project-detail {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--surface);
+  color: var(--ink);
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 220ms cubic-bezier(.22, 1, .36, 1), transform 220ms cubic-bezier(.22, 1, .36, 1);
+}
+.project-detail[hidden] { display: none; }
+.project-detail.is-open { opacity: 1; transform: none; }
+.project-detail.theme-dva {
+  --surface: #273a73;
+  --sch-canvas: #1f2f5f;
+  --sch-grid: rgba(255, 255, 255, .08);
+  --ink: #ffffff;
+  --paper: #1b2a56;
+  --muted: rgba(255, 255, 255, .86);
+  --line: rgba(255, 255, 255, .22);
+  --case-mark: #bed6ff;
+  --card-bg: rgba(255, 255, 255, .055);
+  --card-border: rgba(255, 255, 255, .14);
+  --warn-stroke: #ffb4a2;
+  --warn-fill: rgba(255, 180, 162, .14);
+  --ok-stroke: #8ef0c0;
+  --ok-fill: rgba(142, 240, 192, .14);
+}
+.project-detail.theme-motif {
+  --surface: #191720;
+  --sch-canvas: #131119;
+  --sch-grid: rgba(255, 255, 255, .07);
+  --ink: #ffffff;
+  --paper: #191720;
+  --muted: rgba(255, 255, 255, .86);
+  --line: rgba(255, 255, 255, .20);
+  --case-mark: #ff7ab5;
+  --card-bg: rgba(255, 255, 255, .05);
+  --card-border: rgba(255, 255, 255, .14);
+  --warn-stroke: #ffb38a;
+  --warn-fill: rgba(255, 179, 138, .14);
+  --ok-stroke: #7ee8c7;
+  --ok-fill: rgba(126, 232, 199, .14);
+}
+.project-detail.theme-modera {
+  --surface: #fff7df;
+  --sch-canvas: #fffcf3;
+  --sch-grid: rgba(158, 81, 0, .09);
+  --ink: #151515;
+  --paper: #fffdf6;
+  --muted: #4a3f30;
+  --line: rgba(158, 81, 0, .24);
+  --case-mark: #9e5100;
+  --card-bg: #fffdf6;
+  --card-border: rgba(158, 81, 0, .18);
+  --warn-stroke: #b54524;
+  --warn-fill: rgba(181, 69, 36, .10);
+  --ok-stroke: #1b6e4b;
+  --ok-fill: rgba(27, 110, 75, .10);
+}
+.project-detail {
+  overflow-wrap: break-word;
+}
+.project-detail code {
+  font-family: D2Coding, monospace;
+  font-size: .91em;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--ink) 11%, transparent);
+  overflow-wrap: anywhere;
+}
+.project-detail .case-figure {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+}
+.project-detail .case-figure h3 {
+  font-size: clamp(1.06rem, 1.45vw, 1.24rem);
+  line-height: 1.3;
+  font-weight: 800;
+}
+
+.detail-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  min-height: var(--header-height);
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.detail-topbar-inner {
+  min-height: var(--header-height);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block: 6px;
+}
+.detail-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 0 12px 0 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: .875rem;
+  font-weight: 740;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 140ms, background-color 140ms;
+}
+.detail-back:hover { border-color: var(--ink); background: color-mix(in srgb, var(--ink) 8%, transparent); }
+.detail-back .icon { width: 16px; height: 16px; }
+
+.detail-jump-nav { display: flex; align-items: center; gap: 4px; overflow-x: auto; }
+.detail-jump-nav a {
+  padding: 7px 10px;
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: .85rem;
+  font-weight: 680;
+  white-space: nowrap;
+  transition: background-color 140ms, color 140ms;
+}
+.detail-jump-nav a:hover { color: var(--ink); background: color-mix(in srgb, var(--ink) 8%, transparent); }
+
+.detail-switcher { display: flex; align-items: center; gap: 6px; flex: none; }
+.detail-pill {
+  min-height: 34px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: .8rem;
+  font-weight: 760;
+  cursor: pointer;
+  transition: border-color 140ms, background-color 140ms, color 140ms;
+}
+.detail-pill:hover { border-color: var(--ink); color: var(--ink); }
+.detail-pill[aria-current="page"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+.detail-close-icon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color 140ms, background-color 140ms;
+}
+.detail-close-icon:hover { border-color: var(--ink); background: color-mix(in srgb, var(--ink) 10%, transparent); }
+.detail-close-icon .icon { width: 18px; height: 18px; }
+
+.detail-body { padding-block: clamp(28px, 4vw, 52px) clamp(52px, 7vw, 90px); }
+.detail-section { scroll-margin-top: calc(var(--header-height) + 22px); }
+.detail-section + .detail-section { margin-top: clamp(44px, 6vw, 72px); padding-top: clamp(28px, 4vw, 44px); border-top: 1px solid var(--line); }
+
+.detail-identity { display: flex; align-items: center; gap: 16px; }
+.detail-icon {
+  width: clamp(50px, 5vw, 66px);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  border-radius: 14px;
+  flex: none;
+  box-shadow: 0 2px 6px #14102528;
+}
+.theme-dva .detail-icon { padding: 7px; background: #f0f6ff; }
+.theme-motif .detail-icon { padding: 7px; background: #fff3f8; }
+.detail-identity h2 { font-size: clamp(1.45rem, 2.7vw, 2.25rem); font-weight: 880; line-height: 1.15; letter-spacing: -.03em; }
+.detail-summary { margin-top: 16px; max-width: 72ch; font-size: clamp(.98rem, 1.25vw, 1.1rem); line-height: 1.72; color: var(--muted); }
+.detail-meta-strip { margin-top: 14px; }
+.detail-meta-strip .stack { margin-top: 14px; }
+
+.detail-section-head { margin-bottom: clamp(18px, 2.6vw, 28px); }
+.detail-section-head h3 { font-size: clamp(1.35rem, 2.2vw, 1.85rem); font-weight: 860; line-height: 1.2; letter-spacing: -.03em; }
+.detail-section-head p { margin-top: 6px; color: var(--muted); font-size: .95rem; }
+
+.detail-items { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(18px, 2.6vw, 26px); }
+.detail-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(18px, 2.6vw, 28px);
+  min-width: 0;
+  padding: clamp(18px, 2.4vw, 24px);
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  background: var(--card-bg);
+}
+.detail-schematic { min-width: 0; max-width: 100%; }
+.detail-schematic-scroll { overflow-x: auto; max-width: 100%; border-radius: 4px; }
+.detail-schematic-scroll:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.detail-item-copy { min-width: 0; }
+.detail-item-copy h4 { font-size: clamp(1.08rem, 1.45vw, 1.25rem); font-weight: 820; line-height: 1.3; letter-spacing: -.02em; }
+.detail-item-summary { margin-top: 8px; color: var(--muted); font-size: .94rem; line-height: 1.65; }
+.detail-points { display: grid; gap: 7px; margin-top: 12px; padding-left: 18px; font-size: .92rem; line-height: 1.62; color: var(--ink); }
+.detail-points li::marker { color: var(--case-mark); }
+.detail-outcome {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  margin-top: 14px;
+  padding: 9px 12px;
+  border: 1px solid color-mix(in srgb, var(--case-mark) 38%, transparent);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--case-mark) 12%, transparent);
+  font-size: .9rem;
+  line-height: 1.5;
+}
+.detail-outcome > strong { color: var(--case-mark); font-weight: 820; white-space: nowrap; }
+.detail-prs { margin-top: 12px; }
+.detail-footer-grid { margin-top: 0; }
+.detail-footer-grid > div { border-top: 1px solid var(--line); }
+
+.detail-bottom-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: clamp(40px, 6vw, 64px);
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+.detail-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 54px;
+  padding: 8px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 140ms, background-color 140ms;
+}
+.detail-nav-btn:hover { border-color: var(--ink); background: color-mix(in srgb, var(--ink) 8%, transparent); }
+.detail-nav-btn span { display: grid; gap: 1px; }
+.detail-nav-btn small { color: var(--muted); font-size: .78rem; font-weight: 660; }
+.detail-nav-btn strong { font-size: 1.05rem; font-weight: 820; }
+.detail-bottom-right { margin-left: auto; }
+.detail-bottom-right .detail-nav-btn { text-align: right; }
+
 /* 넓은 화면에서는 전공과 수상 항목을 가로로 펼칩니다. */
 @media (min-width: 850px) {
   .profile-feature-school > div:last-child { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: baseline; gap: 16px; }
@@ -347,8 +778,12 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
   .profile-awards li { flex-direction: column; align-items: flex-start; justify-content: flex-start; }
 }
 
+@media (max-width: 920px) {
+  .detail-item { grid-template-columns: minmax(0, 1fr); }
+  .detail-jump-nav { display: none; }
+}
 @media (max-width: 850px) {
-  .case-visuals, .ai-hero, .ai-cases { grid-template-columns: 1fr; }
+  .case-visuals, .ai-hero, .ai-cases { grid-template-columns: minmax(0, 1fr); }
   .intro { gap: 32px; grid-template-columns: minmax(0, 1.48fr) minmax(0, 1fr); }
   .profile-details { grid-template-columns: 1fr; gap: 18px; }
   .profile-controls { grid-template-columns: repeat(3, minmax(0, 1fr)); padding-right: 0; padding-bottom: 12px; border-right: 0; border-bottom: 1px solid var(--line); }
@@ -387,8 +822,27 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
   .index-arrow { display: block; }
   .project { padding-top: 28px; }
   .project-layout { grid-template: "heading" "art" "copy" / minmax(0, 1fr); gap: 22px; }
+  .project-gallery-desktop { grid-template-columns: minmax(0, 1fr); }
+  .project-gallery-desktop .project-shot.is-featured { grid-row: auto; }
+  .project-gallery-mobile {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(200px, 66vw);
+    justify-content: start;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding: 4px 2px 10px;
+    gap: 14px;
+  }
+  .project-gallery-mobile .project-shot { scroll-snap-align: start; }
+  .project-gallery-mobile .project-shot.is-featured { transform: none; }
   .art-viewport { aspect-ratio: 1.12; }
-  .case-metrics, .case-visuals, .notes-copy, .case-footer-grid, .ai-tools, .ai-stats { grid-template-columns: 1fr; }
+  .case-metrics, .case-visuals, .notes-copy, .case-footer-grid, .ai-tools, .ai-stats { grid-template-columns: minmax(0, 1fr); }
+  .detail-pill { display: none; }
+  .detail-identity { align-items: flex-start; }
+  .detail-bottom-nav { flex-direction: column; align-items: stretch; }
+  .detail-bottom-right { margin-left: 0; }
+  .detail-nav-btn { width: 100%; justify-content: space-between; }
 }
 @media (max-height: 420px) {
   .section-index { top: 50%; }
@@ -418,7 +872,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
 }
 @media (prefers-reduced-motion: reduce) {
   :root { scroll-behavior: auto; }
-  .intro-link { transition: none; }
+  .intro-link, .project-detail { transition: none; }
 }
 
 /* PDF 저장 및 인쇄용 문서 레이아웃: 모든 프로필 탭을 펼치고 고대비·페이지 분할을 정리합니다. */
@@ -454,7 +908,9 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
   .profile-controls,
   .project-index,
   .project-art,
+  .project-brief-actions,
   .project-next,
+  .project-detail,
   .site-footer {
     display: none !important;
   }
