@@ -443,7 +443,7 @@ window.PORTFOLIO_CONTENT = {
       implLead: '직접 설계하고 구현한 핵심 구조와 알고리즘입니다.',
       troubleTitle: '트러블슈팅',
       troubleLead: '로그와 속도 계측, DB 대조로 원인을 찾아 고친 문제들입니다.',
-      outcomeLabel: '검증 · 성과',
+      outcomeLabel: '검증/성과',
       prsLabels: {
         problem: '문제',
         cause: '원인',
@@ -605,30 +605,22 @@ window.PORTFOLIO_CONTENT = {
             ],
             outcome: '불필요한 상태 조회 **4/10 → 0/10** 감소, 개발 단계 회귀 테스트 **680~936개** 구간 검증',
             diagram: {
-              type: 'topology',
-              layout: 'hub',
-              header: 'ARCHITECTURE // VOICE-CONTROL BOUNDARY (v2)',
-              meta: 'workflow.toml · G1~G6',
-              ariaLabel: 'gpt-live-1 WebSocket Sideband 입력이 workflow.toml 기반 FastAPI 확인 관문(G1~G6)과 멱등 도구 실행기를 거쳐 Decision API, 주소 복원 엔진, 업무 백엔드 API 확정으로 분기되는 직각 배선 도면',
+              type: 'cleanHub',
+              ariaLabel: 'gpt-live-1 실시간 음성 입력이 workflow.toml과 6단계 관문(G1~G6)을 갖춘 FastAPI AI 코어를 거쳐 Decision API, 주소 복원 엔진, 업무 백엔드 API로 연결되는 구조도',
               input: {
-                tag: 'VOICE',
                 title: 'gpt-live-1',
-                sub: ['WebSocket Sideband', '발화 종료 800ms'],
-                tone: 'base',
+                sub: ['실시간 음성 통화', '말끝 800ms 감지'],
               },
-              inEdge: 'WS',
               hub: {
-                tag: 'POLICY + GATE',
-                title: 'FastAPI AI Core',
-                sub: ['workflow.toml 단일출처', 'G1~G6 · 스냅샷 재검사', 'call_id 멱등 캐시'],
+                title: 'FastAPI AI 코어',
+                sub: ['workflow.toml 규칙 통일', '관문 G1~G6 · 멱등 캐시'],
                 tone: 'own',
               },
               outputs: [
-                { title: 'Decision API', sub: 'gpt-6-luna · 251ms', tone: 'own' },
+                { title: 'Decision API', sub: '의도 판별 · 251ms', tone: 'own' },
                 { title: '주소 복원 엔진', sub: '잠금 밖 병렬 · v3', tone: 'own' },
-                { title: '업무 백엔드 API', sub: '세마포어 · READY 확정', tone: 'ext' },
+                { title: '업무 백엔드 API', sub: 'READY 응답 확정', tone: 'ok' },
               ],
-              footer: 'INVARIANT // 말은 Live 음성 모델이 담당 · 상태 전이와 주문 확정은 app/domain과 G1~G6+재검사가 통제',
             },
           },
           {
@@ -643,46 +635,15 @@ window.PORTFOLIO_CONTENT = {
             outcome:
               '자체 평가셋 v1 **106/106**(미존재 15/15), v2 **54/55**(오답 0·되묻기 10/10), v3 기본 **48/49**·상세 분리 **52/52**·수사 **17/17**',
             diagram: {
-              type: 'trace',
-              header: 'TRACE // ADDRESS RESTORATION (phonetic.py · gazetteer.py)',
-              meta: '6.42M ROWS · v1→v3',
-              ariaLabel: '인의동 2-1로 오인식 입력이 자모 분해와 연음 음운 정규화, SQLite FTS5 fts5vocab 희소 Trigram 1차 추출, 가중 레벤슈타인 거리 재순위를 거쳐 신정이펜1로로 확정되는 트레이스 도면',
+              type: 'cleanFlow',
+              ariaLabel: '인의동 2-1로 오인식 입력이 발음 정규화, SQLite FTS5 희소 3글자 검색, 가중 레벤슈타인·카카오 교차 검증을 거쳐 신정이펜1로로 확정되는 흐름도',
               steps: [
-                {
-                  step: '01. STT INPUT',
-                  title: '"인의동 2-1로"',
-                  sub: ['G.711 오인식', 'road_readings()'],
-                  tone: 'warn',
-                },
-                {
-                  step: '02. 음운 정규화',
-                  title: '인의→이늬→이니',
-                  sub: ['0xAC00 자모 분해', '연음·비음화 치환'],
-                  tone: 'own',
-                },
-                {
-                  step: '03. FTS5 DB',
-                  title: 'names_fts',
-                  sub: ['fts5vocab df선별', 'BM25 Top-200'],
-                  tone: 'own',
-                  db: true,
-                },
-                {
-                  step: '04. RE-RANK',
-                  title: '신정이펜1로',
-                  sub: ['가중거리 1위 확정', 'v3 상세·수사 분리'],
-                  tone: 'ok',
-                },
+                { num: '01', title: '"인의동 2-1로"', sub: ['전화 음질 오인식', '입력 수신'], tone: 'warn' },
+                { num: '02', title: '발음 정규화', sub: ['자모 분해·연음', '인의 → 이니'], tone: 'own' },
+                { num: '03', title: 'FTS5 희소 색인', sub: ['642만 건물 DB', 'BM25 상위 200'], tone: 'own' },
+                { num: '04', title: '신정이펜1로', sub: ['가중 거리 1위', '카카오 교차 검증'], tone: 'ok' },
               ],
-              formula: {
-                label: 'WEIGHTED LEVENSHTEIN + PRUNING (phonetic.py)',
-                code: 'd(q, c) = lev(canon) + 0.3 · lev(raw)',
-                note: '|Δlen| > max(2, len/4) 조기 스킵 · 숫자도 num_distance() 비교',
-              },
-              verify: {
-                label: '∥ KAKAO + v3 SERVER SPLIT',
-                lines: ['로컬 ∥ 카카오 _same_road 교차검증', 'v2 54/55(오답0) · v3 상세 52/52'],
-              },
+              note: '가중 거리 = lev(정규화) + 0.3·lev(원문)  ·  v2 54/55(오답 0) · v3 상세 분리 52/52',
             },
           },
           {
@@ -696,151 +657,116 @@ window.PORTFOLIO_CONTENT = {
             ],
             outcome: '49통화 533발화 로그 재현 재현율 **0.81 → 0.84** · 오탐 **<7%**, 웜 호출(53회) **P50 251ms / P95 284ms**',
             diagram: {
-              type: 'topology',
-              layout: 'columns',
-              header: 'ARCHITECTURE // BOUNDED CONTEXT DECISION API',
-              meta: '6 TURNS · ≤3,000 CHARS · 251ms',
-              ariaLabel: 'Live 발화 종료 800ms 감지와 선택형 판단 선별이 6발화 3000자 제한 문맥으로 독립 Decision API를 호출해 웜 P50 251ms로 응답하고 도메인 반영 및 533발화 그림자 재생 검증으로 이어지는 도면',
-              columns: [
-                {
-                  tag: 'TRIGGER',
-                  title: 'Live 전사 · 800ms',
-                  sub: ['선택형 턴만 선별', '일반 턴 호출 생략'],
-                  tone: 'base',
-                  edge: 'BOUND',
-                },
-                {
-                  tag: 'DECISION API',
-                  title: 'gpt-6-luna 단건',
-                  sub: ['최근 완료 6발화·3KB', '질문별 최소사실 주입', '웜 P50 251 / P95 284ms'],
-                  tone: 'own',
-                  edge: 'APPLY',
-                },
-                {
-                  parallel: [
-                    { title: '도메인 게이트 반영', sub: ['G1~G6 · timeout 1.5s', '모호 답 되묻기 분기'], tone: 'own' },
-                    { title: '그림자 재생 검증', sub: ['533발화 재현율 0.84', '헛호출 <7% 유지'], tone: 'ok' },
-                  ],
-                },
+              type: 'cleanFlow',
+              ariaLabel: '말끝 800ms 감지 후 최근 6발화 제한 문맥으로 Decision API를 단건 호출해 도메인 관문에 반영하고 533발화 로그 재현으로 검증하는 흐름도',
+              steps: [
+                { num: '01', title: '말끝 800ms', sub: ['선택형 턴만 선별', '일반 대화 생략'] },
+                { num: '02', title: '6발화 제한', sub: ['최대 3,000자', '최소 상태 전달'], tone: 'own' },
+                { num: '03', title: 'Decision API', sub: ['gpt-6-luna 단건', '웜 P50 251ms'], tone: 'own' },
+                { num: '04', title: '관문 반영·검증', sub: ['533발화 재현 0.84', '오탐 < 7%'], tone: 'ok' },
               ],
-              footer: 'SCOPE // 웜 호출 53회 단독 지연(P50 251ms)은 발화 종료 800ms 대기 구간과 구분해 측정(말끝→결과 P50 1.08~1.16s)',
+              note: '웜 호출 53회 단독 지연 P50 251ms / P95 284ms  ·  49통화 533발화 로그 재현 검증',
             },
           },
         ],
         troubleshooting: [
           {
-            title: '전사 조각마다 토큰 폭주(56.4만→2.1만) & 업무 위임 지연(19.7초→3.1초) 해결',
+            title: '판별 토큰 1/27 절감과 응답 지연 19.7초 → 3.1초 단축',
             problem:
-              '초기 실시간 판별에서 57발화 재생 기준 56.4만 토큰(별도 실통화 1건 429회·40.6만 토큰)이 쓰였습니다. 또한 업무 LLM 위임 시 도구 호출 전후로 각각 약 9초씩 밀리며 고객 말끝부터 응답까지 19.7초가 걸렸습니다.',
+              '57발화 기준 판별 토큰이 **56.4만**까지 불어났고, 고객 말이 끝난 뒤 응답까지 **19.7초**가 걸렸습니다.',
             cause:
-              '말이 끝나기도 전에 들어오는 전사 조각(`delta`)마다 전체 대화 문맥을 반복 전송했고, 일반 등급 `Responses` 호출의 대기 지연과 느린 분류 모델(P50 1.3초)이 겹쳤습니다. 대안으로 시험한 `commentary` 단독 재개는 27초간 멈추는 문제가 확인됐습니다.',
+              '말이 끝나기 전 들어오는 조각(`delta`)마다 전체 대화를 반복 전송했고, 일반 등급 API 대기와 느린 분류 모델(1.3초)이 겹쳤습니다.',
             solution:
-              '단계별 실험(S0~S0d)으로 `commentary` 단독 방식을 버리고 위임 호출에 `service_tier="priority"`를 적용했습니다. 의도 판별은 말이 끝난 뒤 최근 6발화만 보내는 독립 Decision API로 분리했습니다.',
+              '의도 판별은 발화가 끝난 뒤 **최근 6발화만** 보내는 독립 Decision API로 분리하고, 업무 위임에는 `priority` 등급을 적용했습니다.',
             result:
-              '같은 57발화 재생 토큰 **564,141 → 21,069**(약 1/27, 별도 실통화 2건 표본 3.4~3.7천), 위임 표본(S0b) 호출 전 **8.9~9.1초 → 0.65초**·결과 후 **8.9초 → 0.5~0.9초**(말끝→응답 **19.7초 → 3.1초**), Decision 웜 **P50 251ms**.',
+              '판별 토큰 **56.4만 → 2.1만**(1/27, 실통화 3.4~3.7천), 응답 지연 **19.7초 → 3.1초**, 의도 판별 **251ms**(웜 P50)로 줄였습니다.',
             diagram: {
-              type: 'profiling',
-              header: 'PROFILING // TOKEN & RESPONSES LATENCY SPIKE (S0~S0d)',
-              meta: 'S0c 57-UTT REPLAY · S0b SAMPLE',
-              ariaLabel: '기존 전사 조각마다 56.4만 토큰과 19.7초 위임 응답 지연을 발화 종료 독립 Decision API와 priority 티어로 2.1만 토큰, 251ms, 3.1초로 단축한 비례 프로파일링 차트',
-              before: {
-                label: 'AS-IS // delta 반복 트리거(56.4만 tok) + 일반 티어 위임(19.7초)',
-                total: '56.4만 tok · 19.7초',
-                segments: [
-                  { pct: 68, label: '전사 delta 반복 입력 (56.4만 tok)', tone: 'warn' },
-                  { pct: 15, label: '호출전 ~9s', tone: 'warn' },
-                  { pct: 15, label: '결과후 8.9s', tone: 'base' },
-                ],
-              },
-              after: {
-                label: 'TO-BE // 독립 Decision(6발화) + Responses priority (commentary 27s 폐기)',
-                total: '2.1만 tok · 3.1초',
-                segments: [
-                  { pct: 5, label: '', tone: 'ok' },
-                  { pct: 6, label: '', tone: 'own' },
-                ],
-                callout: '← 토큰 1/27 · 위임 전 0.65s / 후 0.5~0.9s · 웜 251ms',
-              },
-              ticks: [
-                { pct: 0, label: '0%' },
-                { pct: 25, label: '25%' },
-                { pct: 50, label: '50%' },
-                { pct: 75, label: '75%' },
-                { pct: 100, label: 'AS-IS 100%' },
+              type: 'compare',
+              ariaLabel: '의도 판별 입력 토큰을 56.4만에서 2.1만으로 1/27 줄이고, 업무 위임 응답 지연을 19.7초에서 3.1초로 84% 단축한 비교 차트',
+              rows: [
+                {
+                  title: '의도 판별 입력 토큰 (57발화)',
+                  headline: '56.4만 → 2.1만',
+                  delta: '1/27',
+                  before: { label: '기존 · 발화 도중 매번 호출', value: '56.4만', pct: 100 },
+                  after: { label: '개선 · 말끝 후 최근 6발화', value: '2.1만', pct: 3.7 },
+                },
+                {
+                  title: '업무 위임 응답 시간 (말끝 → 응답)',
+                  headline: '19.7초 → 3.1초',
+                  delta: '−84%',
+                  before: { label: '기존 · 일반 등급 대기', value: '19.7초', pct: 100 },
+                  after: { label: '개선 · Priority + 독립 API', value: '3.1초', pct: 15.7 },
+                },
               ],
-              footer: {
-                label: 'EVIDENCE // CONTROLLED REPLAY vs REAL CALL SAMPLE',
-                text: '57발화 재생 564,141→21,069 tok · 별도 실통화 2건 3.4~3.7천 tok · S0b 표본 말끝→발화 19.7s→3.1s',
-              },
             },
           },
           {
-            title: '판별↔도구 실행 순서 충돌, 32초 침묵·인사 잘림 및 정규식 오탐 해소',
+            title: '32초 침묵·도구 순서 충돌과 정규식 오탐 해소',
             problem:
-              '주문 확정 직후 32초간 침묵하거나 마무리 인사 도중 전화가 끊겼습니다. 276통화 기록에서는 AI 발화를 정규식으로 검사하는 경로가 26회 작동하며 정상 접수 안내까지 번복하는 오탐을 냈습니다.',
+              '주문 확정 직후 **32초 침묵**이나 인사 도중 끊김이 생겼고, 276통화 기록에서 AI 발화 정규식 검사가 **26회** 작동하며 정상 안내까지 번복했습니다.',
             cause:
-              '무음 구간에도 계속 들어오는 오디오 신호(`output_audio.delta`)를 말하는 중으로 오인해 종료 감지가 밀렸고, 도구 실행이 의도 판별 반영보다 먼저 돌아 상태가 꼬였습니다. 완료 여부도 백엔드 응답이 아니라 모델 발화 문구의 정규식에 의존했습니다.',
+              '무음이 섞인 오디오 신호를 발화 중으로 오인해 종료가 밀렸고, 의도 판별이 끝나기 전에 도구가 먼저 돌며 상태가 꼬였습니다.',
             solution:
-              '발화 종료 기준을 텍스트 전사(`output_transcript.delta`)로 바꾸고, 도구가 판별 반영을 기다리도록 `asyncio.Event` 동기화 게이트(`Runtime.deciding`)와 되읽기 대기 재발급·애매한 답변 되묻기를 넣었습니다. 정규식 검사는 없애고 백엔드 `status=READY` 응답만으로 완료를 확정했습니다.',
+              '종료 기준을 텍스트 전사(`output_transcript.delta`)로 바꾸고 `Runtime.deciding` 대기 게이트를 넣었습니다. 정규식 검사는 없애고 백엔드 `status=READY`로만 완료를 확정했습니다.',
             result:
-              '무음 오인, 도구 선행 충돌, 정규식 사후 판정 원인을 구조에서 제거하고 114통화 로그 분석으로 확인 대기 누락 경로까지 보완했습니다.',
+              '무음 오인·도구 선행 충돌·정규식 오탐 경로를 모두 제거하고, 114통화 로그 분석으로 확인 대기 누락까지 보완했습니다.',
             diagram: {
-              type: 'sequence',
-              beforeTitle: 'BEFORE // AUDIO.DELTA RACE & N3 REGEX',
-              afterTitle: 'AFTER // Runtime.deciding + READY',
-              ariaLabel: 'Live-1, AI Core, Backend 수직 라이프라인에서 오디오 델타 무음 지연과 도구 선행 레이스, N3 정규식 오탐 경로가 output_transcript.delta, Runtime.deciding 동기화 게이트, Backend READY 응답 확정으로 해소된 시퀀스 도면',
-              before: {
-                actors: ['Live-1', 'AI Core', 'Backend'],
-                events: [
-                  { kind: 'msg', from: 0, to: 1, y: 74, label: 'audio.delta(무음포함)', tone: 'warn' },
-                  { kind: 'box', x: 64, y: 84, w: 184, h: 32, title: '✕ 도구 선행 실행 레이스', sub: 'Decision 반영 전 호출', tone: 'warn' },
-                  { kind: 'box', x: 16, y: 126, w: 196, h: 32, title: '32초 침묵 · 인사 잘림', sub: '오디오 종료 신호 지연', tone: 'warn' },
-                  { kind: 'box', x: 34, y: 168, w: 204, h: 32, title: '✕ N3 정규식 사후 판정', sub: '276통화 중 26회 다수 오탐', tone: 'warn' },
-                ],
-              },
-              after: {
-                actors: ['Live-1', 'AI Core', 'Backend'],
-                events: [
-                  { kind: 'msg', from: 0, to: 1, y: 74, label: 'output_transcript.delta', tone: 'own' },
-                  { kind: 'box', x: 54, y: 86, w: 158, h: 34, title: 'GATE: Runtime.deciding', sub: 'asyncio.Event 판단 대기', tone: 'own' },
-                  { kind: 'msg', from: 1, to: 2, y: 140, label: 'POST /orders (멱등)', tone: 'base' },
-                  { kind: 'msg', from: 2, to: 1, y: 162, label: 'status=READY 확정', tone: 'ok' },
-                  { kind: 'box', x: 36, y: 174, w: 206, h: 28, title: '✓ 레이스·정규식 경로 제거', tone: 'ok' },
-                ],
-              },
+              type: 'beforeAfter',
+              ariaLabel: '무음 오디오 종료 오인, 판별 전 도구 실행, 정규식 사후 판정을 텍스트 전사 종료, Runtime.deciding 게이트, 백엔드 READY 확정으로 개선한 대비 도식',
+              beforeLabel: '기존 문제',
+              afterLabel: '개선 구조',
+              rows: [
+                {
+                  before: '무음 포함 오디오 신호 기준',
+                  beforeSub: '32초 침묵 · 마무리 인사 잘림',
+                  after: '텍스트 전사(transcript) 기준',
+                  afterSub: '발화 종료 시점 정확히 감지',
+                },
+                {
+                  before: '판별 반영 전 도구 선행 실행',
+                  beforeSub: '상태 순서 충돌 발생',
+                  after: 'Runtime.deciding 대기 게이트',
+                  afterSub: 'asyncio.Event로 판별 후 실행',
+                },
+                {
+                  before: 'AI 발화 정규식 사후 판정',
+                  beforeSub: '276통화 중 26회 오탐',
+                  after: '백엔드 status=READY 확정',
+                  afterSub: '서버 응답으로만 주문 완료',
+                },
+              ],
             },
           },
           {
-            title: '전국 70만 건물명 FTS5 속도 5배 저하(525→181ms) & 지번 조회(392→7.7ms) 해결',
+            title: '70만 건물명 검색 65% 단축과 로컬 지번 51배 가속',
             problem:
-              '전국 70만 건물명 FTS5 검색을 추가하자 기존 주소 조회 P95가 100ms → 525ms로 5배 느려졌고, 로컬 지번·행정동 조회도 P50 392ms가 걸려 외부 API만큼 느렸습니다.',
+              '전국 70만 건물명 검색을 붙이자 조회 속도가 **525ms**로 5배 느려졌고, 로컬 지번 조회도 **392ms**가 걸렸습니다.',
             cause:
-              'FTS5 쿼리가 흔한 지명 3글자 조합까지 전부 읽으며 디스크 I/O가 급증했고, 지번 조회는 819만 행 테이블을 인덱스 없이 처음부터 끝까지 훑고 있었습니다.',
+              'FTS5 쿼리가 흔한 3글자 조합까지 전부 읽어 디스크 I/O가 급증했고, 지번 조회는 819만 행 테이블을 인덱스 없이 풀스캔하고 있었습니다.',
             solution:
-              '`fts5vocab`(`names_vocab`)으로 3글자 조합별 등장 빈도(`df`)를 먼저 보고, 드문 조합부터 50,000건 예산 안(4~6개)만 고르는 `search_names`를 만들었습니다. 지번 테이블에는 복합 인덱스(`jibun_building`, `roads(road, sido)`)와 스레드별 읽기 전용 연결을 적용했습니다.',
+              '`fts5vocab` 빈도표에서 드문 3글자 조합만 5만 건 예산 안으로 골라 조회하고, 지번·도로 테이블에 복합 인덱스와 스레드별 읽기 전용 연결을 적용했습니다.',
             result:
-              'FTS5 웜 벤치 **P95 525ms → 181ms**(−65.5%, v1 106/106 정확도 유지), 로컬 지번 조회 **P50 392ms → 7.7ms**(약 50.9배, 카카오 146주소 대조 145건 일치·불일치 0·카카오없음 1).',
+              'FTS5 조회 **525ms → 181ms**(−65.5%, v1 106/106 유지), 로컬 지번 **392ms → 7.7ms**(약 51배, 카카오 146건 대조 불일치 0)로 개선했습니다.',
             diagram: {
-              type: 'faultpath',
-              header: 'FAULT ISOLATION // FTS5 POSTING SCAN & JIBUN FULL SCAN',
-              meta: 'FTS5 525→181ms · JIBUN 392→7.7ms',
-              ariaLabel: 'FTS5 전체 Trigram 포스팅 스캔 P95 525ms와 819만 행 지번 풀스캔 P50 392ms를 fts5vocab df 기반 5만 posting 예산 선별 181ms와 복합 인덱스 7.7ms로 해결한 단면도',
-              before: {
-                label: 'BOTTLENECK // FTS5 전체 Trigram 스캔 + 819만 행 지번 무인덱스 조인',
-                nodes: [
-                  { title: 'FTS5 전체 MATCH', sub: '고빈도 3글자 풀스캔', fault: true, tone: 'warn' },
-                  { title: '지번 819만행 조인', sub: '복합 인덱스 부재', fault: true, tone: 'warn' },
-                ],
-                result: ['FTS P95 525ms', '지번 P50 392ms'],
-              },
-              after: {
-                label: 'OPTIMIZED // fts5vocab df 예산 선별 + 복합 인덱스·thread-local RO',
-                nodes: [
-                  { title: 'names_vocab df', sub: '5만 posting 예산 선별', tone: 'own', db: true },
-                  { title: '복합 인덱스·RO연결', sub: 'jibun_building·roads', tone: 'own', db: true },
-                ],
-                result: ['FTS P95 181ms', '지번 P50 7.7ms'],
-              },
+              type: 'compare',
+              ariaLabel: '70만 건물명 FTS5 조회를 525ms에서 181ms로 65% 단축하고, 로컬 지번 조회를 392ms에서 7.7ms로 51배 가속한 비교 차트',
+              rows: [
+                {
+                  title: '70만 건물명 FTS5 조회 (P95)',
+                  headline: '525ms → 181ms',
+                  delta: '−65%',
+                  before: { label: '기존 · 전체 3글자 조합 스캔', value: '525ms', pct: 100 },
+                  after: { label: '개선 · 희소 3글자 예산 선별', value: '181ms', pct: 34.5 },
+                },
+                {
+                  title: '819만 행 로컬 지번 조회 (P50)',
+                  headline: '392ms → 7.7ms',
+                  delta: '51배',
+                  before: { label: '기존 · 무인덱스 풀스캔', value: '392ms', pct: 100 },
+                  after: { label: '개선 · 복합 인덱스·RO 연결', value: '7.7ms', pct: 2.0 },
+                },
+              ],
             },
           },
         ],
@@ -1007,45 +933,15 @@ window.PORTFOLIO_CONTENT = {
             ],
             outcome: 'PoC 마스크 외부 **PSNR = ∞**(원본 픽셀 100% 보존), MPS 단일 클릭 **약 71ms**, H200 순수 추적 **20fps**',
             diagram: {
-              type: 'trace',
-              header: 'TRACE // VIDEO SEGMENTATION & MATTING POC (SAM2_for_GPUserver)',
-              meta: 'H200 20fps · MPS ~71ms · PSNR = ∞',
-              ariaLabel: '클릭 좌표 입력이 SAM 2.1/EfficientTAM 저해상도 추적, MatAnyone IoU/60프레임 연속 교정, 원본 해상도 마스크 알파 블렌딩을 거쳐 PSNR 무한대 원본 보존 출력으로 이어지는 트레이스 도면',
+              type: 'cleanFlow',
+              ariaLabel: '인물 클릭 좌표가 SAM 2.1 저해상도 추적, MatAnyone 자동 교정, 원본 해상도 알파 합성을 거쳐 마스크 외부 PSNR 무한대 원본 보존 출력으로 이어지는 흐름도',
               steps: [
-                {
-                  step: '01. PROMPT',
-                  title: '클릭 (x, y, 1)',
-                  sub: ['대상/제외 지정', 'MPS 약 71ms'],
-                  tone: 'base',
-                },
-                {
-                  step: '02. TRACKING',
-                  title: 'SAM 2.1 / ETAM',
-                  sub: ['저해상도 마스크', 'H200 20fps'],
-                  tone: 'own',
-                },
-                {
-                  step: '03. MATTING',
-                  title: 'MatAnyone 교정',
-                  sub: ['IoU·면적 급변 감지', '60f 메모리 리셋'],
-                  tone: 'own',
-                },
-                {
-                  step: '04. COMPOSITE',
-                  title: '원본 알파 합성',
-                  sub: ['erode/dilate 분리', '외부 PSNR = ∞'],
-                  tone: 'ok',
-                },
+                { num: '01', title: '인물 클릭', sub: ['대상·제외 지정', 'MPS 약 71ms'] },
+                { num: '02', title: '영상 추적', sub: ['SAM 2.1 / ETAM', 'H200 20fps'], tone: 'own' },
+                { num: '03', title: 'MatAnyone 교정', sub: ['IoU·면적 급변 감지', '60f 메모리 리셋'], tone: 'own' },
+                { num: '04', title: '원본 알파 합성', sub: ['erode·dilate 분리', '외부 PSNR = ∞'], tone: 'ok' },
               ],
-              formula: {
-                label: 'CONTINUOUS CORRECTION TRIGGER (MatAnyone + EfficientTAM-S)',
-                code: 'reset if (IoU < τ) ∨ (area_drop) ∨ (frame % 60 == 0)',
-                note: '매팅 드리프트 누적 방지 · 다중 인물 시 최고 신뢰도 자동 선택',
-              },
-              verify: {
-                label: 'POC QUALITY & SPEED',
-                lines: ['중간 합성 마스크 외부 PSNR = ∞', 'MPS 약 71ms · H200 추적 20fps'],
-              },
+              note: 'IoU 저하·면적 급변·60프레임 주기 자동 리셋  ·  마스크 바깥 픽셀 100% 원본 보존',
             },
           },
           {
@@ -1059,34 +955,21 @@ window.PORTFOLIO_CONTENT = {
             ],
             outcome: '요청형 GPU 실행 구조 구축, `CHALLENGE` 배경 재인페인팅 0회 및 Hopper·Blackwell 공용 서빙 확보',
             diagram: {
-              type: 'topology',
-              layout: 'columns',
-              header: 'ARCHITECTURE // MULTI-MODEL ON-DEMAND GPU JOB',
-              meta: 'CUDA 12.8 · ISOLATED VENVS · GCS FUSE',
-              ariaLabel: 'CHALLENGE 오프라인 사전계산과 MOTIF 경량 요청이 모델별 격리 venv와 GCS FUSE 가중치 마운트를 갖춘 Cloud Run GPU Job으로 분기되어 QC 검증 후 S3 결과로 저장되는 도면',
-              columns: [
-                {
-                  parallel: [
-                    { title: 'CHALLENGE 사전계산', sub: ['배경·인페인팅 1회', 'S3 precomputed/'], tone: 'own', db: true },
-                    { title: 'MOTIF 경량 경로', sub: ['assets/ + raw/', 'SVOR·GVHMR 생략'], tone: 'base' },
-                  ],
-                  edge: 'ROUTE',
-                },
-                {
-                  tag: 'ISOLATED VENVS',
-                  title: 'Cloud Run GPU Job',
-                  sub: ['CUDA 12.8 Universal', 'SVOR·GVHMR·RelightVid', 'GCS FUSE 가중치 마운트'],
-                  tone: 'own',
-                  edge: 'VERIFY',
-                },
-                {
-                  title: 'S3 results/ · QC',
-                  sub: ['freeze·black 0/0 검증', '최종 합성 MP4 저장'],
-                  tone: 'ok',
-                  db: true,
-                },
+              type: 'cleanHub',
+              ariaLabel: 'CHALLENGE 사전계산과 MOTIF 경량 요청이 모델별 격리 venv와 CUDA 12.8을 갖춘 Cloud Run GPU Job을 거쳐 S3 최종 MP4 출력으로 이어지는 구조도',
+              inputs: [
+                { title: 'CHALLENGE 사전계산', sub: '배경 1회 · S3 저장', tone: 'own' },
+                { title: 'MOTIF 경량 경로', sub: 'SVOR·GVHMR 생략' },
               ],
-              footer: 'ISOLATION // 메인·SVOR·GVHMR·RelightVid venv 격리 · CHALLENGE compose 배경 재인페인팅 disabled 강제',
+              hub: {
+                title: 'Cloud Run GPU Job',
+                sub: ['모델별 venv 격리', 'CUDA 12.8 · GCS FUSE'],
+                tone: 'own',
+              },
+              outputs: [
+                { title: '배경 재인페인팅 0회', sub: '사전계산 결과 재사용', tone: 'own' },
+                { title: 'S3 최종 MP4 · QC', sub: '멈춤·검은화면 0/0', tone: 'ok' },
+              ],
             },
           },
           {
@@ -1100,152 +983,123 @@ window.PORTFOLIO_CONTENT = {
             ],
             outcome: '가중치 로딩 SVOR **29.3→1.9분**·`light_worker` **22→2.6분**, compose 내부 처리 **2,321.3→1,548.9초(−33.3%)**',
             diagram: {
-              type: 'topology',
-              layout: 'hub',
-              header: 'RUNTIME // SHARED SEQ_LOAD · SPAWN WORKERS · AUTO QC',
-              meta: 'ZERO CORE-LOGIC DRIFT',
-              ariaLabel: 'GCS FUSE 대형 가중치와 CUDA 추론 프레임이 공통 GPU 런타임 허브의 seq_load 순차 RAM 로딩과 spawn 18워커 병렬화를 거쳐 SVOR/RelightVid 단축, 춤보정 815에서 146초 단축, freeze/black 0/0 QC로 이어지는 도면',
+              type: 'cleanHub',
+              ariaLabel: 'GCS FUSE 대형 가중치와 추론 프레임이 공통 GPU 런타임의 순차 RAM 로딩과 spawn 18워커 병렬화를 거쳐 가중치 로딩 단축, 춤보정 5.6배 가속, 출력 자동 검수로 이어지는 구조도',
               inputs: [
-                { title: 'GCS FUSE 가중치', sub: ['6.66GiB safetensors', '랜덤 mmap 회피'], tone: 'base', db: true },
-                { title: 'CUDA 추론 프레임', sub: ['DWPose 14ms/f', 'Farneback 보정 대기'], tone: 'base' },
+                { title: 'GCS FUSE 가중치', sub: '6.66GiB safetensors' },
+                { title: '추론 프레임 보정', sub: 'Farneback CPU 병목' },
               ],
-              inEdge: 'HOOK',
               hub: {
-                tag: 'RUNTIME OPT',
                 title: '공통 GPU 런타임',
-                sub: ['seq_load.py 순차 RAM', 'spawn 18워커·1스레드', 'idempotent 로더 패치'],
+                sub: ['seq_load 순차 RAM', 'spawn 18워커·1스레드'],
                 tone: 'own',
               },
               outputs: [
-                { title: 'SVOR · RelightVid', sub: '29.3→1.9m · 22→2.6m', tone: 'ok' },
-                { title: '춤보정 CPU 병렬', sub: '815.3s → 145.8s', tone: 'ok' },
-                { title: '출력 자동 QC', sub: 'freeze·black 0/0 · SHA', tone: 'own' },
+                { title: 'SVOR · light_worker', sub: '29.3→1.9분 · 22→2.6분', tone: 'ok' },
+                { title: '춤보정 CPU 병렬', sub: '815.3초 → 145.8초', tone: 'ok' },
+                { title: '출력 자동 검수(QC)', sub: 'freeze·black 0/0', tone: 'own' },
               ],
-              footer: 'PRINCIPLE // 핵심 합성 알고리즘 무변경 원칙 유지 · 런타임 로딩·병렬화·QC 계층만 분리 최적화',
             },
           },
         ],
         troubleshooting: [
           {
-            title: 'GCS FUSE 6.66GiB 랜덤 로딩 병목 3차 실험: 2인 사전계산 49분 40초 완주',
+            title: '6.66GiB 가중치 로딩 93.5% 단축으로 60분 타임아웃 해결',
             problem:
-              'Cloud Run GPU Job 실행 한도(60분) 안에서 2인 오프라인 사전계산(`precompute`)이 약 85분 걸려 계속 타임아웃됐고, compose의 RelightVid 단계에서도 약 16분간 로그 없이 멈추는 구간이 발생했습니다.',
+              'Cloud Run GPU Job 실행 한도(60분) 안에서 2인 사전계산이 **약 85분** 걸려 계속 타임아웃됐습니다.',
             cause:
-              '처음엔 GPU 추론 속도를 의심했지만 단계별 시간을 재 보니 SVOR 실제 추론은 3.55분에 불과했습니다. 진짜 병목은 GCS FUSE 마운트 위 6.66GiB 가중치 파일을 랜덤 접근(`mmap`)으로 읽는 로딩(29.3분, SVOR의 66%)이었습니다.',
+              '단계별 시간을 재 보니 실제 GPU 추론은 3.55분뿐이었고, GCS FUSE 위 6.66GiB 가중치를 랜덤(`mmap`)으로 읽는 로딩이 **29.3분**을 차지했습니다.',
             solution:
-              '1차 `low_cpu_mem_usage=False`(19.8분+ 지속)와 2차 `tmpfs` 임시 복사(용량 부족 실패)를 거쳐, 3차로 `safetensors.load_file`을 가로채 파일을 RAM으로 한 번에 순차 읽기(`io.BytesIO`)하는 패치를 만들었고 RelightVid(`light_worker` 포함)까지 넓혔습니다.',
+              '1차 옵션 변경과 2차 `tmpfs` 복사(용량 초과) 실패 뒤, `safetensors` 로더를 가로채 RAM으로 한 번에 순차 읽기(`io.BytesIO`)하는 공통 패치를 적용했습니다.',
             result:
-              'SVOR 가중치 로딩 **29.3분 → 1.9분**(−93.5%, 1인 9청크 SVOR **44분 → 13분**), RelightVid compose **1,463초 → 536.9초** · `light_worker` **22분 → 2.6분**, 2인 **오프라인 사전계산 49분 40초** 완주.',
+              'SVOR 로딩 **29.3분 → 1.9분**(−93.5%), `light_worker` **22분 → 2.6분**으로 줄어 2인 사전계산을 **49분 40초**에 완주했습니다.',
             diagram: {
-              type: 'profiling',
-              header: 'PROFILING // GCS FUSE RANDOM MMAP → SEQUENTIAL RAM READ',
-              meta: '2-PERSON PRECOMPUTE · LIMIT 60m',
-              ariaLabel: 'Cloud Run 60분 한도선 대비 85분 초과로 실패하던 2인 오프라인 사전계산에서 SVOR 29.3분과 light_worker 22분 랜덤 mmap 로딩을 순차 RAM 읽기로 1.9분과 2.6분으로 줄여 49분 40초 완주한 프로파일링 바',
-              limit: { pct: 70.6, label: 'LIMIT 60m' },
-              before: {
-                label: 'AS-IS // 2인 사전계산 약 85분 타임아웃 (SVOR 29.3m + light_worker 22m)',
-                total: '~85분 · 타임아웃 ✕',
-                segments: [
-                  { pct: 34.5, label: 'SVOR 로딩 29.3m', tone: 'warn' },
-                  { pct: 25.9, label: 'light_worker 22m', tone: 'warn' },
-                  { pct: 38.0, label: '추론·후처리 → 60m 초과 ✕', tone: 'base' },
-                ],
-              },
-              after: {
-                label: 'TO-BE // seq_load.py 순차 RAM 읽기 적용 (SVOR 1.9m + light 2.6m)',
-                total: '49분 40초 · 완주 ✓',
-                segments: [
-                  { pct: 3.5, label: '', tone: 'ok' },
-                  { pct: 4.0, label: '', tone: 'ok' },
-                  { pct: 50.9, label: '추론·후처리 포함 49m 40s 완주', tone: 'own' },
-                ],
-                callout: '✓ 통과',
-              },
-              ticks: [
-                { pct: 0, label: '0m' },
-                { pct: 23.5, label: '20m' },
-                { pct: 47.1, label: '40m' },
-                { pct: 70.6, label: '60m (한도)' },
-                { pct: 100, label: '85m' },
+              type: 'compare',
+              ariaLabel: 'SVOR 가중치 로딩을 29.3분에서 1.9분으로 93.5% 단축하고, 2인 사전계산 전체를 85분 타임아웃에서 49분 40초 완주로 개선한 비교 차트',
+              rows: [
+                {
+                  title: 'SVOR 가중치 로딩 (6.66GiB)',
+                  headline: '29.3분 → 1.9분',
+                  delta: '−93.5%',
+                  before: { label: '기존 · GCS FUSE 랜덤 mmap', value: '29.3분', pct: 100 },
+                  after: { label: '개선 · RAM 순차 읽기 패치', value: '1.9분', pct: 6.5 },
+                },
+                {
+                  title: '2인 사전계산 전체 (한도 60분)',
+                  headline: '~85분 → 49분 40초',
+                  delta: '한도 통과',
+                  before: { label: '기존 · 60분 초과 타임아웃', value: '~85분', pct: 100 },
+                  after: { label: '개선 · 전 모델 순차 로딩 적용', value: '49분 40초', pct: 58.4 },
+                },
               ],
-              footer: {
-                label: 'EXPERIMENTS // 1ST low_cpu_mem(FAIL) → 2ND tmpfs ENOSPC → 3RD RAM READ(WIN)',
-                text: '실추론은 3.55분 · RelightVid compose도 1,463s→536.9s 단축 · GPU 스펙 교체 없이 I/O 패턴으로 해결',
-              },
             },
           },
           {
-            title: '춤보정 815.3초 → 145.8초 병렬화 & PNG 180장 해시 100% 동일성 검증',
+            title: '춤보정 CPU 병렬화로 5.6배 가속 & 픽셀 100% 일치 검증',
             problem:
-              '합성 실행에서 춤보정 단계 혼자 815.3초(13.6분)를 차지했습니다. 처음에는 포즈 모델(DWPose)이 CPU로 느리게 도는 줄 알았고, 병렬로 바꿨을 때 출력 영상이 미세하게 달라질 위험도 걱정됐습니다.',
+              '합성 실행에서 춤보정 단계 혼자 **815.3초(13.6분)**를 차지했고, 병렬화 시 영상 결과가 달라질 위험이 있었습니다.',
             cause:
-              '직접 시간을 재 보니 DWPose는 GPU(CUDA)에서 프레임당 14ms로 정상 동작하고 있었습니다. 진짜 병목은 21개 vCPU 중 1코어만 쓰며 직렬로 도는 OpenCV Farneback 광학 흐름 보정 루프였습니다.',
+              '직접 계측해 보니 포즈 모델(DWPose)은 GPU에서 14ms로 정상이었고, 21개 vCPU 중 **1코어만** 쓰는 OpenCV Farneback 루프가 병목이었습니다.',
             solution:
-              'CUDA 프로세스 충돌을 피하는 `spawn` 방식 멀티프로세싱(최대 18워커, 워커당 OpenCV·BLAS 1스레드 제한)으로 전환했습니다. 실제 GPU 노드의 90프레임 시험 영상에서 기존 직렬 출력과 병렬 출력 PNG 180장의 **SHA-256 해시**를 1:1 대조해 결과가 완전히 같은지 검증했습니다.',
+              'CUDA 충돌을 피하는 `spawn` 멀티프로세싱(최대 18워커, 워커당 1스레드)으로 바꾸고, 90프레임 시험 출력 **PNG 180장의 SHA-256 해시**를 1:1 대조했습니다.',
             result:
-              '90프레임 시험 **123.9초 → 12.2초**(10.2배, **PNG 180장 SHA-256 100% 일치**), 실서비스 춤보정 **815.3초 → 145.8초**(~5.6배), 동일 입력 compose 내부 처리 **2,321.3초 → 1,548.9초(38.69분 → 25.82분, −33.3%)**.',
+              '실서비스 춤보정 **815.3초 → 145.8초**(5.6배), 전체 합성 **38.7분 → 25.8분**(−33.3%)으로 줄였고 PNG 180장 해시가 100% 일치했습니다.',
             diagram: {
-              type: 'profiling',
-              header: 'PROFILING // FARNEBACK OPTICAL FLOW PARALLELIZATION',
-              meta: 'SERVICE v30→v31 · 180 PNG SHA-256',
-              ariaLabel: '실서비스 춤보정 단일 스레드 815.3초를 spawn 18워커 병렬화로 145.8초까지 5.6배 단축하고 90프레임 시험 123.9에서 12.2초 10.2배 및 180 PNG SHA-256 일치를 검증한 프로파일링 차트',
-              before: {
-                label: 'AS-IS // Farneback 단일 스레드 직렬 (v30 · 20 vCPU 유휴 · DWPose 14ms 정상)',
-                total: '815.3초 (1.0×)',
-                segments: [{ pct: 95, label: '직렬 프레임 보정 루프 · 815.3s (1 vCPU)', tone: 'warn' }],
-              },
-              after: {
-                label: 'TO-BE // spawn 18워커 · 워커당 OpenCV/BLAS 1스레드 (v31)',
-                total: '145.8초 (~5.6×)',
-                segments: [{ pct: 17.0, label: '145.8s', tone: 'ok' }],
-                callout: '← ~5.6배 단축 · 90f 시험 10.2배 · 180 PNG SHA-256 100% 일치 ✓',
-              },
-              ticks: [
-                { pct: 0, label: '0s' },
-                { pct: 23.3, label: '200s' },
-                { pct: 46.6, label: '400s' },
-                { pct: 69.9, label: '600s' },
-                { pct: 95, label: '815s' },
+              type: 'compare',
+              ariaLabel: '실서비스 춤보정을 815.3초에서 145.8초로 5.6배 단축하고 동일 입력 전체 합성을 38.7분에서 25.8분으로 33% 단축한 비교 차트',
+              rows: [
+                {
+                  title: '춤보정 프레임 처리 (실서비스)',
+                  headline: '815.3초 → 145.8초',
+                  delta: '5.6배',
+                  before: { label: '기존 · 단일 스레드 직렬', value: '815.3초', pct: 100 },
+                  after: { label: '개선 · spawn 18워커 병렬', value: '145.8초', pct: 17.9 },
+                },
+                {
+                  title: '동일 입력 전체 합성 (compose)',
+                  headline: '38.7분 → 25.8분',
+                  delta: '−33%',
+                  before: { label: '기존 · 직렬 보정 포함', value: '38.7분', pct: 100 },
+                  after: { label: '개선 · PNG 180장 해시 일치', value: '25.8분', pct: 66.7 },
+                },
               ],
-              footer: {
-                label: 'END-TO-END IMPACT // SAME-INPUT COMPOSE INTERNAL TIME',
-                text: '동일 입력 compose 내부 2,321.3s → 1,548.9s (38.69분 → 25.82분, −33.3%) · fixture 123.9→12.2s',
-              },
             },
           },
           {
-            title: '영상 AI 실행 중 디스크 부족·고정 카메라 포즈 오류·투명 채널 검증 장애 해결',
+            title: '디스크 초과·고정 카메라 포즈 오류·투명 채널 검증 해결',
             problem:
-              'Cloud Run 실행 중 ffmpeg 인코딩이 `BrokenPipe`로 멈췄고, 움직임이 적은 고정 카메라 영상에서 GVHMR 포즈 추정이 `None.matrix` 오류로 중단됐으며, 투명 WebM 출력이 불투명으로 잘못 판정됐습니다.',
+              '실행 중 ffmpeg가 `BrokenPipe`로 멈추고, 고정 카메라 영상에서 GVHMR이 `None.matrix` 오류로 중단됐으며, 투명 WebM이 불투명으로 잘못 판정됐습니다.',
             cause:
-              '메모리(`MemAvailable` 77GB 여유)와 디스크(`df`/`du`)를 단계별로 확인해 보니 RAM 부족이 아니라 output 3Gi 소형 디스크 용량 초과(ENOSPC)였습니다. GVHMR은 카메라 움직임이 거의 없을 때 상대 포즈가 `None`으로 나와 멈췄고, WebM은 기본 ffmpeg VP9 디코더가 투명 정보(`alpha_mode=1`)를 무시하고 읽고 있었습니다.',
+              '메모리는 77GB 여유였으나 output 3Gi 디스크가 찼고, 움직임이 적은 영상에서 상대 포즈가 `None`이 됐으며, 기본 VP9 디코더가 투명 채널을 무시했습니다.',
             solution:
-              'output 경로를 16Gi 메모리 볼륨으로 바꾸고 최신 static ffmpeg(≥5.1)을 넣었습니다. GVHMR 포즈가 `None`이면 변화 없음을 뜻하는 `4×4` 기본 행렬(identity)로 안전하게 넘어가게 고치고 `pycolmap`·`opencv` 버전을 고정했으며, 투명 WebM 검증은 `libvpx-vp9` 디코더와 `alphaextract` 기준으로 바로잡았습니다.',
+              'output을 **16Gi 메모리 볼륨**으로 옮기고 static ffmpeg를 넣었습니다. GVHMR `None` 포즈는 `4×4` 기본 행렬로 넘기고, WebM 검증은 `libvpx-vp9` 기준으로 고쳤습니다.',
             result:
-              '인코딩 중단과 고정 카메라 포즈 크래시를 막고, 투명 WebM 알파 보존 검증 기준을 안정화했습니다.',
+              '인코딩 중단과 고정 카메라 포즈 오류를 없애고, 투명 WebM 알파 검증 기준을 바로잡았습니다.',
             diagram: {
-              type: 'faultpath',
-              header: 'FAULT ISOLATION // ENOSPC · GVHMR VO · VP9 ALPHA CHECK',
-              meta: 'df/MemAvailable · 4×4 ID · libvpx-vp9',
-              ariaLabel: 'output 3Gi 디스크 ENOSPC ffmpeg 중단, GVHMR 저시차 None.matrix 크래시, 기본 VP9 디코더 알파 오판을 16Gi Memory 볼륨, 4x4 항등 폴백과 버전 고정, libvpx-vp9 alphaextract 검증으로 해소한 단면도',
-              before: {
-                label: 'FAULT PATH // 3Gi 디스크 ENOSPC · 저시차 포즈 크래시 · VP9 알파 오판',
-                nodes: [
-                  { title: 'ffmpeg BrokenPipe', sub: 'output 3Gi ENOSPC', fault: true, tone: 'warn' },
-                  { title: 'GVHMR 저시차 VO', sub: 'None.matrix 크래시', fault: true, tone: 'warn' },
-                  { title: '기본 VP9 디코더', sub: 'alpha_mode=1 오판', tone: 'warn' },
-                ],
-                result: ['인코딩 중단', '포즈 크래시'],
-              },
-              after: {
-                label: 'FIXED PATH // 16Gi Memory 볼륨 · 4×4 항등 폴백 · libvpx-vp9 검증',
-                nodes: [
-                  { title: 'Memory 16Gi 전환', sub: 'RAM 77GB·df 계측', tone: 'own' },
-                  { title: '4×4 항등 폴백', sub: 'pycolmap·cv2 고정', tone: 'own' },
-                  { title: 'libvpx-vp9 검증', sub: 'alphaextract 확인', tone: 'own' },
-                ],
-                result: ['인코딩 완주 ✓', '포즈·알파 안정'],
-              },
+              type: 'beforeAfter',
+              ariaLabel: '3Gi 디스크 초과, 고정 카메라 포즈 None 오류, VP9 알파 오판을 16Gi 메모리 볼륨, 4x4 기본 행렬 폴백, libvpx-vp9 검증으로 해결한 대비 도식',
+              beforeLabel: '기존 장애',
+              afterLabel: '해결 방법',
+              rows: [
+                {
+                  before: 'output 3Gi 소형 디스크 초과',
+                  beforeSub: 'ffmpeg BrokenPipe 중단',
+                  after: '16Gi 메모리 볼륨 전환',
+                  afterSub: 'RAM 77GB 여유 확인 후 이관',
+                },
+                {
+                  before: '고정 카메라 상대 포즈 None',
+                  beforeSub: 'GVHMR None.matrix 크래시',
+                  after: '4×4 기본 행렬 폴백 적용',
+                  afterSub: 'pycolmap·opencv 버전 고정',
+                },
+                {
+                  before: '기본 VP9 디코더 알파 무시',
+                  beforeSub: '투명 WebM을 불투명으로 오판',
+                  after: 'libvpx-vp9 + alphaextract',
+                  afterSub: '투명 채널 보존 검증 정정',
+                },
+              ],
             },
           },
         ],
@@ -1409,30 +1263,22 @@ window.PORTFOLIO_CONTENT = {
             ],
             outcome: '카테고리 벡터 재기동 영속화, 인덱스 타입 오류 자동 복구, 재분류 시 비전 재호출 0회(단위 17케이스 검증)',
             diagram: {
-              type: 'topology',
-              layout: 'hub',
-              header: 'ARCHITECTURE // OPENSEARCH 768d CENTROID & CRC32 ICON',
-              meta: 'if_seq_no LOCK · 1024d ↔ 768d SPLIT',
-              ariaLabel: 'Gemini 768d 요약 및 카테고리 임베딩이 OpenSearch 768d 카테고리 Centroid 저장소의 if_seq_no 낙관적 락을 거쳐 전역 시드 0:*, 사용자 누적 가중평균, 비전 0회 재분석과 CRC32 공유 아이콘으로 분기되는 도면',
+              type: 'cleanHub',
+              ariaLabel: 'Gemini 768차원 벡터가 낙관적 락과 자동 복구를 갖춘 OpenSearch 768d 저장소를 거쳐 전역 시드, 사용자 누적 평균, 비전 0회 재분류 및 CRC32 공유 아이콘으로 분기되는 구조도',
               input: {
-                tag: 'GEMINI 768d',
-                title: '요약·카테고리 벡터',
-                sub: ['정규화 CRC32 키', '본문 1024d와 분리'],
-                tone: 'base',
+                title: 'Gemini 768차원',
+                sub: ['요약·카테고리 벡터', '본문 1024d와 분리'],
               },
-              inEdge: 'UPSERT',
               hub: {
                 title: 'OpenSearch 768d',
-                sub: ['{index}_categories', 'if_seq_no 409 재시도', 'Template 자가교정'],
+                sub: ['if_seq_no 낙관적 락', '타입 오류 자동 복구'],
                 tone: 'own',
-                db: true,
               },
               outputs: [
-                { title: '전역 시드 (0:*)', sub: 'count=0 · 혼입 차단', tone: 'own' },
-                { title: '사용자 Centroid', sub: '{uid}:* 누적 가중평균', tone: 'own' },
-                { title: '재분석 · 공유 아이콘', sub: '비전 0회 · {CRC32}.png', tone: 'ok' },
+                { title: '전역 시드 (0:*)', sub: 'count=0 · 오염 차단', tone: 'own' },
+                { title: '사용자 평균 벡터', sub: '{uid}:* 누적 갱신', tone: 'own' },
+                { title: '재분류 · 공유 아이콘', sub: '비전 0회 · CRC32', tone: 'ok' },
               ],
-              footer: 'REANALYZE // 거부 3중 배제(Spring ID·해시·현재값) · 원본 이미지 비전 재호출 0회 · 단위 17케이스 검증',
             },
           },
           {
@@ -1446,45 +1292,15 @@ window.PORTFOLIO_CONTENT = {
             ],
             outcome: '검색 인덱스 비의존 1~30장 종합 문서화 API 구축, 문단별 출처(`sections[].imageIds`) 매핑 및 출력 정비',
             diagram: {
-              type: 'trace',
-              header: 'TRACE // MULTI-IMAGE DOCUMENT SYNTHESIS (/internal/v1/documents)',
-              meta: '1~30 IMAGES · STRUCTURED JSON',
-              ariaLabel: '1에서 30장 이미지 분석 입력이 종합 프롬프트 규칙과 스키마 검증, Vertex AI Gemini 3.5 Flash 종합 생성을 거쳐 sections imageIds 근거 매핑이 포함된 구조화 Markdown으로 출력되는 트레이스 도면',
+              type: 'cleanFlow',
+              ariaLabel: '1~30장 분석 결과가 프롬프트·스키마 규칙과 Gemini 3.5 Flash 종합 생성을 거쳐 문단별 출처 이미지가 연결된 구조화 Markdown으로 출력되는 흐름도',
               steps: [
-                {
-                  step: '01. INPUT',
-                  title: '1~30장 분석결과',
-                  sub: ['제목·태그·요약·OCR', '검색사본 비의존'],
-                  tone: 'base',
-                },
-                {
-                  step: '02. PROMPT',
-                  title: '종합 규칙·스키마',
-                  sub: ['분절·직복사 금지', 'ID·헤더중복 제거'],
-                  tone: 'own',
-                },
-                {
-                  step: '03. SYNTHESIS',
-                  title: '3.5-flash',
-                  sub: ['Vertex AI 생성', '주제별 통합 서술'],
-                  tone: 'own',
-                },
-                {
-                  step: '04. OUTPUT',
-                  title: '구조화 Markdown',
-                  sub: ['sections[].imageIds', '앱 렌더링 분리'],
-                  tone: 'ok',
-                },
+                { num: '01', title: '1~30장 입력', sub: ['제목·요약·OCR', '검색 색인 비의존'] },
+                { num: '02', title: '규칙·스키마', sub: ['직복사·ID 차단', '글자 수 상한'], tone: 'own' },
+                { num: '03', title: '3.5-flash 종합', sub: ['Vertex AI 생성', '주제별 통합 서술'], tone: 'own' },
+                { num: '04', title: '구조화 Markdown', sub: ['sections[].imageIds', '문단별 출처 연결'], tone: 'ok' },
               ],
-              formula: {
-                label: 'OUTPUT CONTRACT // STRUCTURED JSON + EVIDENCE MAPPING',
-                code: '{ title, markdown, sections: [{ heading, imageIds[] }] }',
-                note: '메타데이터 직복사·내부ID 노출 차단 · 문단별 근거 이미지 ID 1:1 연결',
-              },
-              verify: {
-                label: 'BOUNDARY SEPARATION',
-                lines: ['검색 색인 동기화 지연 영향 0', 'AI(본문) ↔ 앱(헤더·출처 UI) 분리'],
-              },
+              note: '출력 계약 { title, markdown, sections: [{ heading, imageIds[] }] }  ·  색인 지연 영향 0',
             },
           },
           {
@@ -1498,147 +1314,116 @@ window.PORTFOLIO_CONTENT = {
             ],
             outcome: '대량 분석 모델 출력 단가 **$9.00 → $2.50/1M**(−72%, 단가표 기준), 실호출 **thinking 0** 확인',
             diagram: {
-              type: 'trace',
-              header: 'TRACE // MULTI-MODEL ROUTING & THINKING CONTROL',
-              meta: '$9.00 → $2.50/1M · thinking=0',
-              ariaLabel: '요청이 google-genai SDK 라우터에서 대량 분석 2.5-flash budget=0, 종합 문서 3.5-flash Vertex AI, GMS 768d 임베딩으로 분리 라우팅되는 트레이스 도면',
+              type: 'cleanFlow',
+              ariaLabel: 'google-genai 라우터가 대량 분석 2.5-flash thinking=0, 종합 문서 Vertex AI 3.5-flash, MRL 768차원 GMS 임베딩으로 역할을 분리하는 흐름도',
               steps: [
-                {
-                  step: '01. ROUTER',
-                  title: 'google-genai',
-                  sub: ['세대별 thinking 분기', 'usage INFO 계측'],
-                  tone: 'base',
-                },
-                {
-                  step: '02. AGENT',
-                  title: '2.5-flash',
-                  sub: ['THINKING_BUDGET=0', 'thoughts=None 실측'],
-                  tone: 'ok',
-                },
-                {
-                  step: '03. DOCS / GEN',
-                  title: 'Vertex AI',
-                  sub: ['enterprise=True', '3.5-flash 종합문서'],
-                  tone: 'own',
-                },
-                {
-                  step: '04. EMBED',
-                  title: 'GMS 768d',
-                  sub: ['MRL 3072→768 축소', '벡터 호환·단건 폴백'],
-                  tone: 'own',
-                  db: true,
-                },
+                { num: '01', title: 'google-genai', sub: ['세대별 thinking 분기', '토큰 사용량 로그'] },
+                { num: '02', title: '2.5-flash', sub: ['thinking=0 실측', '대량 분석 $2.50'], tone: 'ok' },
+                { num: '03', title: 'Vertex AI', sub: ['3.5-flash 종합문서', 'enterprise=True'], tone: 'own' },
+                { num: '04', title: 'GMS 768d', sub: ['MRL 3072 → 768', 'pgvector 호환'], tone: 'own' },
               ],
-              formula: {
-                label: 'UNIT PRICE BASIS // OUTPUT TOKEN (PER 1M, 당시 단가표)',
-                code: '3.5-flash ($9.00, think ON) → 2.5-flash ($2.50, budget=0)',
-                note: 'GMS_KEY(768d 임베딩) · GEMINI_API_KEY(Vertex 생성) 클라이언트 분리',
-              },
-              verify: {
-                label: 'VERIFIED TELEMETRY',
-                lines: ['당시 단가표 기준 출력 −72%', '실호출 thoughts=None (thinking 0)'],
-              },
+              note: '대량 분석 출력 단가 $9.00 → $2.50 (−72%)  ·  MRL 768차원 축소로 pgvector 2,000차원 제약 대응',
             },
           },
         ],
         troubleshooting: [
           {
-            title: 'nori 문장형 검색 0건 복구 & OpenSearch 인덱스 타입 오류 자동 복구',
+            title: 'nori 문장형 검색 0건과 인덱스 타입 오류 자동 복구',
             problem:
-              'OpenSearch 하이브리드 검색에서 `"싸피와 관련된 사진"` 같은 자연어 문장을 검색하면 결과가 0건으로 나왔고, 초기 자동 생성된 인덱스의 카테고리 필드가 `text`로 고정되며 검색 400 오류가 발생했습니다.',
+              '`"싸피와 관련된 사진"` 같은 문장형 검색 결과가 **0건**이 됐고, 카테고리 필드가 `text`로 굳어 검색 **400 오류**가 났습니다.',
             cause:
-              '한국어 형태소 분석기(`nori`)가 문장을 조사·일반어 포함 8개 토큰으로 잘게 쪼개면서 BM25 최소 일치 조건(`75%`)에 걸렸습니다. 타입 오류는 인덱스 템플릿이 적용되기 전에 문서가 먼저 들어가 매핑이 굳어 버린 탓이었습니다.',
+              '형태소 분석기(`nori`)가 조사·일반어까지 8개 토큰으로 쪼개 BM25 최소 일치 조건(75%)에 걸렸고, 템플릿 적용 전 문서가 먼저 들어가 매핑이 고정됐습니다.',
             solution:
-              'BM25 불용어 제거(F4c), 후보풀 `dis_max` 일치 기준 완화(정확 검색 `strict` 보호), 승격 순서가 뒤집히지 않게 막는 단조성 가드(F4b)를 넣었습니다. 매핑 오류는 동명 템플릿 강제와 기동 시 자동 재생성·건수 대조 복구로 해결했습니다.',
+              'BM25 불용어를 제거하고 후보풀 일치 조건 완화·승격 단조성 가드를 넣었습니다. 타입 오류는 템플릿 강제와 서버 기동 시 자동 재생성으로 해결했습니다.',
             result:
-              '문장형 검색 OpenSearch 2.17 + `nori` E2E **5/5 복구**(단위 12/12), 인덱스 타입 오류 기동 자동 복구 확보.',
+              'OpenSearch + `nori` 문장형 검색 **E2E 5/5 복구**(단위 12/12) 및 인덱스 타입 오류 기동 시 자동 복구를 적용했습니다.',
             diagram: {
-              type: 'faultpath',
-              header: 'FAULT ISOLATION // NORI SENTENCE QUERY & MAPPING DRIFT',
-              meta: 'E2E 5/5 · UNIT 12/12 · SELF-HEAL',
-              ariaLabel: 'nori 8토큰 분해와 BM25 msm 75% 0건 차단, auto-create text 매핑 드리프트 400 오류를 불용어 스트립 F4c, 승격 단조성 가드 F4b, Index Template 기동 자가교정으로 복구한 단면도',
-              before: {
-                label: 'FAULT PATH // nori 8토큰 분해 · BM25 msm 75% 차단 · 매핑 드리프트',
-                nodes: [
-                  { title: 'nori 8토큰 분해', sub: '조사·일반어 포함', fault: true, tone: 'warn' },
-                  { title: 'BM25 msm 75%', sub: '후보풀 0건 차단', fault: true, tone: 'warn' },
-                  { title: 'auto-create text', sub: '매핑 드리프트 400', tone: 'warn' },
-                ],
-                result: ['자연어 0건', '검색 400'],
-              },
-              after: {
-                label: 'FIXED PATH // 불용어 스트립(F4c) · 승격 단조성(F4b) · 기동 자가교정',
-                nodes: [
-                  { title: '불용어 스트립', sub: 'dis_max·strict 보호', tone: 'own' },
-                  { title: '단조성 가드 F4b', sub: '후보·승격 일관성', tone: 'own' },
-                  { title: 'Template 자가교정', sub: '재생성·건수 대조', tone: 'own', db: true },
-                ],
-                result: ['E2E 5/5 ✓', '단위 12/12'],
-              },
-            },
-          },
-          {
-            title: 'pgvector 연관 추천 다중 선택 왜곡 해소 & 2,367쌍 유사도 분포 재보정',
-            problem:
-              '연관 이미지·문서화 추천에서 상관없는 스크린샷이 약 13% 섞여 나왔고, 기준 이미지를 여러 장 고를수록 오히려 무관한 이미지가 더 많이 딸려 나왔습니다.',
-            cause:
-              '운영 2,218쌍 점수를 직접 뽑아 보니 요약문만 임베딩하면 비슷한 문체 때문에 무관한 쌍도 점수가 높게 나왔습니다(무관 p50=0.529, p90=0.626). 또 여러 장을 고를 때 평균 벡터로 걸러내면 개별 이미지와 멀어도 평균 근처면 통과하는 왜곡이 생겼습니다.',
-            solution:
-              '여러 장을 고를 때 순위는 평균 벡터로 정하되, 통과 기준은 각 기준 이미지와의 **최대 유사도(`max`)**로 분리하도록 `SimilarImageRepository`를 고쳤습니다. 또 카테고리 벡터(slot0)는 유지한 채 `제목+태그+요약` 합성 `documentVector`(slot1)로 다시 임베딩(백필 SQL)하고 2,367쌍으로 기준값(0.72/0.68)을 보정했습니다.',
-            result:
-              '2,367쌍 보정 실험(0.72/0.68)에서 무관 혼입을 **~13% → 3~4%**로 줄이고 유효 연관을 **131 → 172쌍(+31%)**으로 늘렸습니다. 최종 서비스에서는 시연 누락을 줄이려 기준을 **0.65**로 완화해 적용했습니다.',
-            diagram: {
-              type: 'distribution',
-              header: 'CALIBRATION // pgvector 2,367 PAIRS & MULTI-SELECT MAX CUT',
-              meta: 'EXP 0.68→0.72 · FINAL TEAM 0.65',
-              ariaLabel: 'pgvector 2,367쌍 개인 보정 실험에서 무관 쌍 p50=0.53 대비 임계값을 0.68에서 0.72로 조정해 무관 혼입을 13%에서 3~4%로 줄이고, 우측에 다중 선택 순위(avg)와 컷(max) 분리 및 합성 재임베딩 파이프라인을 표시한 도면',
-              plotTitle: 'pgvector 코사인 분포 (2,367쌍 보정 실험)',
-              negLabel: '무관 쌍 (p50=0.53)',
-              posLabel: '유효 연관 (합성벡터)',
-              oldCut: '구 0.68 (~13%)',
-              newCut: '보정 0.72 (3~4%)',
-              plotNote: '합성 재임베딩 · 유효 +31% (최종 팀 컷 0.65 절충)',
-              sideTitle: '다중 컷 왜곡 & 합성벡터',
-              sideSteps: [
-                { title: '요약 단독 + centroid컷', sub: '문체편향 · k↑ 왜곡', tone: 'warn' },
-                { title: '순위(avg) ↔ 컷(max)', sub: '개별 최대 cosine 분리', tone: 'own' },
-                { title: '제목+태그+요약 합성', sub: 'slot1 백필 · +31%', tone: 'ok' },
+              type: 'beforeAfter',
+              ariaLabel: 'nori 8토큰 BM25 차단, 승격 순서 역전, text 매핑 400 오류를 불용어 제거, 단조성 가드, 템플릿 자동 복구로 해결한 대비 도식',
+              beforeLabel: '기존 문제',
+              afterLabel: '개선 구조',
+              rows: [
+                {
+                  before: 'nori 8토큰 분해 · BM25 75%',
+                  beforeSub: '문장형 자연어 검색 0건',
+                  after: '불용어 제거 · dis_max 완화',
+                  afterSub: '문장형 검색 E2E 5/5 복구',
+                },
+                {
+                  before: '후보풀·승격 기준 불일치',
+                  beforeSub: '정확 검색 보호 누락 위험',
+                  after: '승격 단조성 가드(F4b)',
+                  afterSub: '정확 검색(strict) 유지·단위 12/12',
+                },
+                {
+                  before: '카테고리 text 자동 매핑',
+                  beforeSub: '초기 검색 400 오류 발생',
+                  after: '템플릿 강제 · 기동 자동 복구',
+                  afterSub: '재생성 후 문서 건수 자동 대조',
+                },
               ],
             },
           },
           {
-            title: 'GMS 배치 임베딩 1건 오류, 장문 OCR 중복(30/41건) 규명 & 아이콘 404 충돌 완화',
+            title: 'pgvector 연관 추천 혼입률 ~13% → 3~4% 보정',
             problem:
-              'SDK 이전 직후 GMS 배치 임베딩이 여러 건을 보내도 벡터 1개만 돌려주어 시드 적재가 깨졌습니다. 또 긴 OCR 중복 문자열이 프롬프트 절단 시 정상 한글을 밀어냈고, 신규 아이콘이 만들어지기 전 콜백이 먼저 나가 2일간 404가 37건 생겼습니다.',
+              '연관 이미지 추천에 무관한 사진이 **약 13%** 섞였고, 기준 이미지를 여러 장 고를수록 무관한 결과가 더 늘어났습니다.',
             cause:
-              'GMS 프록시가 배치 임베딩 응답을 1건으로 줄여 반환하는 비호환이 있었습니다. OCR 중복은 운영 OpenSearch와 PostgreSQL 41건을 직접 대조한 결과 모두 AI 진입 전 원본 DB(`rawText`)와 길이가 100% 같고 30건에 중복 흔적이 있어 AI 이전 입력 단계 문제임이 확인됐습니다.',
+              '요약문만 임베딩해 문체가 비슷한 무관 쌍 점수가 높았고, 여러 장 선택 시 평균 벡터로 통과를 판정해 개별 이미지와 먼 결과도 통과했습니다.',
             solution:
-              '배치 응답 개수가 어긋나면 자동으로 단건 호출로 전환하고 차원(768d)·순서를 검사하게 막았습니다. OCR은 AI 쪽에서 무리하게 지우면 한·영 병기 텍스트까지 훼손될 수 있어 상류 원인 리포트와 토큰 기준선(2,871~3,526)을 공유했고, 아이콘은 생성이 끝날 때까지 콜백을 최대 30초 기다리는 `wait_pending()`을 적용했습니다.',
+              '순위는 평균 벡터로 정하되 통과 기준은 개별 이미지와의 **최대 유사도(`max`)**로 분리했습니다. 또 `제목+태그+요약` 합성 벡터로 재임베딩해 2,367쌍으로 기준을 보정했습니다.',
             result:
-              'GMS 배치 임베딩 오류를 차단하고(직접 경로 17→1 RTT 유지), 41건 DB 대조로 30건의 상류 OCR 중복 원인을 규명했으며, 아이콘 선행 콜백 충돌을 완화했습니다.',
+              '2,367쌍 실험에서 무관 혼입 **~13% → 3~4%**, 유효 연관 **131 → 172쌍(+31%)**으로 개선했습니다. 최종 서비스는 시연 누락을 줄이려 **0.65**를 적용했습니다.',
             diagram: {
-              type: 'sequence',
-              beforeTitle: 'BEFORE // GMS 1-VEC · RACE · OCR',
-              afterTitle: 'AFTER // FALLBACK · WAIT · AUDIT',
-              ariaLabel: 'AI Core, GMS/Icon, DB/App 수직 라이프라인에서 GMS 배치 임베딩 1건 반환 회귀, 아이콘 선행 콜백 404 37건, 상류 rawText OCR 중복 30/41건을 조건부 단건 폴백과 차원 가드, wait_pending 30초 대기, AI 경계 보존 리포트로 해결한 시퀀스 도면',
-              before: {
-                actors: ['AI Core', 'GMS·Icon', 'DB·App'],
-                events: [
-                  { kind: 'msg', from: 0, to: 1, y: 72, label: 'batchEmbed(17건)', tone: 'base' },
-                  { kind: 'msg', from: 1, to: 0, y: 94, label: '✕ 1개 벡터만 반환', tone: 'warn' },
-                  { kind: 'msg', from: 0, to: 2, y: 120, label: '아이콘 전 콜백 → 404×37', tone: 'warn' },
-                  { kind: 'box', x: 14, y: 140, w: 236, h: 58, title: '✕ 상류 rawText 중복 유입', sub: ['OS·PG 41건 대조→30건 AI이전', '절단 시 정상 한글 탈락 위험'], tone: 'warn' },
-                ],
-              },
-              after: {
-                actors: ['AI Core', 'GMS·Icon', 'DB·App'],
-                events: [
-                  { kind: 'msg', from: 0, to: 1, y: 72, label: '개수 불일치→단건 폴백', tone: 'own' },
-                  { kind: 'box', x: 14, y: 84, w: 176, h: 32, title: '768d 차원·순서 가드', sub: '직접경로 17→1 RTT 유지', tone: 'own' },
-                  { kind: 'msg', from: 0, to: 2, y: 136, label: 'wait_pending(30s) 후 콜백', tone: 'ok' },
-                  { kind: 'box', x: 14, y: 150, w: 236, h: 48, title: '✓ AI 경계·계약 보호 완료', sub: ['이중언어 훼손 dedupe 회피', '상류 리포트·토큰 기준선 공유'], tone: 'ok' },
-                ],
-              },
+              type: 'cleanDist',
+              ariaLabel: 'pgvector 2367쌍 코사인 유사도 분포에서 기준을 0.68에서 0.72로 보정해 무관 혼입을 13%에서 3~4%로 줄이고 유효 연관을 31% 늘린 분포 도식',
+              plotTitle: '유사도 분포 보정 (2,367쌍 실험)',
+              negLabel: '무관 쌍 (p50=0.53)',
+              posLabel: '유효 연관 (합성 벡터)',
+              oldCut: '기존 0.68',
+              newCut: '보정 0.72',
+              cards: [
+                { label: '무관 혼입률', value: '~13% → 3~4%', tone: 'ok' },
+                { label: '유효 연관 쌍', value: '131 → 172 (+31%)', tone: 'ok' },
+                { label: '다중 선택 보정', value: '순위 avg · 컷 max', tone: 'base' },
+              ],
+            },
+          },
+          {
+            title: 'GMS 배치 임베딩 오류·OCR 중복 규명·아이콘 404 완화',
+            problem:
+              'GMS 배치 임베딩이 여러 건을 보내도 **벡터 1개만** 반환해 시드가 깨졌고, 아이콘 생성 전 콜백이 먼저 나가 **404가 37건** 생겼으며 긴 OCR 중복이 유입됐습니다.',
+            cause:
+              'GMS 프록시 배치 비호환이 있었고, 운영 DB 41건을 대조해 보니 OCR 중복(30건)은 모두 AI 진입 전 원본(`rawText`) 단계 문제였습니다.',
+            solution:
+              '배치 응답 개수가 다르면 단건 호출로 전환하고 768차원을 검사했습니다. 아이콘 콜백은 `wait_pending()`으로 최대 30초 대기하게 했고, OCR은 상류 원인 리포트를 공유했습니다.',
+            result:
+              '배치 임베딩 오류를 차단하고, 41건 DB 대조로 30건의 상류 OCR 중복 원인을 규명했으며, 아이콘 선행 콜백 충돌을 완화했습니다.',
+            diagram: {
+              type: 'beforeAfter',
+              ariaLabel: 'GMS 배치 임베딩 1건 오류, 아이콘 선행 콜백 404 37건, 상류 OCR 중복 30/41건을 단건 폴백, wait_pending 대기, DB 대조 규명으로 해결한 대비 도식',
+              beforeLabel: '기존 장애',
+              afterLabel: '해결 방법',
+              rows: [
+                {
+                  before: 'GMS 배치 요청 → 1개만 반환',
+                  beforeSub: '초기 시드 임베딩 적재 실패',
+                  after: '개수 불일치 시 단건 폴백',
+                  afterSub: '768차원·순서 검증 가드 추가',
+                },
+                {
+                  before: '아이콘 생성 전 콜백 전송',
+                  beforeSub: '2일간 404 오류 37건 발생',
+                  after: 'wait_pending 최대 30초 대기',
+                  afterSub: '아이콘 저장 완료 후 콜백',
+                },
+                {
+                  before: '장문 OCR 중복 유입(30/41건)',
+                  beforeSub: '절단 시 정상 한글 탈락 위험',
+                  after: '운영 DB 대조 · 상류 리포트',
+                  afterSub: '이중언어 훼손 없이 경계 보호',
+                },
+              ],
             },
           },
         ],

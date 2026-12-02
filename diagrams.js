@@ -533,13 +533,340 @@
     return out.join('');
   };
 
+  // ---------------------------------------------------------------------------
+  // 7. compare: 깔끔한 비포·애프터 지표 비교 (배경 그리드·영문 장식 제거, 큰 산세리프)
+  // ---------------------------------------------------------------------------
+  const renderCompare = (spec) => {
+    const CH = 190;
+    const rows = spec.rows ?? [];
+    const padX = 24;
+    const labelW = 162;
+    const trackX = padX + labelW + 10;
+    const valW = 58;
+    const trackW = W - padX - valW - trackX - 10;
+    const barH = 11;
+    const out = [`<rect class="cd-bg" x="0.5" y="0.5" width="${W - 1}" height="${CH - 1}" rx="10" />`];
+
+    const slotH = rows.length === 1 ? CH - 24 : (CH - 16) / rows.length;
+    rows.forEach((row, idx) => {
+      const top = 10 + idx * slotH;
+      if (idx > 0) {
+        out.push(`<line class="cd-sep" x1="${padX}" y1="${Math.round(top - 3)}" x2="${W - padX}" y2="${Math.round(top - 3)}" />`);
+      }
+      const headY = Math.round(top + 20);
+      out.push(`<text class="cd-title" x="${padX}" y="${headY}">${esc(row.title)}</text>`);
+      if (row.delta) {
+        const pillW = Math.max(44, row.delta.length * 7.8 + 14);
+        const pillX = W - padX - pillW;
+        out.push(
+          `<rect class="cd-pill" x="${pillX}" y="${headY - 12.5}" width="${pillW}" height="17" rx="8.5" />`,
+          `<text class="cd-pill-txt" x="${pillX + pillW / 2}" y="${headY - 0.5}" text-anchor="middle">${esc(row.delta)}</text>`
+        );
+        if (row.headline) {
+          out.push(`<text class="cd-headline" x="${pillX - 9}" y="${headY}" text-anchor="end">${esc(row.headline)}</text>`);
+        }
+      } else if (row.headline) {
+        out.push(`<text class="cd-headline" x="${W - padX}" y="${headY}" text-anchor="end">${esc(row.headline)}</text>`);
+      }
+
+      const drawLine = (item, barY, isAfter) => {
+        const pct = Math.max(0, Math.min(100, item.pct ?? 0));
+        const fillW = Math.max(10, Math.round((pct / 100) * trackW));
+        const textY = barY + 9.5;
+        out.push(
+          `<text class="cd-lbl${isAfter ? ' is-ok' : ''}" x="${padX}" y="${textY}">${esc(item.label)}</text>`,
+          `<rect class="cd-track" x="${trackX}" y="${barY}" width="${trackW}" height="${barH}" rx="5.5" />`,
+          `<rect class="cd-fill ${isAfter ? 'is-ok' : 'is-warn'}" x="${trackX}" y="${barY}" width="${fillW}" height="${barH}" rx="5.5" />`,
+          `<text class="cd-val ${isAfter ? 'is-ok' : 'is-warn'}" x="${W - padX}" y="${textY}" text-anchor="end">${esc(item.value)}</text>`
+        );
+      };
+
+      drawLine(row.before, Math.round(top + 33), false);
+      drawLine(row.after, Math.round(top + 56), true);
+    });
+
+    return { inner: out.join(''), height: CH };
+  };
+
+  // ---------------------------------------------------------------------------
+  // 8. beforeAfter: 문제 → 해결 1:1 구조 대비 (배경 그리드·영문 장식 제거)
+  // ---------------------------------------------------------------------------
+  const renderBeforeAfter = (spec, id) => {
+    const CH = 190;
+    const rows = spec.rows ?? [];
+    const padX = 20;
+    const arrowGap = 32;
+    const colW = Math.floor((W - padX * 2 - arrowGap) / 2);
+    const leftX = padX;
+    const rightX = padX + colW + arrowGap;
+    const out = [
+      `<defs>
+        <marker id="cd-arr-${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--ok-stroke)" />
+        </marker>
+      </defs>`,
+      `<rect class="cd-bg" x="0.5" y="0.5" width="${W - 1}" height="${CH - 1}" rx="10" />`,
+      `<text class="cd-col-head is-warn" x="${leftX + 2}" y="23">${esc(spec.beforeLabel ?? '기존 문제')}</text>`,
+      `<text class="cd-col-head is-ok" x="${rightX + 2}" y="23">${esc(spec.afterLabel ?? '개선 구조')}</text>`,
+    ];
+
+    const topStart = 32;
+    const rowGap = 8;
+    const availH = CH - topStart - 12;
+    const rowH = Math.floor((availH - rowGap * Math.max(0, rows.length - 1)) / Math.max(1, rows.length));
+
+    rows.forEach((row, i) => {
+      const y = topStart + i * (rowH + rowGap);
+      const cy = Math.round(y + rowH / 2);
+      const hasBeforeSub = Boolean(row.beforeSub);
+      const hasAfterSub = Boolean(row.afterSub);
+      out.push(
+        `<rect class="cd-box is-warn" x="${leftX}" y="${y}" width="${colW}" height="${rowH}" rx="7" />`,
+        `<text class="cd-box-t is-warn" x="${leftX + 12}" y="${hasBeforeSub ? cy - 2 : cy + 4}">${esc(row.before)}</text>`,
+        ...(hasBeforeSub ? [`<text class="cd-box-s" x="${leftX + 12}" y="${cy + 12}">${esc(row.beforeSub)}</text>`] : []),
+        `<line class="cd-arrow" x1="${leftX + colW + 6}" y1="${cy}" x2="${rightX - 7}" y2="${cy}" marker-end="url(#cd-arr-${id})" />`,
+        `<rect class="cd-box is-ok" x="${rightX}" y="${y}" width="${colW}" height="${rowH}" rx="7" />`,
+        `<text class="cd-box-t is-ok" x="${rightX + 12}" y="${hasAfterSub ? cy - 2 : cy + 4}">${esc(row.after)}</text>`,
+        ...(hasAfterSub ? [`<text class="cd-box-s" x="${rightX + 12}" y="${cy + 12}">${esc(row.afterSub)}</text>`] : [])
+      );
+    });
+
+    return { inner: out.join(''), height: CH };
+  };
+
+  // ---------------------------------------------------------------------------
+  // 9. cleanDist: 깔끔한 유사도 분포 + 핵심 변화 카드 (MODERA pgvector 보정용)
+  // ---------------------------------------------------------------------------
+  const renderCleanDist = (spec) => {
+    const CH = 190;
+    const splitX = 342;
+    const baseY = 154;
+    const out = [
+      `<rect class="cd-bg" x="0.5" y="0.5" width="${W - 1}" height="${CH - 1}" rx="10" />`,
+      `<line class="cd-sep" x1="${splitX}" y1="16" x2="${splitX}" y2="${CH - 16}" />`,
+      `<text class="cd-title" x="20" y="27">${esc(spec.plotTitle ?? '유사도 분포 보정')}</text>`,
+      `<line class="cd-sep" x1="20" y1="${baseY}" x2="326" y2="${baseY}" />`,
+      `<path class="cd-curve-warn" d="M 24 ${baseY} C 56 ${baseY - 2} 72 68 100 68 C 130 68 164 134 214 ${baseY} Z" />`,
+      `<text class="cd-curve-lbl is-warn" x="86" y="60" text-anchor="middle">${esc(spec.negLabel ?? '무관 쌍')}</text>`,
+      `<path class="cd-curve-ok" d="M 148 ${baseY} C 186 ${baseY - 4} 214 72 252 72 C 284 72 302 136 322 ${baseY} Z" />`,
+      `<text class="cd-curve-lbl is-ok" x="264" y="64" text-anchor="middle">${esc(spec.posLabel ?? '유효 연관')}</text>`,
+      `<line class="cd-cut-warn" x1="172" y1="38" x2="172" y2="${baseY}" />`,
+      `<text class="cd-cut-txt is-warn" x="167" y="45" text-anchor="end">${esc(spec.oldCut ?? '기존 0.68')}</text>`,
+      `<line class="cd-cut-ok" x1="204" y1="38" x2="204" y2="${baseY}" />`,
+      `<text class="cd-cut-txt is-ok" x="209" y="45" text-anchor="start">${esc(spec.newCut ?? '보정 0.72')}</text>`,
+    ];
+
+    [
+      [28, '0.4'],
+      [100, '0.53'],
+      [172, '0.68'],
+      [204, '0.72'],
+      [260, '0.85'],
+      [318, '1.0'],
+    ].forEach(([x, lbl]) => {
+      out.push(`<text class="cd-axis" x="${x}" y="${baseY + 15}" text-anchor="middle">${lbl}</text>`);
+    });
+
+    const rx = splitX + 16;
+    const rw = W - rx - 16;
+    const cards = spec.cards ?? [];
+    const cGap = 9;
+    const cH = Math.floor((CH - 32 - cGap * Math.max(0, cards.length - 1)) / Math.max(1, cards.length));
+    cards.forEach((c, i) => {
+      const cy = 16 + i * (cH + cGap);
+      const tone = c.tone === 'ok' ? 'is-ok' : 'is-base';
+      out.push(
+        `<rect class="cd-box ${tone}" x="${rx}" y="${cy}" width="${rw}" height="${cH}" rx="7" />`,
+        `<text class="cd-card-k" x="${rx + 12}" y="${cy + 18}">${esc(c.label)}</text>`,
+        `<text class="cd-card-v ${tone}" x="${rx + 12}" y="${cy + 36}">${esc(c.value)}</text>`
+      );
+    });
+
+    return { inner: out.join(''), height: CH };
+  };
+
+  // ---------------------------------------------------------------------------
+  // 10. cleanFlow: 3~4단계 가로 흐름 + 하단 핵심 요약 바 (구현 내역용 단순화 도식)
+  // ---------------------------------------------------------------------------
+  const renderCleanFlow = (spec, id) => {
+    const CH = 190;
+    const steps = spec.steps ?? [];
+    const n = steps.length;
+    const padX = 20;
+    const gap = 18;
+    const boxW = Math.floor((W - padX * 2 - gap * Math.max(0, n - 1)) / Math.max(1, n));
+    const hasNote = Boolean(spec.note);
+    const boxY = hasNote ? 22 : 42;
+    const boxH = hasNote ? 98 : 106;
+    const out = [
+      `<defs>
+        <marker id="cf-arr-${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--case-mark)" />
+        </marker>
+      </defs>`,
+      `<rect class="cd-bg" x="0.5" y="0.5" width="${W - 1}" height="${CH - 1}" rx="10" />`,
+    ];
+
+    steps.forEach((st, i) => {
+      const x = padX + i * (boxW + gap);
+      const cx = x + boxW / 2;
+      const tone = st.tone === 'ok' ? 'is-ok' : st.tone === 'own' ? 'is-own' : st.tone === 'warn' ? 'is-warn' : '';
+      const subLines = arr(st.sub);
+      out.push(
+        `<rect class="cd-box ${tone}" x="${x}" y="${boxY}" width="${boxW}" height="${boxH}" rx="8" />`,
+        `<text class="cd-step-num ${tone}" x="${x + 10}" y="${boxY + 18}">${esc(st.num ?? `0${i + 1}`)}</text>`,
+        `<text class="cd-flow-t ${tone}" x="${cx}" y="${boxY + (subLines.length > 1 ? 45 : 52)}" text-anchor="middle">${esc(st.title)}</text>`,
+        ...subLines.map(
+          (line, j) =>
+            `<text class="cd-flow-s" x="${cx}" y="${boxY + (subLines.length > 1 ? 63 : 71) + j * 15}" text-anchor="middle">${esc(line)}</text>`
+        )
+      );
+      if (i < n - 1) {
+        const yMid = Math.round(boxY + boxH / 2);
+        out.push(
+          `<line class="cd-flow-wire" x1="${x + boxW + 2}" y1="${yMid}" x2="${x + boxW + gap - 4}" y2="${yMid}" marker-end="url(#cf-arr-${id})" />`
+        );
+      }
+    });
+
+    if (hasNote) {
+      const ny = 136;
+      const nh = 36;
+      out.push(
+        `<rect class="cd-note-bar" x="${padX}" y="${ny}" width="${W - padX * 2}" height="${nh}" rx="7" />`,
+        `<text class="cd-note-txt" x="${W / 2}" y="${ny + 22}" text-anchor="middle">${esc(spec.note)}</text>`
+      );
+    }
+
+    return { inner: out.join(''), height: CH };
+  };
+
+  // ---------------------------------------------------------------------------
+  // 11. cleanHub: 좌측 입력 → 중앙 코어 허브 → 우측 출력 (구현 내역 아키텍처용)
+  // ---------------------------------------------------------------------------
+  const renderCleanHub = (spec, id) => {
+    const CH = 190;
+    const padX = 20;
+    const gap = 26;
+    const inW = 140;
+    const hubW = 160;
+    const outW = W - padX * 2 - gap * 2 - inW - hubW;
+    const inX = padX;
+    const hubX = inX + inW + gap;
+    const outX = hubX + hubW + gap;
+    const topY = 18;
+    const areaH = CH - topY * 2;
+    const midY = CH / 2;
+
+    const out = [
+      `<defs>
+        <marker id="ch-arr-${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+          <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--case-mark)" />
+        </marker>
+      </defs>`,
+      `<rect class="cd-bg" x="0.5" y="0.5" width="${W - 1}" height="${CH - 1}" rx="10" />`,
+    ];
+
+    const drawNode = ({ x, y, w, h, title, sub, tone = '' }) => {
+      const cx = x + w / 2;
+      const cy = y + h / 2;
+      const cls = tone === 'ok' ? 'is-ok' : tone === 'own' ? 'is-own' : '';
+      const subLines = arr(sub);
+      const tY = subLines.length === 0 ? cy + 4 : subLines.length === 1 ? cy - 3 : cy - 10;
+      out.push(
+        `<rect class="cd-box ${cls}" x="${x}" y="${y}" width="${w}" height="${h}" rx="8" />`,
+        `<text class="cd-flow-t ${cls}" x="${cx}" y="${tY}" text-anchor="middle">${esc(title)}</text>`,
+        ...subLines.map(
+          (line, j) => `<text class="cd-flow-s" x="${cx}" y="${tY + 15 + j * 14}" text-anchor="middle">${esc(line)}</text>`
+        )
+      );
+    };
+
+    const inputs = arr(spec.inputs ?? spec.input);
+    const inGap = 12;
+    const inH = inputs.length === 1 ? 74 : Math.floor((areaH - inGap * (inputs.length - 1)) / inputs.length);
+    const inJoinX = inX + inW + Math.round(gap / 2);
+
+    inputs.forEach((inp, i) => {
+      const iy = inputs.length === 1 ? Math.round(midY - inH / 2) : topY + i * (inH + inGap);
+      const cy = iy + inH / 2;
+      drawNode({ x: inX, y: iy, w: inW, h: inH, ...inp });
+      if (inputs.length > 1) {
+        out.push(`<path class="cd-flow-wire" d="M ${inX + inW} ${cy} H ${inJoinX} V ${midY}" />`);
+      }
+    });
+    if (inputs.length > 1) {
+      out.push(`<line class="cd-flow-wire" x1="${inJoinX}" y1="${midY}" x2="${hubX - 4}" y2="${midY}" marker-end="url(#ch-arr-${id})" />`);
+    } else {
+      out.push(`<line class="cd-flow-wire" x1="${inX + inW + 2}" y1="${midY}" x2="${hubX - 4}" y2="${midY}" marker-end="url(#ch-arr-${id})" />`);
+    }
+
+    const hubH = 92;
+    drawNode({ x: hubX, y: Math.round(midY - hubH / 2), w: hubW, h: hubH, tone: 'own', ...spec.hub });
+
+    const outs = arr(spec.outputs);
+    const oGap = 10;
+    const oH = outs.length === 1 ? 74 : Math.floor((areaH - oGap * (outs.length - 1)) / outs.length);
+    const branchX = hubX + hubW + Math.round(gap / 2);
+
+    outs.forEach((o, i) => {
+      const oy = outs.length === 1 ? Math.round(midY - oH / 2) : topY + i * (oH + oGap);
+      const cy = oy + oH / 2;
+      if (outs.length === 1) {
+        out.push(`<line class="cd-flow-wire" x1="${hubX + hubW + 2}" y1="${midY}" x2="${outX - 4}" y2="${midY}" marker-end="url(#ch-arr-${id})" />`);
+      } else {
+        out.push(`<path class="cd-flow-wire" d="M ${hubX + hubW} ${midY} H ${branchX} V ${cy} H ${outX - 4}" marker-end="url(#ch-arr-${id})" />`);
+      }
+      drawNode({ x: outX, y: oy, w: outW, h: oH, ...o });
+    });
+
+    return { inner: out.join(''), height: CH };
+  };
+
   let seq = 0;
   window.renderSchematicSvg = (spec, idPrefix = 'sch') => {
     if (!spec) return '';
     seq += 1;
     const id = `${idPrefix}-${seq}`;
     let inner = '';
+    let viewH = H;
+    const isClean =
+      spec.type === 'compare' ||
+      spec.type === 'beforeAfter' ||
+      spec.type === 'cleanDist' ||
+      spec.type === 'cleanFlow' ||
+      spec.type === 'cleanHub';
     switch (spec.type) {
+      case 'compare': {
+        const res = renderCompare(spec, id);
+        inner = res.inner;
+        viewH = res.height;
+        break;
+      }
+      case 'beforeAfter': {
+        const res = renderBeforeAfter(spec, id);
+        inner = res.inner;
+        viewH = res.height;
+        break;
+      }
+      case 'cleanDist': {
+        const res = renderCleanDist(spec, id);
+        inner = res.inner;
+        viewH = res.height;
+        break;
+      }
+      case 'cleanFlow': {
+        const res = renderCleanFlow(spec, id);
+        inner = res.inner;
+        viewH = res.height;
+        break;
+      }
+      case 'cleanHub': {
+        const res = renderCleanHub(spec, id);
+        inner = res.inner;
+        viewH = res.height;
+        break;
+      }
       case 'trace':
         inner = renderTrace(spec, id);
         break;
@@ -559,6 +886,6 @@
         inner = renderTopology(spec, id);
         break;
     }
-    return `<svg class="case-diagram schematic-diagram" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(spec.ariaLabel ?? spec.header ?? '엔지니어링 도식')}">${inner}</svg>`;
+    return `<svg class="case-diagram schematic-diagram${isClean ? ' clean-diagram' : ''}" viewBox="0 0 ${W} ${viewH}" role="img" aria-label="${esc(spec.ariaLabel ?? spec.header ?? '도식')}">${inner}</svg>`;
   };
 })();
