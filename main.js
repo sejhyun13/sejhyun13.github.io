@@ -373,7 +373,84 @@ function closeProjectDetail({ updateHistory = true } = {}) {
   detailReturnTrigger = null;
 }
 
+// 서비스 화면 클릭 확대 라이트박스: 좌우 화살표 이동, 배경/ESC 닫기, 원래 버튼 포커스 복원
+const lightboxEl = document.getElementById('image-lightbox');
+const lightboxImg = lightboxEl?.querySelector('.lightbox-img');
+const lightboxCaption = lightboxEl?.querySelector('#lightbox-caption');
+const lightboxCounter = lightboxEl?.querySelector('.lightbox-counter');
+const lightboxCloseBtn = lightboxEl?.querySelector('.lightbox-close');
+const lightboxNavBtns = lightboxEl ? [...lightboxEl.querySelectorAll('.lightbox-nav')] : [];
+
+let lightboxItems = [];
+let lightboxIndex = 0;
+let lightboxTrigger = null;
+
+function renderLightboxSlide() {
+  const item = lightboxItems[lightboxIndex];
+  if (!item || !lightboxImg) return;
+  lightboxImg.src = item.src;
+  lightboxImg.alt = item.alt ?? item.caption ?? '';
+  if (lightboxCaption) lightboxCaption.textContent = item.caption ?? '';
+  if (lightboxCounter) lightboxCounter.textContent = `${lightboxIndex + 1} / ${lightboxItems.length}`;
+  const multi = lightboxItems.length > 1;
+  lightboxNavBtns.forEach((btn) => { btn.hidden = !multi; });
+}
+
+function openImageLightbox(projectId, index = 0, trigger = null) {
+  const project = window.PORTFOLIO_CONTENT?.projects?.find((p) => p.id === projectId);
+  const items = project?.gallery?.items ?? [];
+  if (!lightboxEl || !items.length) return;
+  lightboxItems = items;
+  lightboxIndex = ((index % items.length) + items.length) % items.length;
+  lightboxTrigger = trigger ?? document.activeElement;
+  renderLightboxSlide();
+
+  lightboxEl.hidden = false;
+  root.setAttribute('data-lightbox-open', '');
+  backgroundLandmarks.forEach((el) => { el.inert = true; });
+  requestAnimationFrame(() => lightboxEl.classList.add('is-open'));
+  lightboxCloseBtn?.focus({ preventScroll: true });
+}
+
+function stepImageLightbox(delta) {
+  if (!lightboxItems.length) return;
+  lightboxIndex = (lightboxIndex + delta + lightboxItems.length) % lightboxItems.length;
+  renderLightboxSlide();
+}
+
+function closeImageLightbox() {
+  if (!lightboxEl || lightboxEl.hidden) return;
+  lightboxEl.classList.remove('is-open');
+  lightboxEl.hidden = true;
+  root.removeAttribute('data-lightbox-open');
+  if (!detailActiveId) {
+    backgroundLandmarks.forEach((el) => { el.inert = false; });
+  }
+  lightboxItems = [];
+  if (lightboxTrigger && typeof lightboxTrigger.focus === 'function' && document.contains(lightboxTrigger)) {
+    lightboxTrigger.focus({ preventScroll: true });
+  }
+  lightboxTrigger = null;
+}
+
 document.addEventListener('click', (event) => {
+  const zoomBtn = event.target.closest('[data-zoom-project]');
+  if (zoomBtn) {
+    event.preventDefault();
+    openImageLightbox(zoomBtn.dataset.zoomProject, Number(zoomBtn.dataset.zoomIndex ?? 0), zoomBtn);
+    return;
+  }
+  const stepBtn = event.target.closest('[data-lightbox-step]');
+  if (stepBtn && lightboxEl && !lightboxEl.hidden) {
+    event.preventDefault();
+    stepImageLightbox(Number(stepBtn.dataset.lightboxStep ?? 0));
+    return;
+  }
+  if (event.target.closest('[data-close-lightbox]')) {
+    event.preventDefault();
+    closeImageLightbox();
+    return;
+  }
   const openBtn = event.target.closest('[data-open-project]');
   if (openBtn) {
     event.preventDefault();
@@ -403,6 +480,19 @@ document.addEventListener('click', (event) => {
 });
 
 window.addEventListener('keydown', (event) => {
+  if (lightboxEl && !lightboxEl.hidden) {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      closeImageLightbox();
+    } else if (event.key === 'ArrowLeft') {
+      event.preventDefault();
+      stepImageLightbox(-1);
+    } else if (event.key === 'ArrowRight') {
+      event.preventDefault();
+      stepImageLightbox(1);
+    }
+    return;
+  }
   if (event.key === 'Escape' && detailActiveId) {
     event.preventDefault();
     closeProjectDetail({ updateHistory: true });

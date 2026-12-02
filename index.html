@@ -11,12 +11,12 @@
   <link rel="icon"
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23151515'/%3E%3Cpath fill='white' d='M8 8h4v6h8V8h4v16h-4v-6h-8v6H8z'/%3E%3C/svg%3E">
   <link rel="preload" href="./assets/SUIT-Variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./style.css?v=14">
+  <link rel="stylesheet" href="./style.css?v=16">
   <!-- 콘텐츠 데이터(content.js)와 도식 엔진(diagrams.js)을 불러와 화면을 구성한 뒤 인터랙션(main.js)을 연결합니다. -->
   <script defer src="./diagrams.js?v=2"></script>
-  <script defer src="./content.js?v=5"></script>
-  <script defer src="./render.js?v=3"></script>
-  <script defer src="./main.js?v=4"></script>
+  <script defer src="./content.js?v=6"></script>
+  <script defer src="./render.js?v=5"></script>
+  <script defer src="./main.js?v=5"></script>
 </head>
 
 <body>
@@ -283,6 +283,27 @@
   </main>
   <footer class="site-footer"></footer>
   <section id="project-detail" class="project-detail" role="dialog" aria-modal="true" aria-labelledby="detail-title" hidden></section>
+  <div id="image-lightbox" class="image-lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption" hidden>
+    <div class="lightbox-backdrop" data-close-lightbox></div>
+    <div class="lightbox-stage">
+      <button type="button" class="lightbox-close" data-close-lightbox aria-label="확대 화면 닫기">
+        <svg class="icon" aria-hidden="true"><use href="#icon-close" /></svg>
+      </button>
+      <button type="button" class="lightbox-nav lightbox-prev" data-lightbox-step="-1" aria-label="이전 서비스 화면">
+        <svg class="icon arrow-left" aria-hidden="true"><use href="#icon-arrow" /></svg>
+      </button>
+      <figure class="lightbox-figure">
+        <img class="lightbox-img" src="" alt="">
+        <figcaption class="lightbox-bar">
+          <span id="lightbox-caption"></span>
+          <span class="lightbox-counter" aria-live="polite"></span>
+        </figcaption>
+      </figure>
+      <button type="button" class="lightbox-nav lightbox-next" data-lightbox-step="1" aria-label="다음 서비스 화면">
+        <svg class="icon" aria-hidden="true"><use href="#icon-arrow" /></svg>
+      </button>
+    </div>
+  </div>
 
   <!-- 프로젝트 구조도 SVG 템플릿 (텍스트는 content.js의 diagram.labels에서 주입) -->
   <template id="diagram-dva">

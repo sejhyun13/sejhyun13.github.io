@@ -287,11 +287,13 @@
         <div class="wrap project-gallery project-gallery-${esc(gal.layout ?? 'desktop')}" role="region" aria-label="${esc(gal.ariaLabel ?? `${p.title} 실제 서비스 화면`)}" tabindex="0">
           ${gal.items
             .map(
-              (item) => `
+              (item, idx) => `
             <figure class="project-shot${item.featured ? ' is-featured' : ''}">
-              <div class="project-shot-frame">
-                <img src="${esc(item.src)}" alt="${esc(item.alt)}" width="${item.width}" height="${item.height}" decoding="async">
-              </div>
+              <button type="button" class="project-shot-btn" data-zoom-project="${esc(p.id)}" data-zoom-index="${idx}" aria-label="${esc(item.caption)} 크게 보기">
+                <span class="project-shot-frame">
+                  <img src="${esc(item.src)}" alt="${esc(item.alt)}" width="${item.width}" height="${item.height}" decoding="async">
+                </span>
+              </button>
               <figcaption>${esc(item.caption)}</figcaption>
             </figure>`
             )
@@ -426,37 +428,39 @@
           </dl>
 
           <div class="case-visuals">
-            <figure class="case-figure">
+            <figure class="case-figure case-figure-diagram">
               <figcaption>
                 <h3>${esc(cs.diagram.title)}</h3>
               </figcaption>
               <div class="case-diagram-scroll" role="region" aria-label="${esc(cs.diagram.scrollLabel)}" tabindex="0" data-diagram-host="${esc(p.id)}"></div>
               <p class="case-caption">${fmt(cs.diagram.caption)}</p>
             </figure>
-            <figure class="case-figure">
+            <figure class="case-figure case-figure-charts">
               <figcaption>
                 <h3>${esc(cs.charts.title)}</h3>
               </figcaption>
-              ${cs.charts.groups
-                .map(
-                  (g) => `
-                <div class="case-chart-group">
-                  <p class="case-chart-heading">${esc(g.heading)}</p>
-                  <ul class="case-chart" role="list">
-                    ${g.bars
-                      .map(
-                        (b) => `
-                      <li>
-                        <span>${esc(b.label)}</span><strong>${esc(b.value)}</strong>
-                        <div class="case-bar" aria-hidden="true"><span class="case-bar-fill" style="width: ${esc(b.width)}"></span></div>
-                      </li>`
-                      )
-                      .join('')}
-                  </ul>
-                  <div class="case-chart-scale" aria-hidden="true"><span>${esc(g.scale[0])}</span><span>${esc(g.scale[1])}</span></div>
-                </div>`
-                )
-                .join('')}
+              <div class="case-chart-grid">
+                ${cs.charts.groups
+                  .map(
+                    (g) => `
+                  <div class="case-chart-group">
+                    <p class="case-chart-heading">${esc(g.heading)}</p>
+                    <ul class="case-chart" role="list">
+                      ${g.bars
+                        .map(
+                          (b) => `
+                        <li>
+                          <span>${esc(b.label)}</span><strong>${esc(b.value)}</strong>
+                          <div class="case-bar" aria-hidden="true"><span class="case-bar-fill" style="width: ${esc(b.width)}"></span></div>
+                        </li>`
+                        )
+                        .join('')}
+                    </ul>
+                    <div class="case-chart-scale" aria-hidden="true"><span>${esc(g.scale[0])}</span><span>${esc(g.scale[1])}</span></div>
+                  </div>`
+                  )
+                  .join('')}
+              </div>
               <p class="case-caption">${fmt(cs.charts.caption)}</p>
             </figure>
           </div>
@@ -471,15 +475,17 @@
             ${cs.implementations
               .map(
                 (item, i) => `
-              <article class="detail-item">
+              <article class="detail-item detail-item-impl">
+                <header class="detail-item-head">
+                  <h4>${esc(item.title)}</h4>
+                  <p class="detail-item-summary">${fmt(item.summary)}</p>
+                </header>
                 <figure class="detail-schematic">
                   <div class="detail-schematic-scroll" role="region" aria-label="${esc(item.title)} 구조 도식" tabindex="0">
                     ${renderSvg ? renderSvg(item.diagram, `${p.id}-impl-${i + 1}`) : ''}
                   </div>
                 </figure>
-                <div class="detail-item-copy">
-                  <h4>${esc(item.title)}</h4>
-                  <p class="detail-item-summary">${fmt(item.summary)}</p>
+                <div class="detail-item-body">
                   <ul class="detail-points">
                     ${item.points.map((pt) => `<li>${fmt(pt)}</li>`).join('')}
                   </ul>
@@ -500,19 +506,23 @@
             ${cs.troubleshooting
               .map(
                 (item, i) => `
-              <article class="detail-item">
+              <article class="detail-item detail-item-trouble">
+                <header class="detail-item-head">
+                  <h4>${esc(item.title)}</h4>
+                </header>
                 <figure class="detail-schematic">
                   <div class="detail-schematic-scroll" role="region" aria-label="${esc(item.title)} 해결 도식" tabindex="0">
                     ${renderSvg ? renderSvg(item.diagram, `${p.id}-trouble-${i + 1}`) : ''}
                   </div>
                 </figure>
-                <div class="detail-item-copy">
-                  <h4>${esc(item.title)}</h4>
+                <div class="detail-prs-grid">
                   <dl class="case-prs detail-prs">
                     <dt>${esc(prs.problem)}</dt>
                     <dd>${fmt(item.problem)}</dd>
                     <dt>${esc(prs.cause)}</dt>
                     <dd>${fmt(item.cause)}</dd>
+                  </dl>
+                  <dl class="case-prs detail-prs">
                     <dt>${esc(prs.solution)}</dt>
                     <dd>${fmt(item.solution)}</dd>
                     <dt>${esc(prs.result)}</dt>
