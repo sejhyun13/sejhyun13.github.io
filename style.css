@@ -79,29 +79,29 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
 }
 
 .about { padding-top: clamp(50px, 6.2vw, 92px); }
-.intro { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); align-items: center; gap: clamp(30px, 5.4vw, 86px); }
-.intro h1 { font-size: clamp(1.65rem, 2.75vw, 2.56rem); font-weight: 850; line-height: 1.18; letter-spacing: -.035em; }
+.intro { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); align-items: center; gap: clamp(28px, 4.8vw, 72px); }
+.intro h1 { font-size: clamp(1.55rem, 2.55vw, 2.38rem); font-weight: 850; line-height: 1.22; letter-spacing: -.035em; }
 .intro h1 > span { display: block; text-wrap: balance; }
-/* 공간이 부족할 때 뒷구절을 통째로 다음 줄에 보냅니다. */
+/* 헤드라인의 두 구절을 의도한 줄바꿈으로 안정적으로 정렬합니다. */
 .intro h1 > .intro-tagline { text-wrap: wrap; }
-.intro-tagline span { display: inline-block; max-inline-size: 100%; }
-.intro-greeting { margin-bottom: .25em; font-size: .82em; font-weight: 760; }
-.intro-copy p { margin-top: 20px; max-width: 39ch; color: var(--muted); font-size: clamp(16px, 1.45vw, 19px); }
-.intro-contacts { display: grid; justify-items: start; gap: 5px; max-width: 340px; margin-top: 20px; font-style: normal; }
+.intro-tagline span { display: block; max-inline-size: 100%; }
+.intro-greeting { margin-bottom: .32em; font-size: .78em; font-weight: 760; }
+.intro-copy p { margin-top: 20px; max-width: 48ch; color: var(--muted); font-size: clamp(15.5px, 1.28vw, 17.5px); line-height: 1.66; }
+.intro-contacts { display: grid; grid-template-columns: repeat(2, minmax(0, max-content)); justify-items: start; gap: 10px clamp(22px, 3vw, 38px); margin-top: 24px; font-style: normal; }
 /* 배경 없이 아이콘과 텍스트를 정렬하고, 링크의 터치 영역을 확보합니다. */
-.intro-channel { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 11px; min-height: 42px; }
+.intro-channel { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 11px; min-height: 44px; }
 .intro-channel:hover strong { text-decoration: underline; text-underline-offset: 3px; }
 .intro-channel .icon { color: var(--ink); }
-.intro-channel-label { display: block; color: var(--muted); font-size: .875rem; line-height: 1.25; }
-.intro-channel strong { display: block; margin-top: 2px; font-size: 1rem; font-weight: 740; line-height: 1.3; overflow-wrap: anywhere; }
+.intro-channel-label { display: block; color: var(--muted); font-size: .85rem; line-height: 1.25; }
+.intro-channel strong { display: block; margin-top: 2px; font-size: .96rem; font-weight: 740; line-height: 1.3; overflow-wrap: anywhere; }
 .intro-channel:focus-visible { outline-offset: 2px; }
-.intro-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 22px; }
-.intro-link { display: inline-flex; min-height: 45px; gap: 11px; align-items: center; padding: 0 14px 0 18px; border: 1px solid var(--ink); border-radius: 23px; background: var(--ink); color: var(--paper); font-size: .97rem; font-weight: 760; transition: background-color 160ms, color 160ms; }
-.intro-link:hover { background: transparent; color: var(--ink); }
+.intro-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 24px; }
+.intro-link { display: inline-flex; min-height: 48px; gap: 11px; align-items: center; padding: 0 18px 0 22px; border: 1px solid var(--ink); border-radius: 999px; background: var(--ink); color: var(--paper); font-size: .98rem; font-weight: 780; transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out), transform 160ms var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  .intro-link:hover { background: transparent; color: var(--ink); }
+}
+.intro-link:active { transform: scale(0.98); }
 .intro-link:focus-visible { outline-color: var(--ink); }
-.intro-print { display: inline-flex; align-items: center; gap: 6.5px; min-height: 44px; padding: 0 13.5px; border: 1px solid var(--line); border-radius: 22px; background: transparent; color: var(--ink); font: inherit; font-size: .93rem; font-weight: 700; cursor: pointer; transition: border-color 160ms, background-color 160ms; }
-.intro-print:hover { border-color: var(--ink); background: color-mix(in srgb, var(--ink) 6%, transparent); }
-.intro-print .icon { width: 16px; height: 16px; }
 .portrait { width: min(100%, 298px); justify-self: center; padding: clamp(11px, 1.4vw, 20px); border-radius: 22px; background: #eef0f3; color: #17202a; }
 .portrait img { display: block; width: 100%; height: auto; border-radius: 13px; }
 .portrait figcaption { display: grid; gap: 2px; margin-top: 12px; padding-inline: 3px; font-size: .93rem; }
@@ -1070,7 +1070,7 @@ html[data-detail-open], html[data-detail-open] body { overflow: hidden; }
   .intro h1 { font-size: clamp(1.65rem, 6.3vw, 2.5rem); }
   .intro-tagline { font-size: clamp(1.375rem, 7.2vw, 1em); }
   .intro-copy p { margin-top: 19px; }
-  .intro-contacts { margin-inline-end: 8px; }
+  .intro-contacts { grid-template-columns: minmax(0, 1fr); gap: 6px; margin-inline-end: 8px; }
   .intro-actions { margin-top: 22px; }
   .portrait { justify-self: start; width: min(78%, 260px); }
   .project-list { grid-template-columns: 1fr; }

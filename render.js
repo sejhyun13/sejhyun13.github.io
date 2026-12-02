@@ -105,18 +105,18 @@
             <p>${fmt(a.lead)}</p>
             <address class="intro-contacts">
               ${a.contacts
-                .map(
-                  (c) => `
-                <a class="intro-channel" href="${esc(c.href)}">
+                .map((c) => {
+                  const external = /^https?:\/\//.test(c.href) ? ' target="_blank" rel="noopener noreferrer"' : '';
+                  return `
+                <a class="intro-channel" href="${esc(c.href)}"${external}>
                   ${icon(c.icon)}
                   <span><span class="intro-channel-label">${esc(c.label)}</span><strong>${esc(c.value)}</strong></span>
-                </a>`
-                )
+                </a>`;
+                })
                 .join('')}
             </address>
             <div class="intro-actions">
               <a class="intro-link" href="#projects">${esc(a.actions.projectsCta)} ${icon('icon-arrow', 'icon arrow-down')}</a>
-              <button type="button" class="intro-print" data-print-page>${icon('icon-print')}<span>${esc(a.actions.printCta)}</span></button>
             </div>
           </div>
           <figure class="portrait">

@@ -286,10 +286,6 @@ const observer = new IntersectionObserver((entries) => {
 
 art.forEach((viewport) => observer.observe(viewport));
 
-document.querySelector('[data-print-page]')?.addEventListener('click', () => {
-  window.print();
-});
-
 const stackDetail = document.querySelector('[data-stack-detail]');
 if (stackDetail) {
   const defaultTip = stackDetail.textContent;

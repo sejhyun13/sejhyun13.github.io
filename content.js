@@ -39,10 +39,10 @@ window.PORTFOLIO_CONTENT = {
 
   // 2. 소개 & 프로필
   about: {
-    greeting: '안녕하세요, 현승준입니다.',
-    taglinePrefix: 'AI의 비결정성을',
-    taglineHighlight: '통제 가능한 서비스로 만듭니다.',
-    lead: '전화로 배송을 접수하는 일부터 영상 합성·스크린샷 검색까지,\nAI가 일상과 업무에서 쓰이는 시스템을 만듭니다.',
+    greeting: '안녕하세요, AI 엔지니어 현승준입니다.',
+    taglinePrefix: 'AI의 효율성을 개선하고',
+    taglineHighlight: '비결정성을 통제하는 데 집중합니다.',
+    lead: 'AI가 그려 나갈 미래와 그 안에서 사람이 일하는 방식에 관심이 많습니다.\n그 가능성을 현실의 서비스로 끌어오려면\n결국 효율과 신뢰의 조건을 먼저 다져야 한다는 생각으로 개발합니다.',
     contacts: [
       {
         icon: 'icon-call',
@@ -62,10 +62,15 @@ window.PORTFOLIO_CONTENT = {
         value: 'github.com/sejhyun13',
         href: 'https://github.com/sejhyun13',
       },
+      {
+        icon: 'icon-linkedin',
+        label: 'LinkedIn',
+        value: 'linkedin.com/in/승준-현',
+        href: 'https://www.linkedin.com/in/%EC%8A%B9%EC%A4%80-%ED%98%84-416652420/',
+      },
     ],
     actions: {
       projectsCta: '프로젝트 보기',
-      printCta: 'PDF 저장 · 인쇄',
     },
     portrait: {
       src: './assets/profile.jpg',
