@@ -3,6 +3,22 @@
   src: url('./assets/SUIT-Variable.woff2') format('woff2');
   font-weight: 100 900;
   font-display: swap;
+  unicode-range: U+0000-218F, U+2200-FFFF, U+10000-10FFFF;
+}
+/* SUIT의 화살표(→) 글리프가 부등호(>)처럼 보이는 문제를 막기 위해 화살표 대역만 D2Coding을 사용합니다. */
+@font-face {
+  font-family: SUIT;
+  src: url('./assets/D2Coding.woff2') format('woff2');
+  font-weight: 100 599;
+  font-display: swap;
+  unicode-range: U+2190-21FF;
+}
+@font-face {
+  font-family: SUIT;
+  src: url('./assets/D2CodingBold.woff2') format('woff2');
+  font-weight: 600 900;
+  font-display: swap;
+  unicode-range: U+2190-21FF;
 }
 @font-face {
   font-family: D2Coding;
@@ -85,9 +101,9 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
 /* 헤드라인의 두 구절을 의도한 줄바꿈으로 안정적으로 정렬합니다. */
 .intro h1 > .intro-tagline { text-wrap: wrap; }
 .intro-tagline span { display: block; max-inline-size: 100%; }
-.intro-greeting { margin-bottom: .32em; font-size: .78em; font-weight: 760; }
-.intro-copy p { margin-top: 20px; max-width: 48ch; color: var(--muted); font-size: clamp(15.5px, 1.28vw, 17.5px); line-height: 1.66; }
-.intro-contacts { display: grid; grid-template-columns: repeat(2, minmax(0, max-content)); justify-items: start; gap: 10px clamp(22px, 3vw, 38px); margin-top: 24px; font-style: normal; }
+.intro-greeting { margin-bottom: .58em; font-size: .68em; font-weight: 740; letter-spacing: -.02em; color: var(--muted); }
+.intro-copy p { margin-top: 26px; max-width: 48ch; color: var(--muted); font-size: clamp(15.5px, 1.28vw, 17.5px); line-height: 1.68; }
+.intro-contacts { display: grid; grid-template-columns: repeat(2, minmax(0, max-content)); justify-items: start; gap: 12px clamp(24px, 3vw, 40px); margin-top: 28px; font-style: normal; }
 /* 배경 없이 아이콘과 텍스트를 정렬하고, 링크의 터치 영역을 확보합니다. */
 .intro-channel { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 11px; min-height: 44px; }
 .intro-channel:hover strong { text-decoration: underline; text-underline-offset: 3px; }
@@ -95,7 +111,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid currentColor; outline
 .intro-channel-label { display: block; color: var(--muted); font-size: .85rem; line-height: 1.25; }
 .intro-channel strong { display: block; margin-top: 2px; font-size: .96rem; font-weight: 740; line-height: 1.3; overflow-wrap: anywhere; }
 .intro-channel:focus-visible { outline-offset: 2px; }
-.intro-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 24px; }
+.intro-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: 28px; }
 .intro-link { display: inline-flex; min-height: 48px; gap: 11px; align-items: center; padding: 0 18px 0 22px; border: 1px solid var(--ink); border-radius: 999px; background: var(--ink); color: var(--paper); font-size: .98rem; font-weight: 780; transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out), transform 160ms var(--ease-out); }
 @media (hover: hover) and (pointer: fine) {
   .intro-link:hover { background: transparent; color: var(--ink); }

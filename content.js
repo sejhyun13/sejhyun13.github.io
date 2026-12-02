@@ -39,7 +39,7 @@ window.PORTFOLIO_CONTENT = {
 
   // 2. 소개 & 프로필
   about: {
-    greeting: '안녕하세요, AI 엔지니어 현승준입니다.',
+    greeting: '안녕하세요, AI 에이전트 엔지니어 현승준입니다.',
     taglinePrefix: 'AI의 효율성을 개선하고',
     taglineHighlight: '비결정성을 통제하는 데 집중합니다.',
     lead: 'AI가 그려 나갈 미래와 그 안에서 사람이 일하는 방식에 관심이 많습니다.\n그 가능성을 현실의 서비스로 끌어오려면\n결국 효율과 신뢰의 조건을 먼저 다져야 한다는 생각으로 개발합니다.',
